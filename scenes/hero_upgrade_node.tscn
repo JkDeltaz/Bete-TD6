@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://db2w0numwqgg3"]
+[gd_scene load_steps=12 format=3 uid="uid://db2w0numwqgg3"]
 
 [ext_resource type="Script" uid="uid://bnsb20f72oq0q" path="res://scripts/hero_upgrade_node.gd" id="1_rl5rn"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_i46n3"]
 [ext_resource type="Texture2D" uid="uid://cp58tpfur8s3y" path="res://assets/portraits/caio_portrait.png" id="3_0ehiu"]
+[ext_resource type="Texture2D" uid="uid://c4bc5jcdakq4d" path="res://assets/hero_assets/caio/HackerCaioAbillity.png" id="5_0ehiu"]
 [ext_resource type="Texture2D" uid="uid://dfr6wn30htcxl" path="res://assets/GUI/arrow.png" id="5_b6xvc"]
 [ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="7_wgm37"]
 
@@ -10,7 +11,7 @@
 bg_color = Color(0.372549, 0.270588, 0.141176, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ehiu"]
-bg_color = Color(0.196078, 0.568627, 1, 1)
+bg_color = Color(0, 0.452626, 0.87585, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d8m8"]
 size = Vector2(367, 805)
@@ -224,11 +225,20 @@ vertical_alignment = 1
 
 [node name="portraits" type="Node2D" parent="."]
 
-[node name="caio_portrait" type="Sprite2D" parent="portraits"]
+[node name="ciao_portrait" type="Sprite2D" parent="portraits"]
+visible = false
 position = Vector2(1314, 240)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_0ehiu")
 region_enabled = true
+region_rect = Rect2(-5.5899, -3.33856, 340.831, 403.108)
+
+[node name="caio_portrait" type="Sprite2D" parent="portraits"]
+position = Vector2(1314, 240)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("5_0ehiu")
+hframes = 2
+vframes = 4
 region_rect = Rect2(-5.5899, -3.33856, 340.831, 403.108)
 
 [node name="priority_node" type="Node2D" parent="."]

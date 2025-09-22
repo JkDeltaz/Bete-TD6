@@ -149,7 +149,7 @@ func increase_hitbox(parameter):
 	$hitbox/collision.position.x += increase_amount*6
 
 func apply_group_buff():
-	$anim.speed_scale = travelers_in_area/15 + attack_speed
+	$anim.speed_scale = float(travelers_in_area)/15 + attack_speed
 	extra_damage = travelers_in_area/2
 
 func _on_hitbox_area_entered(area: Area2D) -> void:

@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://i5r8ns7cbb62"]
+[gd_scene load_steps=3 format=3 uid="uid://i5r8ns7cbb62"]
+
+[ext_resource type="Script" uid="uid://cjaptcdjwsuq1" path="res://scenes/map.gd" id="1_1ko2v"]
 
 [sub_resource type="Curve2D" id="Curve2D_47yx8"]
 _data = {
@@ -8,6 +10,7 @@ point_count = 5
 
 [node name="placeholder_background" type="Node2D"]
 scale = Vector2(1.67, 1.67)
+script = ExtResource("1_1ko2v")
 
 [node name="rects" type="Control" parent="."]
 layout_mode = 3

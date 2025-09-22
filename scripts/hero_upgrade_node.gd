@@ -5,17 +5,32 @@ var mouse_inside = false
 
 var selling_value: int
 
+var file
+var json_as_text
+var hero_upgrades
+
 func _ready() -> void:
 	visible = false
 
 func _process(_delta):
 	manage_selling_money()
+	manage_levelExp()
+	
 	if Input.is_action_just_pressed("left_mouse") and not mouse_inside:
 		hide_menu()
 
 func show_character_menu(character):
 	visible = true
 	self.character = character
+	
+	file = "res://data/"+character.character_name+"_upgrades.json"
+	json_as_text = FileAccess.get_file_as_string(file)
+	hero_upgrades = JSON.parse_string(json_as_text)
+	
+	$levelUp_node/description_text.text = hero_upgrades.get(str(character.current_level))
+	if character.current_level < 20:
+		$unlockUpgrade_node/description_text.text = hero_upgrades.get(str(character.current_level+1))
+		$unlockUpgrade_node/currentLevel_text.text = "Liberar nível " + str(character.current_level+1)
 	
 	$character_name.text = character.character_name.capitalize()
 	for portrait in $portraits.get_children():
@@ -34,6 +49,12 @@ func manage_selling_money():
 		selling_value = (character.cost * 0.75)
 		$sell_node/selling_value_text.text = str(selling_value)
 
+func manage_levelExp():
+	if is_instance_valid(character) and character != null:
+		$levelUp_node/levelIndicator_text.text = "Nível " + str(character.current_level)
+		$levelUp_node/currentLevel_text.text = str(character.current_level)
+		$levelUp_node/expBar.value = character.current_exp
+		$levelUp_node/expBar.max_value = character.exp_dict.get(character.current_level)
 
 # SIGNALS
 func _on_click_off_area_mouse_entered() -> void:
@@ -70,4 +91,4 @@ func _on_right_arrow_pressed() -> void:
 func _on_sell_btn_pressed() -> void:
 	Global.action_points += character.cost
 	hide_menu()
-	character.queue_free()
+	character.delete()

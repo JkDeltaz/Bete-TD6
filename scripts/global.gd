@@ -10,7 +10,7 @@ var action_points = 650000
 var current_round = 1
 var current_max_round = 60
 
-var current_hero: String
+var current_hero: Node2D
 
 var autoplay = false
 

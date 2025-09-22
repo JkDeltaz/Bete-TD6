@@ -93,7 +93,7 @@ func _process(_delta):
 			Global.action_points -= cost
 			reparent(get_tree().current_scene.get_node("character_holder"), true)
 			if character_name in ["caio", "elizabete", "miguel", "heitor", "julio", "tiago"]:
-				Global.current_hero = character_name
+				Global.current_hero.character_name = character_name
 		else:
 			queue_free()
 
@@ -143,3 +143,6 @@ func match_effects(effect, effect_type, amount):
 		var ratio = float(range) / float(last_range)
 		$circle_sprite.scale.x *= ratio
 		$circle_sprite.scale.y *= ratio
+
+func delete():
+	queue_free()

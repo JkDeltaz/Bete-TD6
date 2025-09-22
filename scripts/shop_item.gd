@@ -11,15 +11,17 @@ func _ready() -> void:
 		$gray_cover.visible = false
 
 func _process(_delta):
-	if Global.current_hero == character_name.to_lower():
-		$gray_cover.visible = true
-		$buy.disabled = true
-		$portrait_sprite.modulate = Color(0.198, 0.198, 0.198, 1)
-	else:
-		if has_node("gray_cover"):
-			$gray_cover.visible = false
+	if Global.current_hero == null or not is_instance_valid(Global.current_hero):
+		$portrait_sprite.modulate = Color(1, 1, 1, 1)
 		$buy.disabled = false
 		$portrait_sprite.modulate = Color(1, 1, 1, 1)
+		if has_node("gray_cover"):
+			$gray_cover.visible = false
+	if Global.current_hero != null and is_instance_valid(Global.current_hero):
+		if Global.current_hero.character_name == character_name.to_lower():
+			$gray_cover.visible = true
+			$buy.disabled = true
+			$portrait_sprite.modulate = Color(0.198, 0.198, 0.198, 1)
 
 func _on_buy_pressed() -> void:
 	shop_node.change_character_name(character_name)

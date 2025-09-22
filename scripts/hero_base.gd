@@ -16,6 +16,32 @@ var cost: int
 
 var projectile: PackedScene # Preload
 
+var current_exp = 0
+var current_level = 1
+
+var exp_dict = {
+	1: 180,
+	2: 460,
+	3: 1000,
+	4: 1860,
+	5: 3280,
+	6: 5180,
+	7: 8320,
+	8: 9380,
+	9: 13620,
+	10: 16380,
+	11: 14400,
+	12: 16650,
+	13: 14940,
+	14: 16380,
+	15: 17820,
+	16: 19260,
+	17: 20700,
+	18: 16470,
+	19: 17280,
+	20: 9999999999999
+}
+
 var buying = false
 var can_place = false
 var selected = false
@@ -35,6 +61,7 @@ var attacking: bool = false
 var looking_at
 
 func _ready() -> void:
+	Global.current_hero = self
 	if not $selectBtn.is_connected("pressed", Callable(self, "selectBtn_pressed")):
 		$selectBtn.connect("pressed", Callable(self, "selectBtn_pressed"))
 	$range_area.get_node("collision").shape.radius = range
@@ -50,7 +77,7 @@ func deselect():
 
 func _process(_delta):
 	$range_area.get_node("collision").shape.radius = range
-	if $anim.current_animation != "idle":
+	if $anim.current_animation != "default_idle" and $anim.current_animation != "max_idle":
 		$anim.speed_scale = attack_speed
 	else:
 		$anim.speed_scale = 1
@@ -59,16 +86,16 @@ func _process(_delta):
 		var bloons = range_area.get_overlapping_areas()
 		range_area.get_node("collision").shape.radius = range*5
 
-		if !bloons:
-			$anim.play("idle")
+		if !bloons and "ability" not in $anim.current_animation:
+			play_anim("idle")
 			rotation = rotate_toward(rotation, 0, 0.5)
 			$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
 			return
-		else:
-			$anim.play("shoot")
-			$sprite.rotation = -90
+		#else:
+			#play_anim("shoot")
+			#$sprite.rotation = -90
 		
-		if not attacking:
+		if not attacking and bloons != []:
 			match current_priority:
 				"first":
 					look_at_bloon(bloons[0])
@@ -118,6 +145,13 @@ func placement():
 	else:
 		$circle_sprite.modulate = Color(1, 0, 0, 0.5)
 
+func give_exp(amount):
+	current_exp += amount
+	if current_exp >= exp_dict.get(current_level):
+		current_exp = 0
+		current_level += 1 
+		play_anim("ability")
+
 #character.bought_upgrade(effects, function_called, parameters)
 func bought_upgrade(effects, function_called, parameters):
 	
@@ -141,3 +175,19 @@ func match_effects(effect, effect_type, amount):
 		var ratio = float(range) / float(last_range)
 		$circle_sprite.scale.x *= ratio
 		$circle_sprite.scale.y *= ratio
+
+func play_anim(anim):
+	if anim == "ability":
+		if current_level == 20:
+			$anim.play("max_ability")
+		else:
+			$anim.play("default_ability")
+	if anim == "idle" and $anim.current_animation != "default_ability" and $anim.current_animation != "max_ability":
+		if current_level == 20:
+			$anim.play("max_idle")
+		else:
+			$anim.play("default_idle")
+
+func delete():
+	Global.current_hero = null
+	queue_free()
