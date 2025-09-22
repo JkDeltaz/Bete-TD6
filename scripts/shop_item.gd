@@ -1,0 +1,33 @@
+extends Control
+
+@export var character_path: String = ""
+@export var character_name: String = ""
+
+@onready var shop_node = get_parent().get_parent()
+
+func _ready() -> void:
+	$buy.connect("button_down", Callable(self, "_on_buy_pressed"))
+	if has_node("gray_cover"):
+		$gray_cover.visible = false
+
+func _process(_delta):
+	if Global.current_hero == character_name.to_lower():
+		$gray_cover.visible = true
+		$buy.disabled = true
+		$portrait_sprite.modulate = Color(0.198, 0.198, 0.198, 1)
+	else:
+		if has_node("gray_cover"):
+			$gray_cover.visible = false
+		$buy.disabled = false
+		$portrait_sprite.modulate = Color(1, 1, 1, 1)
+
+func _on_buy_pressed() -> void:
+	shop_node.change_character_name(character_name)
+	var character_instance = load(character_path).instantiate()
+	character_instance._ready()
+	var cost = character_instance.cost
+	if Global.action_points >= cost:
+		character_instance.set_buying()
+		add_child(character_instance)
+	else:
+		character_instance.queue_free()

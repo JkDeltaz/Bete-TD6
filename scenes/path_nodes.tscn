@@ -1,0 +1,679 @@
+[gd_scene load_steps=8 format=3 uid="uid://yq06pgo1dxgk"]
+
+[ext_resource type="Script" uid="uid://b23vasebwqhyy" path="res://scripts/path_nodes.gd" id="1_lr06r"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_t30bq"]
+[ext_resource type="Texture2D" uid="uid://sbxao8jxkv7y" path="res://assets/GUI/max_upgrades.png" id="2_4x5k0"]
+[ext_resource type="Texture2D" uid="uid://d3ivdeqs7w1dk" path="res://assets/character_assets/viajante/upgrades/top_path_01.webp" id="2_majgt"]
+[ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="4_4ek4s"]
+[ext_resource type="Texture2D" uid="uid://bcacxlvk7flv2" path="res://assets/GUI/bloons_locks.png" id="5_ywi6l"]
+[ext_resource type="Texture2D" uid="uid://c1t7bb0bur7lh" path="res://assets/GUI/upgrade_squares.png" id="6_h76nu"]
+
+[node name="path_nodes" type="Node2D"]
+script = ExtResource("1_lr06r")
+
+[node name="top_path_node" type="Node2D" parent="."]
+
+[node name="backgrounds" type="Node2D" parent="top_path_node"]
+
+[node name="background" type="ColorRect" parent="top_path_node/backgrounds"]
+offset_left = 1155.0
+offset_top = 395.0
+offset_right = 1490.0
+offset_bottom = 519.0
+mouse_filter = 2
+color = Color(0.463787, 0.340413, 0.183248, 1)
+
+[node name="icon_bg" type="ColorRect" parent="top_path_node/backgrounds"]
+offset_left = 1370.0
+offset_top = 409.0
+offset_right = 1475.0
+offset_bottom = 507.0
+mouse_filter = 2
+color = Color(0.0613007, 0.846348, 0.0516156, 1)
+
+[node name="description_bg" type="ColorRect" parent="top_path_node/backgrounds"]
+offset_left = 683.0
+offset_top = 395.0
+offset_right = 1138.0
+offset_bottom = 519.0
+mouse_filter = 2
+color = Color(0.464, 0.34, 0.183, 0.746)
+
+[node name="max_upgrade" type="Sprite2D" parent="top_path_node/backgrounds"]
+z_index = 1
+position = Vector2(1422.75, 458)
+scale = Vector2(1.00476, 1)
+texture = ExtResource("2_4x5k0")
+
+[node name="lock" type="Sprite2D" parent="top_path_node/backgrounds/max_upgrade"]
+position = Vector2(-1.74171, -2.00001)
+scale = Vector2(0.3, 0.302)
+texture = ExtResource("5_ywi6l")
+hframes = 2
+vframes = 2
+frame = 3
+
+[node name="not_upgraded_text" type="RichTextLabel" parent="top_path_node"]
+clip_contents = false
+offset_left = 1195.0
+offset_top = 440.0
+offset_right = 7620.0
+offset_bottom = 2220.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.306128, 0.218886, 0.10803, 1)
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "NÃO MELHORADO"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="last_name_text" type="RichTextLabel" parent="top_path_node"]
+z_index = 1
+clip_contents = false
+offset_left = 1173.0
+offset_top = 399.0
+offset_right = 11173.0
+offset_bottom = 2179.0
+scale = Vector2(0.02, 0.02)
+mouse_filter = 2
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Último Nome"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="max_upgrades_text" type="RichTextLabel" parent="top_path_node"]
+clip_contents = false
+offset_left = 1367.0
+offset_top = 443.0
+offset_right = 7527.0
+offset_bottom = 2563.0
+scale = Vector2(0.018, 0.018)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="description_text" type="RichTextLabel" parent="top_path_node"]
+clip_contents = false
+offset_left = 691.0
+offset_top = 409.0
+offset_right = 22741.0
+offset_bottom = 5759.0
+scale = Vector2(0.02, 0.02)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+
+[node name="description_name_text" type="RichTextLabel" parent="top_path_node"]
+modulate = Color(0.0627451, 0.847059, 0.0509804, 1)
+clip_contents = false
+offset_left = 685.0
+offset_top = 382.0
+offset_right = 15785.0
+offset_bottom = 1182.0
+scale = Vector2(0.027, 0.027)
+mouse_filter = 2
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+
+[node name="possuido_text" type="RichTextLabel" parent="top_path_node"]
+modulate = Color(0.0627451, 0.847059, 0.0509804, 1)
+z_index = 1
+clip_contents = false
+offset_left = 1215.0
+offset_top = 493.0
+offset_right = 5808.0
+offset_bottom = 1293.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Possuído"
+scroll_active = false
+
+[node name="top_upgradeBtn" type="Button" parent="top_path_node"]
+offset_left = 1370.0
+offset_top = 409.0
+offset_right = 1475.0
+offset_bottom = 507.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="upgrade_squares" type="Sprite2D" parent="top_path_node"]
+
+[node name="anim" type="AnimationPlayer" parent="top_path_node/upgrade_squares"]
+
+[node name="next_upgrade_icon" type="Sprite2D" parent="top_path_node"]
+position = Vector2(1423, 459)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_majgt")
+
+[node name="last_upgrade_icon" type="Sprite2D" parent="top_path_node"]
+visible = false
+position = Vector2(1268, 462)
+
+[node name="check_hover" type="Button" parent="top_path_node"]
+offset_left = 1216.0
+offset_top = 419.0
+offset_right = 1326.0
+offset_bottom = 501.0
+focus_mode = 0
+mouse_filter = 1
+flat = true
+
+[node name="price_text" type="RichTextLabel" parent="top_path_node"]
+clip_contents = false
+offset_left = 1406.0
+offset_top = 488.0
+offset_right = 4286.0
+offset_bottom = 1288.0
+scale = Vector2(0.025, 0.025)
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "500
+"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="pa_sprite" type="Sprite2D" parent="top_path_node/price_text"]
+position = Vector2(-520, 280)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_4ek4s")
+
+[node name="path_blocked" type="ColorRect" parent="top_path_node"]
+visible = false
+z_index = 1
+offset_left = 1155.0
+offset_top = 395.0
+offset_right = 1490.0
+offset_bottom = 519.0
+mouse_filter = 1
+color = Color(0.372969, 0.270347, 0.139297, 1)
+
+[node name="blocked_text" type="RichTextLabel" parent="top_path_node/path_blocked"]
+z_index = 1
+clip_contents = false
+layout_mode = 0
+offset_left = 43.0
+offset_top = 90.0
+offset_right = 5643.0
+offset_bottom = 530.0
+scale = Vector2(0.05, 0.05)
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Caminho Bloqueado"
+scroll_active = false
+
+[node name="sprite" type="Sprite2D" parent="top_path_node/path_blocked"]
+position = Vector2(163, 49)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_ywi6l")
+hframes = 2
+vframes = 2
+frame = 3
+
+[node name="upgrade_index" type="Sprite2D" parent="top_path_node"]
+position = Vector2(1175, 457)
+scale = Vector2(0.26, -0.26)
+texture = ExtResource("6_h76nu")
+hframes = 5
+frame = 4
+
+[node name="middle_path_node" type="Node2D" parent="."]
+position = Vector2(0, 125)
+
+[node name="backgrounds" type="Node2D" parent="middle_path_node"]
+
+[node name="background" type="ColorRect" parent="middle_path_node/backgrounds"]
+offset_left = 1155.0
+offset_top = 395.0
+offset_right = 1490.0
+offset_bottom = 519.0
+mouse_filter = 2
+color = Color(0.462745, 0.341176, 0.184314, 1)
+
+[node name="icon_bg" type="ColorRect" parent="middle_path_node/backgrounds"]
+offset_left = 1370.0
+offset_top = 409.0
+offset_right = 1475.0
+offset_bottom = 507.0
+mouse_filter = 2
+color = Color(0.0613007, 0.846348, 0.0516156, 1)
+
+[node name="description_bg" type="ColorRect" parent="middle_path_node/backgrounds"]
+offset_left = 683.0
+offset_top = 395.0
+offset_right = 1138.0
+offset_bottom = 519.0
+mouse_filter = 2
+color = Color(0.464, 0.34, 0.183, 0.746)
+
+[node name="max_upgrade" type="Sprite2D" parent="middle_path_node/backgrounds"]
+z_index = 1
+position = Vector2(1422.75, 458)
+scale = Vector2(1.00476, 1)
+texture = ExtResource("2_4x5k0")
+
+[node name="lock" type="Sprite2D" parent="middle_path_node/backgrounds/max_upgrade"]
+position = Vector2(-1.74171, -2.00001)
+scale = Vector2(0.3, 0.302)
+texture = ExtResource("5_ywi6l")
+hframes = 2
+vframes = 2
+frame = 3
+
+[node name="not_upgraded_text" type="RichTextLabel" parent="middle_path_node"]
+clip_contents = false
+offset_left = 1195.0
+offset_top = 440.0
+offset_right = 7620.0
+offset_bottom = 2220.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.305882, 0.219608, 0.109804, 1)
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "NÃO MELHORADO"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="max_upgrades_text" type="RichTextLabel" parent="middle_path_node"]
+clip_contents = false
+offset_left = 1367.0
+offset_top = 443.0
+offset_right = 7527.0
+offset_bottom = 2563.0
+scale = Vector2(0.018, 0.018)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="description_text" type="RichTextLabel" parent="middle_path_node"]
+clip_contents = false
+offset_left = 691.0
+offset_top = 409.0
+offset_right = 22741.0
+offset_bottom = 5759.0
+scale = Vector2(0.02, 0.02)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+
+[node name="description_name_text" type="RichTextLabel" parent="middle_path_node"]
+modulate = Color(0.0627451, 0.847059, 0.0509804, 1)
+clip_contents = false
+offset_left = 685.0
+offset_top = 382.0
+offset_right = 15785.0
+offset_bottom = 1182.0
+scale = Vector2(0.027, 0.027)
+mouse_filter = 2
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+
+[node name="possuido_text" type="RichTextLabel" parent="middle_path_node"]
+modulate = Color(0.0627451, 0.847059, 0.0509804, 1)
+z_index = 1
+clip_contents = false
+offset_left = 1215.0
+offset_top = 493.0
+offset_right = 5808.0
+offset_bottom = 1293.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Possuído"
+scroll_active = false
+
+[node name="last_name_text" type="RichTextLabel" parent="middle_path_node"]
+z_index = 1
+clip_contents = false
+offset_left = 1173.0
+offset_top = 399.0
+offset_right = 11173.0
+offset_bottom = 2179.0
+scale = Vector2(0.02, 0.02)
+mouse_filter = 2
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Último Nome"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="middle_upgradeBtn" type="Button" parent="middle_path_node"]
+offset_left = 1370.0
+offset_top = 409.0
+offset_right = 1475.0
+offset_bottom = 507.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="upgrade_squares" type="Sprite2D" parent="middle_path_node"]
+
+[node name="anim" type="AnimationPlayer" parent="middle_path_node/upgrade_squares"]
+
+[node name="next_upgrade_icon" type="Sprite2D" parent="middle_path_node"]
+position = Vector2(1423, 459)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_majgt")
+
+[node name="last_upgrade_icon" type="Sprite2D" parent="middle_path_node"]
+visible = false
+position = Vector2(1268, 462)
+
+[node name="price_text" type="RichTextLabel" parent="middle_path_node"]
+clip_contents = false
+offset_left = 1406.0
+offset_top = 488.0
+offset_right = 4286.0
+offset_bottom = 1288.0
+scale = Vector2(0.025, 0.025)
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "500
+"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="pa_sprite" type="Sprite2D" parent="middle_path_node/price_text"]
+position = Vector2(-520, 280)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_4ek4s")
+
+[node name="check_hover" type="Button" parent="middle_path_node"]
+offset_left = 1216.0
+offset_top = 419.0
+offset_right = 1326.0
+offset_bottom = 501.0
+focus_mode = 0
+mouse_filter = 1
+flat = true
+
+[node name="path_blocked" type="ColorRect" parent="middle_path_node"]
+visible = false
+z_index = 1
+offset_left = 1155.0
+offset_top = 395.0
+offset_right = 1490.0
+offset_bottom = 519.0
+mouse_filter = 1
+color = Color(0.372969, 0.270347, 0.139297, 1)
+
+[node name="blocked_text" type="RichTextLabel" parent="middle_path_node/path_blocked"]
+z_index = 1
+clip_contents = false
+layout_mode = 0
+offset_left = 43.0
+offset_top = 90.0
+offset_right = 5643.0
+offset_bottom = 530.0
+scale = Vector2(0.05, 0.05)
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Caminho Bloqueado"
+scroll_active = false
+
+[node name="sprite" type="Sprite2D" parent="middle_path_node/path_blocked"]
+position = Vector2(163, 49)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_ywi6l")
+hframes = 2
+vframes = 2
+frame = 3
+
+[node name="upgrade_index" type="Sprite2D" parent="middle_path_node"]
+position = Vector2(1175, 457)
+scale = Vector2(0.26, -0.26)
+texture = ExtResource("6_h76nu")
+hframes = 5
+frame = 4
+
+[node name="bottom_path_node" type="Node2D" parent="."]
+position = Vector2(0, 250)
+
+[node name="backgrounds" type="Node2D" parent="bottom_path_node"]
+
+[node name="background" type="ColorRect" parent="bottom_path_node/backgrounds"]
+offset_left = 1155.0
+offset_top = 395.0
+offset_right = 1490.0
+offset_bottom = 519.0
+mouse_filter = 2
+color = Color(0.462745, 0.341176, 0.184314, 1)
+
+[node name="icon_bg" type="ColorRect" parent="bottom_path_node/backgrounds"]
+offset_left = 1370.0
+offset_top = 409.0
+offset_right = 1475.0
+offset_bottom = 507.0
+mouse_filter = 2
+color = Color(0.0613007, 0.846348, 0.0516156, 1)
+
+[node name="description_bg" type="ColorRect" parent="bottom_path_node/backgrounds"]
+offset_left = 683.0
+offset_top = 395.0
+offset_right = 1138.0
+offset_bottom = 519.0
+mouse_filter = 2
+color = Color(0.464, 0.34, 0.183, 0.746)
+
+[node name="max_upgrade" type="Sprite2D" parent="bottom_path_node/backgrounds"]
+z_index = 1
+position = Vector2(1422.75, 458)
+scale = Vector2(1.00476, 1)
+texture = ExtResource("2_4x5k0")
+
+[node name="lock" type="Sprite2D" parent="bottom_path_node/backgrounds/max_upgrade"]
+position = Vector2(-1.74171, -2.00001)
+scale = Vector2(0.3, 0.302)
+texture = ExtResource("5_ywi6l")
+hframes = 2
+vframes = 2
+frame = 3
+
+[node name="not_upgraded_text" type="RichTextLabel" parent="bottom_path_node"]
+clip_contents = false
+offset_left = 1195.0
+offset_top = 440.0
+offset_right = 7620.0
+offset_bottom = 2220.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.305882, 0.219608, 0.109804, 1)
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "NÃO MELHORADO"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="max_upgrades_text" type="RichTextLabel" parent="bottom_path_node"]
+clip_contents = false
+offset_left = 1367.0
+offset_top = 443.0
+offset_right = 7527.0
+offset_bottom = 2563.0
+scale = Vector2(0.018, 0.018)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="description_text" type="RichTextLabel" parent="bottom_path_node"]
+clip_contents = false
+offset_left = 691.0
+offset_top = 409.0
+offset_right = 22741.0
+offset_bottom = 5759.0
+scale = Vector2(0.02, 0.02)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+
+[node name="description_name_text" type="RichTextLabel" parent="bottom_path_node"]
+modulate = Color(0.0627451, 0.847059, 0.0509804, 1)
+clip_contents = false
+offset_left = 685.0
+offset_top = 382.0
+offset_right = 15785.0
+offset_bottom = 1182.0
+scale = Vector2(0.027, 0.027)
+mouse_filter = 2
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "MÁXIMO DE MELHORIAS"
+scroll_active = false
+
+[node name="possuido_text" type="RichTextLabel" parent="bottom_path_node"]
+modulate = Color(0.0627451, 0.847059, 0.0509804, 1)
+z_index = 1
+clip_contents = false
+offset_left = 1215.0
+offset_top = 493.0
+offset_right = 5808.0
+offset_bottom = 1293.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Possuído"
+scroll_active = false
+
+[node name="last_name_text" type="RichTextLabel" parent="bottom_path_node"]
+z_index = 1
+clip_contents = false
+offset_left = 1173.0
+offset_top = 399.0
+offset_right = 11173.0
+offset_bottom = 2179.0
+scale = Vector2(0.02, 0.02)
+mouse_filter = 2
+theme_override_constants/outline_size = 300
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Último Nome"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="bottom_upgradeBtn" type="Button" parent="bottom_path_node"]
+offset_left = 1370.0
+offset_top = 409.0
+offset_right = 1475.0
+offset_bottom = 507.0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="upgrade_squares" type="Sprite2D" parent="bottom_path_node"]
+
+[node name="anim" type="AnimationPlayer" parent="bottom_path_node/upgrade_squares"]
+
+[node name="next_upgrade_icon" type="Sprite2D" parent="bottom_path_node"]
+position = Vector2(1423, 459)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_majgt")
+
+[node name="last_upgrade_icon" type="Sprite2D" parent="bottom_path_node"]
+visible = false
+position = Vector2(1268, 462)
+
+[node name="price_text" type="RichTextLabel" parent="bottom_path_node"]
+clip_contents = false
+offset_left = 1406.0
+offset_top = 488.0
+offset_right = 4286.0
+offset_bottom = 1288.0
+scale = Vector2(0.025, 0.025)
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 1000
+text = "500
+"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="pa_sprite" type="Sprite2D" parent="bottom_path_node/price_text"]
+position = Vector2(-520, 280)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("4_4ek4s")
+
+[node name="check_hover" type="Button" parent="bottom_path_node"]
+offset_left = 1216.0
+offset_top = 419.0
+offset_right = 1326.0
+offset_bottom = 501.0
+focus_mode = 0
+mouse_filter = 1
+theme_override_constants/outline_size = 0
+flat = true
+
+[node name="path_blocked" type="ColorRect" parent="bottom_path_node"]
+visible = false
+z_index = 1
+offset_left = 1155.0
+offset_top = 395.0
+offset_right = 1490.0
+offset_bottom = 519.0
+mouse_filter = 1
+color = Color(0.372969, 0.270347, 0.139297, 1)
+
+[node name="blocked_text" type="RichTextLabel" parent="bottom_path_node/path_blocked"]
+z_index = 1
+clip_contents = false
+layout_mode = 0
+offset_left = 43.0
+offset_top = 90.0
+offset_right = 5643.0
+offset_bottom = 530.0
+scale = Vector2(0.05, 0.05)
+theme_override_fonts/normal_font = ExtResource("1_t30bq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Caminho Bloqueado"
+scroll_active = false
+
+[node name="sprite" type="Sprite2D" parent="bottom_path_node/path_blocked"]
+position = Vector2(163, 49)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_ywi6l")
+hframes = 2
+vframes = 2
+frame = 3
+
+[node name="upgrade_index" type="Sprite2D" parent="bottom_path_node"]
+position = Vector2(1175, 457)
+scale = Vector2(0.26, -0.26)
+texture = ExtResource("6_h76nu")
+hframes = 5
+frame = 4
+
+[connection signal="pressed" from="top_path_node/top_upgradeBtn" to="." method="_on_top_upgrade_btn_pressed"]
+[connection signal="pressed" from="middle_path_node/middle_upgradeBtn" to="." method="_on_middle_upgrade_btn_pressed"]
+[connection signal="pressed" from="bottom_path_node/bottom_upgradeBtn" to="." method="_on_bottom_upgrade_btn_pressed"]

@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3 uid="uid://i5r8ns7cbb62"]
+
+[sub_resource type="Curve2D" id="Curve2D_47yx8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -115, 555, 0, 0, 0, 0, 313, 555, 0, 0, 0, 0, 313, 188, 0, 0, 0, 0, 770, 188, 0, 0, 0, 0, 770.06, 662.874)
+}
+point_count = 5
+
+[node name="placeholder_background" type="Node2D"]
+scale = Vector2(1.67, 1.67)
+
+[node name="rects" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="green" type="ColorRect" parent="rects"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 647.0
+mouse_filter = 2
+color = Color(0.302359, 0.508488, 0.424543, 1)
+
+[node name="path" type="ColorRect" parent="rects"]
+layout_mode = 0
+offset_top = 531.0
+offset_right = 335.0
+offset_bottom = 577.0
+mouse_filter = 2
+color = Color(0.220944, 0.388119, 0.320484, 1)
+
+[node name="path2" type="ColorRect" parent="rects"]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 165.0
+offset_right = 335.0
+offset_bottom = 538.0
+mouse_filter = 2
+color = Color(0.220944, 0.388119, 0.320484, 1)
+
+[node name="path3" type="ColorRect" parent="rects"]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 165.0
+offset_right = 787.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.220944, 0.388119, 0.320484, 1)
+
+[node name="path4" type="ColorRect" parent="rects"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 166.0
+offset_right = 794.0
+offset_bottom = 649.0
+mouse_filter = 2
+color = Color(0.220944, 0.388119, 0.320484, 1)
+
+[node name="map_path" type="Path2D" parent="."]
+curve = SubResource("Curve2D_47yx8")
+
+[node name="path_area" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 16
+
+[node name="collision" type="CollisionPolygon2D" parent="path_area"]
+polygon = PackedVector2Array(-0.598802, 531.737, 289.222, 530.539, 288.623, 163.473, 792.814, 163.473, 794.012, 649.102, 739.521, 650.299, 738.922, 211.377, 335.329, 214.371, 334.731, 576.647, 0, 577.245, -0.598802, 531.737)

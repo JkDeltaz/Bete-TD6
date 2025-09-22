@@ -1,0 +1,323 @@
+[gd_scene load_steps=15 format=3 uid="uid://dc1o0jc4mbdr0"]
+
+[ext_resource type="Script" uid="uid://bqnfjxrtn4ohq" path="res://character_scripts/traveler.gd" id="1_poem2"]
+[ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_gangq"]
+[ext_resource type="Texture2D" uid="uid://drw0rglnysrf8" path="res://assets/character_assets/viajante_Idle.png" id="3_dc4x5"]
+[ext_resource type="Texture2D" uid="uid://bu4jh2n1r2di6" path="res://assets/character_assets/Viajante_Attack.png" id="4_nsiwn"]
+[ext_resource type="Texture2D" uid="uid://dgw17ggh4pyd7" path="res://assets/character_assets/viajante/viajante_icon.png" id="5_xgrcv"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="6_5nhrv"]
+
+[sub_resource type="Animation" id="Animation_nsiwn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hitbox/collision:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(71.5, 49.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hitbox/collision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_1788v"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_dc4x5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("hitbox/collision:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_dc4x5"]
+resource_name = "shoot"
+length = 0.45
+loop_mode = 1
+step = 0.03
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_nsiwn")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.0606061, 0.121212, 0.181818, 0.242424, 0.30303, 0.363636),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("hitbox/collision:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.181818, 0.30303, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(71.5, 49.5), Vector2(71.5, 49.5), Vector2(71.5, -80), Vector2(71.5, -80)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("hitbox/collision:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.151515, 0.393939),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.242424, 0.393939),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"summon_slash"
+}, {
+"args": [],
+"method": &"attack_finished"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_poem2"]
+_data = {
+&"RESET": SubResource("Animation_nsiwn"),
+&"idle": SubResource("Animation_1788v"),
+&"shoot": SubResource("Animation_dc4x5")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_poem2"]
+radius = 160.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gangq"]
+size = Vector2(124.75, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xfyv"]
+size = Vector2(76, 111)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xgrcv"]
+
+[node name="traveler" type="Node2D"]
+script = ExtResource("1_poem2")
+
+[node name="circle_sprite" type="Sprite2D" parent="."]
+modulate = Color(0, 0.862745, 1, 0.490196)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_gangq")
+
+[node name="sprite" type="Sprite2D" parent="."]
+rotation = -1.5708
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_nsiwn")
+hframes = 7
+frame = 6
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_poem2")
+}
+autoplay = "idle"
+
+[node name="range_area" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="collision" type="CollisionShape2D" parent="range_area"]
+shape = SubResource("CircleShape2D_poem2")
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 8
+
+[node name="collision" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(71.5, 49.5)
+shape = SubResource("RectangleShape2D_gangq")
+disabled = true
+debug_color = Color(0.991456, 0, 0.19694, 0.42)
+
+[node name="space_occupied" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 48
+
+[node name="collision" type="CollisionShape2D" parent="space_occupied"]
+position = Vector2(-3, 2.5)
+shape = SubResource("RectangleShape2D_8xfyv")
+
+[node name="selectBtn" type="Button" parent="."]
+offset_left = -29.0
+offset_top = -61.0
+offset_right = 45.0
+offset_bottom = 56.0
+focus_mode = 0
+flat = true
+
+[node name="slash_pos" type="Marker2D" parent="."]
+position = Vector2(84, 0)
+
+[node name="raikage_pos" type="Marker2D" parent="."]
+position = Vector2(84, 3)
+
+[node name="leaf_pos" type="Marker2D" parent="."]
+position = Vector2(84, 3)
+
+[node name="tornado_timer" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="rugido_timer" type="Timer" parent="."]
+wait_time = 6.0
+autostart = true
+
+[node name="rugido_buff_timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="detect_travelers" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+
+[node name="collision" type="CollisionShape2D" parent="detect_travelers"]
+shape = SubResource("CircleShape2D_xgrcv")
+
+[node name="group_buff_indicator" type="Sprite2D" parent="."]
+top_level = true
+z_index = 2
+position = Vector2(-18, -120)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("5_xgrcv")
+
+[node name="buff_indicator_text" type="RichTextLabel" parent="group_buff_indicator"]
+clip_contents = false
+offset_left = 290.0
+offset_top = -160.0
+offset_right = 1740.0
+offset_bottom = 260.0
+theme_override_fonts/normal_font = ExtResource("6_5nhrv")
+theme_override_font_sizes/normal_font_size = 500
+text = "5X
+"
+scroll_active = false
+
+[node name="lotus_position" type="Marker2D" parent="."]
+position = Vector2(2, -160)
+
+[connection signal="animation_changed" from="anim" to="." method="_on_anim_animation_changed"]
+[connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
+[connection signal="animation_started" from="anim" to="." method="_on_anim_animation_started"]
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="tornado_timer" to="." method="_on_tornado_timer_timeout"]
+[connection signal="timeout" from="rugido_timer" to="." method="_on_rugido_timer_timeout"]
+[connection signal="timeout" from="rugido_buff_timer" to="." method="_on_rugido_buff_timer_timeout"]

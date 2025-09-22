@@ -1,0 +1,158 @@
+[gd_scene load_steps=9 format=3 uid="uid://cdvjerb38dwli"]
+
+[ext_resource type="Script" uid="uid://bh46glovot264" path="res://projectile_scripts/lotus.gd" id="1_0h68x"]
+[ext_resource type="Texture2D" uid="uid://d170mr1ja3r1t" path="res://assets/character_assets/viajante/viajante_leafcircle.png" id="3_b6b0h"]
+[ext_resource type="Texture2D" uid="uid://buiarrc8qfjau" path="res://assets/character_assets/viajante/viajante_lotus.png" id="3_i5byd"]
+
+[sub_resource type="Animation" id="Animation_ouypt"]
+resource_name = "default"
+length = 5.0
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hitbox/collision:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.666667, 1.33333, 2, 2.66667, 3.33333, 4, 4.66667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_i5byd")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:vframes")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sprite:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("sprite:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.0745098, 0.862745, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("leaf_circle:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 1.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_11tid"]
+_data = {
+&"default": SubResource("Animation_ouypt")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_11tid"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k7j7n"]
+radius = 362.207
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i5byd"]
+radius = 362.138
+
+[node name="lotus" type="CharacterBody2D"]
+collision_layer = 20
+collision_mask = 8
+script = ExtResource("1_0h68x")
+
+[node name="sprite" type="Sprite2D" parent="."]
+modulate = Color(0.505169, 0.926614, 0.465331, 1)
+position = Vector2(1.19209e-07, -13)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_i5byd")
+
+[node name="leaf_circle" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.26)
+position = Vector2(-1, -17)
+rotation = 4.66259
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_b6b0h")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_11tid")
+}
+autoplay = "default"
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_11tid")
+
+[node name="hitbox" type="Area2D" parent="."]
+position = Vector2(32, -28)
+collision_layer = 4
+collision_mask = 8
+
+[node name="collision" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(-32, 13.75)
+shape = SubResource("CircleShape2D_k7j7n")
+disabled = true
+
+[node name="buff_area" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+
+[node name="collision" type="CollisionShape2D" parent="buff_area"]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_i5byd")
+
+[connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
+[connection signal="area_entered" from="buff_area" to="." method="_on_buff_area_area_entered"]

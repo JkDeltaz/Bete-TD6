@@ -1,0 +1,12 @@
+{
+	"1" : [["red_bloon", 20]],
+	"2" : [["red_bloon", 35]],
+	"3" : [["red_bloon", 25], ["blue_bloon", 5]],
+	"4" : [["red_bloon", 35], ["blue_bloon", 18]],
+	"5" : [["red_bloon", 5], ["blue_bloon", 27]],
+	"6" : [["red_bloon", 15], ["blue_bloon", 15], ["green_bloon", 4]],
+	"7" : [["red_bloon", 20], ["blue_bloon", 20], ["green_bloon", 5]],
+	"8" : [["red_bloon", 10], ["blue_bloon", 20], ["green_bloon", 14]],
+	"9" : [["green_bloon", 30]],
+	"10" : [["blue_bloon", 102]],
+}

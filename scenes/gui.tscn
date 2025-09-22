@@ -1,0 +1,140 @@
+[gd_scene load_steps=12 format=3 uid="uid://b401dio54nx3"]
+
+[ext_resource type="Script" uid="uid://cowj61k72bjoi" path="res://scripts/gui.gd" id="1_efmwq"]
+[ext_resource type="PackedScene" uid="uid://d00l5674yx3qa" path="res://scenes/shop_node.tscn" id="2_jqlde"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_mfius"]
+[ext_resource type="Texture2D" uid="uid://c31lsa3403u1i" path="res://assets/GUI/heart.png" id="3_b8iy7"]
+[ext_resource type="PackedScene" uid="uid://bni1eiso64o2t" path="res://scenes/upgrade_node.tscn" id="4_08a8y"]
+[ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="4_b8iy7"]
+[ext_resource type="Texture2D" uid="uid://bqbcgrmo07whw" path="res://assets/GUI/start_round.webp" id="5_7yii4"]
+[ext_resource type="PackedScene" uid="uid://db2w0numwqgg3" path="res://scenes/hero_upgrade_node.tscn" id="5_p54wi"]
+[ext_resource type="Texture2D" uid="uid://fucbpwmyonj2" path="res://assets/GUI/end_round.webp" id="6_4yt8u"]
+[ext_resource type="Texture2D" uid="uid://cbp6mn1qr0ec5" path="res://assets/GUI/fastFoward_btn.webp" id="8_xki8e"]
+[ext_resource type="Texture2D" uid="uid://dquoxx7rfl7mi" path="res://assets/GUI/fastFowardActivated_btn.webp" id="9_v3be1"]
+
+[node name="GUI" type="CanvasLayer"]
+script = ExtResource("1_efmwq")
+
+[node name="right_side" type="Node2D" parent="."]
+
+[node name="shop_node" parent="right_side" instance=ExtResource("2_jqlde")]
+
+[node name="round_node" type="Node2D" parent="right_side"]
+position = Vector2(1102, 25)
+
+[node name="round_text" type="RichTextLabel" parent="right_side/round_node"]
+clip_contents = false
+offset_left = 101.0
+offset_top = 5.0
+offset_right = 3144.0
+offset_bottom = 691.0
+scale = Vector2(0.04, 0.04)
+theme_override_fonts/normal_font = ExtResource("2_mfius")
+theme_override_font_sizes/normal_font_size = 700
+text = "Rodada:"
+scroll_active = false
+
+[node name="current_round_text" type="RichTextLabel" parent="right_side/round_node"]
+clip_contents = false
+offset_left = 217.0
+offset_top = -6.0
+offset_right = 2117.0
+offset_bottom = 600.0
+scale = Vector2(0.07, 0.07)
+theme_override_fonts/normal_font = ExtResource("2_mfius")
+theme_override_font_sizes/normal_font_size = 700
+text = "01/60"
+scroll_active = false
+
+[node name="upgrade_node" parent="right_side" instance=ExtResource("4_08a8y")]
+
+[node name="hero_upgrade_node" parent="right_side" instance=ExtResource("5_p54wi")]
+
+[node name="nextRoundBtn" type="Button" parent="right_side"]
+offset_left = 1588.0
+offset_top = 835.0
+offset_right = 1776.0
+offset_bottom = 1023.0
+scale = Vector2(0.55, 0.55)
+pivot_offset = Vector2(92.5, 92.5)
+focus_mode = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+icon = ExtResource("5_7yii4")
+flat = true
+
+[node name="autoPlayBtn" type="Button" parent="right_side"]
+offset_left = 1093.0
+offset_top = -41.0
+offset_right = 1211.0
+offset_bottom = 87.0
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(92.5, 92.5)
+focus_mode = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+toggle_mode = true
+icon = ExtResource("6_4yt8u")
+flat = true
+expand_icon = true
+
+[node name="fastFowardBtn" type="TextureButton" parent="right_side"]
+offset_left = 1467.0
+offset_top = 831.0
+offset_right = 1697.0
+offset_bottom = 1047.0
+scale = Vector2(0.45, 0.45)
+pivot_offset = Vector2(92.5, 92.5)
+focus_mode = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("8_xki8e")
+texture_pressed = ExtResource("9_v3be1")
+stretch_mode = 0
+
+[node name="left_side" type="Node2D" parent="."]
+
+[node name="hp_node" type="Node2D" parent="left_side"]
+position = Vector2(-6, 25)
+
+[node name="hp_text" type="RichTextLabel" parent="left_side/hp_node"]
+clip_contents = false
+offset_left = 108.0
+offset_top = 10.0
+offset_right = 4151.0
+offset_bottom = 1196.0
+scale = Vector2(0.07, 0.07)
+theme_override_fonts/normal_font = ExtResource("2_mfius")
+theme_override_font_sizes/normal_font_size = 700
+text = " 200/200"
+
+[node name="heart_sprite" type="Sprite2D" parent="left_side/hp_node"]
+position = Vector2(78, 35)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("3_b8iy7")
+
+[node name="action_points_node" type="Node2D" parent="left_side"]
+position = Vector2(336, 28)
+
+[node name="action_points_text" type="RichTextLabel" parent="left_side/action_points_node"]
+clip_contents = false
+offset_left = 144.0
+offset_top = 7.0
+offset_right = 6473.0
+offset_bottom = 1193.0
+scale = Vector2(0.07, 0.07)
+theme_override_fonts/normal_font = ExtResource("2_mfius")
+theme_override_font_sizes/normal_font_size = 700
+text = "PA: 200"
+
+[node name="coin_sprite" type="Sprite2D" parent="left_side/action_points_node"]
+position = Vector2(96, 32)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_b8iy7")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+
+[connection signal="pressed" from="right_side/nextRoundBtn" to="." method="_on_next_round_btn_pressed"]
+[connection signal="toggled" from="right_side/autoPlayBtn" to="." method="_on_auto_play_btn_toggled"]
+[connection signal="toggled" from="right_side/fastFowardBtn" to="." method="_on_fast_foward_btn_toggled"]

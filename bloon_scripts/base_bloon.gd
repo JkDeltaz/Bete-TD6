@@ -1,0 +1,136 @@
+extends PathFollow2D
+class_name base_bloon
+
+var speed: float
+
+var immune_to_explosion: bool = false
+var immune_to_ice: bool = false
+var camo: bool = false
+
+var health = 1
+
+var child_bloon = []
+var can_die = false
+var to_die = false
+
+var debuffs = []
+
+var child_instances = []
+var bloons_spawned: float = 0
+
+var immunity_to: Area2D
+
+signal finished_spawning
+
+var immunity_timer: Timer
+
+func _ready():
+	self.loop = false
+	if $anim.current_animation != "pop":
+		$anim.play("default")
+	
+	immunity_timer = Timer.new()
+	add_child(immunity_timer)
+	immunity_timer.start(0.08)
+	immunity_timer.one_shot = true
+	immunity_timer.connect("timeout", Callable(self, "remove_immunity"))
+	
+	var one_sec_timer = Timer.new()
+	one_sec_timer.autostart = true
+	one_sec_timer.wait_time = 1
+	add_child(one_sec_timer)
+	one_sec_timer.connect("timeout", Callable(self, "one_sec_timeout"))
+
+func remove_immunity():
+	immunity_to = null
+	immunity_timer.queue_free()
+
+func _process(delta):
+	if health > 0:
+		self.progress_ratio += speed * delta * 0.05
+	if is_equal_approx(self.progress_ratio, 1.0):
+		Global.damage(health)
+		queue_free()
+
+func set_debuff(effect, effect_amount, time, vfx):
+	var debuff_timer
+	if time:
+		debuff_timer = Timer.new()
+		debuff_timer.autostart = true
+		debuff_timer.wait_time = time
+		add_child(debuff_timer)
+		debuff_timer.connect("timeout", debuff_timeout.bind(debuff_timer))
+	
+	if vfx:
+		var vfx_instance = vfx.instantiate()
+		vfx_instance.time_remaining = time
+		add_child(vfx.instantiate())
+	
+	debuffs.append({"effect": effect, "effect_amount": effect_amount, "time": time, "vfx": vfx, "timer": debuff_timer})
+
+func debuff_timeout(debuff_timer):
+	for debuff in debuffs:
+		if debuff.get("timer") == debuff_timer:
+			debuffs.erase(debuff)
+	debuff_timer.queue_free()
+
+func damage_bloon(projectile, damage):
+	if projectile == immunity_to and projectile != null:
+		return
+	
+	var remaining_damage = damage - health
+	if remaining_damage < 1:
+		remaining_damage = 0
+	
+	health -= damage
+	if health <= 0:
+		pop(projectile, remaining_damage)
+
+func pop(projectile, remaining_damage):
+	$anim.play("pop")
+	
+	if projectile != null and projectile.get_parent().has_method("pierced_bloon"):
+		projectile.get_parent().pierced_bloon(self)
+	
+	
+	for bloon_layer in child_bloon:
+		bloons_spawned = 0 # bug: Spawnnando + amarelo
+		for bloon in bloon_layer:
+			if (bloon[1] - remaining_damage) <= 0:
+				remaining_damage -= bloon[1]
+				Global.action_points += 1
+				continue
+			
+			var bloon_instance = load(bloon[0]).instantiate()
+			get_parent().call_deferred("add_child", bloon_instance)
+			bloons_spawned += 1
+			bloon_instance.immunity_to = projectile
+			bloon_instance.call_deferred("set", "progress_ratio", self.progress_ratio)
+			
+			for debuff in debuffs:
+				var effect = debuff.get("effect")
+				var effect_amount = debuff.get("effect_amount")
+				var time_remaining
+				if debuff.get("timer") != null:
+					time_remaining = debuff.get("timer").time_left
+				var vfx = debuff.get("vfx")
+				bloon_instance.set_debuff(effect, effect_amount, time_remaining, vfx)
+			
+			child_instances.append(bloon_instance)
+			if bloons_spawned:
+				bloon_instance.call_deferred("set", "progress_ratio", self.progress_ratio+(bloons_spawned/100))
+		if bloons_spawned >= len(bloon_layer):
+			break
+
+func _on_anim_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "pop":
+		delete()
+
+func delete():
+	Global.action_points += 1
+	call_deferred("queue_free")
+
+func one_sec_timeout():
+	for debuff in debuffs:
+		if debuff.get("effect") == "dmg_over_time":
+			damage_bloon(null, debuff.get("effect_amount"))
