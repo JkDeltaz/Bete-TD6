@@ -99,6 +99,8 @@ func pop(projectile, remaining_damage):
 			if (bloon[1] - remaining_damage) <= 0:
 				remaining_damage -= bloon[1]
 				Global.action_points += 1
+				if projectile != null:
+					projectile.get_parent().character.add_pops(1)
 				continue
 			
 			var bloon_instance = load(bloon[0]).instantiate()

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var speed = 300
 var damage = 1
+var character
 
 var pierce_left: int
 var pierce = 5000

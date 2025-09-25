@@ -133,6 +133,13 @@ position = Vector2(96, 32)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_b8iy7")
 
+[node name="abilities_node" type="HBoxContainer" parent="left_side"]
+offset_left = 70.0
+offset_top = 950.0
+offset_right = 150.0
+offset_bottom = 950.0
+theme_override_constants/separation = 80
+
 [node name="anim" type="AnimationPlayer" parent="."]
 
 [connection signal="pressed" from="right_side/nextRoundBtn" to="." method="_on_next_round_btn_pressed"]

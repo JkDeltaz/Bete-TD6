@@ -36,3 +36,14 @@ func _on_auto_play_btn_toggled(toggled_on: bool) -> void:
 
 func _on_fast_foward_btn_toggled(toggled_on: bool) -> void:
 	Global.set_fast_foward(toggled_on)
+
+
+func _on_show_btn_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		$left_side/abilities_node/abilities_group.visible = false
+		$left_side/abilities_node/showBtn_sprite/anim.play("up")
+		$left_side/abilities_node/showBtn_sprite.global_position.x += 50
+	else:
+		$left_side/abilities_node/abilities_group.visible = true
+		$left_side/abilities_node/showBtn_sprite/anim.play("down")
+		$left_side/abilities_node/showBtn_sprite.global_position.x += 50

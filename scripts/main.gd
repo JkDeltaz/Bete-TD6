@@ -10,6 +10,7 @@ var ongoing_round = false
 var total_bloons = 0
 var bloons_spawned = 0
 
+signal single_bloon_spawned
 signal round_ended
 
 func _ready():
@@ -33,6 +34,7 @@ func spawn_bloons():
 			var bloon_instance = load(get_bloon(bloon_group[0])).instantiate()
 			$placeholder_background/map_path.add_child(bloon_instance)
 			bloons_spawned += 1
+			emit_signal("single_bloon_spawned")
 
 func start_round():
 	if not round_started and not ongoing_round:
@@ -53,7 +55,7 @@ func get_bloon(bloon_name):
 	return "res://bloons/"+bloon_name+".tscn"
 
 func round_exp(round):
-	var total = 40
+	var total = 4000
 	for i in range(1, round):
 		if i <= 20:
 			total += 20

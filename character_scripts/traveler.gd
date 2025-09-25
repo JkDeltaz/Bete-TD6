@@ -101,6 +101,7 @@ func summon_lotus():
 	var lotus_instance = load(lotus_path).instantiate()
 	lotus_instance.global_position = $lotus_position.global_position
 	lotus_instance.parent_traveler = self
+	lotus_instance.character = self
 	get_parent().add_child(lotus_instance)
 
 
@@ -109,6 +110,7 @@ func summon_slash():
 		var wind_projectile_instance = wind_projectile_preload.instantiate()
 		wind_projectile_instance.define_stats(1, 2, global_transform.x.normalized(), rotation_degrees-120)
 		wind_projectile_instance.global_position = $slash_pos.global_position
+		wind_projectile_instance.character = self
 		get_parent().add_child(wind_projectile_instance)
 
 func summon_raikage():
@@ -125,6 +127,7 @@ func summon_raikage():
 	for blade in raikage_blades:
 		blade.global_position = $raikage_pos.global_position
 		blade.speed = raikage_speed
+		blade.character = self
 		get_parent().add_child(blade)
 
 func buff_raikage(_parameter):
@@ -141,6 +144,7 @@ func summon_leaf_blade():
 	for leaf_blade in leaf_blade_instances:
 		leaf_blade.define_stats(1, 3, (global_transform.x+Vector2(randi_range(1, 20), randi_range(1, 20))).normalized(), 0)
 		leaf_blade.global_position = $leaf_pos.global_position
+		leaf_blade.character = self
 		get_parent().add_child(leaf_blade)
 
 func increase_hitbox(parameter):
@@ -187,6 +191,7 @@ func _on_tornado_timer_timeout() -> void:
 	if tornado and is_instance_valid(looking_at):
 		var tornado_instance = tornado_preload.instantiate()
 		tornado_instance.global_position = looking_at.global_position
+		tornado_instance.character = self
 		get_parent().add_child(tornado_instance)
 
 var initial_attack_speed = attack_speed
@@ -196,6 +201,7 @@ func _on_rugido_timer_timeout() -> void:
 		var rugido_instance = rugido_preload.instantiate()
 		rugido_instance.define_stats(2, 100, Vector2.ZERO, 0)
 		rugido_instance.global_position = self.global_position
+		rugido_instance.character = self
 		get_parent().add_child(rugido_instance)
 		$rugido_buff_timer.start()
 		attack_speed += 0.5

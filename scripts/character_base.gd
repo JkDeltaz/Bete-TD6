@@ -6,6 +6,7 @@ var damage: int
 var pierce: int
 var attack_speed: float
 var range: int
+var pops: int
 
 var can_pop_camo: bool
 var can_pop_lead: bool
@@ -143,6 +144,9 @@ func match_effects(effect, effect_type, amount):
 		var ratio = float(range) / float(last_range)
 		$circle_sprite.scale.x *= ratio
 		$circle_sprite.scale.y *= ratio
+
+func add_pops(amount):
+	pops += amount
 
 func delete():
 	queue_free()

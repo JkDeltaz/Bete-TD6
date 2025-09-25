@@ -6,6 +6,7 @@ var damage: int
 var pierce: int
 var attack_speed: float
 var range: int
+var pops: int
 
 var can_pop_camo: bool
 var can_pop_lead: bool
@@ -148,7 +149,7 @@ func placement():
 func give_exp(amount):
 	current_exp += amount
 	if current_exp >= exp_dict.get(current_level):
-		current_exp = 0
+		current_exp = current_exp - exp_dict.get(current_level)
 		current_level += 1 
 		play_anim("ability")
 
@@ -187,6 +188,9 @@ func play_anim(anim):
 			$anim.play("max_idle")
 		else:
 			$anim.play("default_idle")
+
+func add_pops(amount):
+	pops += amount
 
 func delete():
 	Global.current_hero = null

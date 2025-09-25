@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://7qoqke8dp5df"]
+
+[ext_resource type="Script" uid="uid://bmv0ko8kvtvkm" path="res://minor_scripts/teste.gd" id="1_h3rba"]
+[ext_resource type="Texture2D" uid="uid://dfr6wn30htcxl" path="res://assets/GUI/arrow.png" id="2_mh6y5"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_h3rba")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+position = Vector2(542, 465)
+texture = ExtResource("2_mh6y5")
