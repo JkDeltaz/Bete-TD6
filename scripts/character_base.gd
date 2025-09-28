@@ -22,6 +22,7 @@ var can_place = false
 var selected = false
 
 @onready var range_area: Area2D = get_node("range_area")
+@onready var range_area_collision: CollisionShape2D = range_area.get_node("collision")
 @onready var space_occupied: Area2D = get_node("space_occupied")
 
 @onready var file: String
@@ -36,9 +37,10 @@ var attacking: bool = false
 var looking_at
 
 func _ready() -> void:
+	range_area_collision.shape.resource_local_to_scene = true
 	if not $selectBtn.is_connected("pressed", Callable(self, "selectBtn_pressed")):
 		$selectBtn.connect("pressed", Callable(self, "selectBtn_pressed"))
-	$range_area.get_node("collision").shape.radius = range
+	$range_area.get_node("collision").shape.radius = range*5
 
 func selectBtn_pressed():
 	Gui.show_character_menu(self)
@@ -145,8 +147,10 @@ func match_effects(effect, effect_type, amount):
 		$circle_sprite.scale.x *= ratio
 		$circle_sprite.scale.y *= ratio
 
+signal pops_increased
 func add_pops(amount):
 	pops += amount
+	emit_signal("pops_increased", amount)
 
 func delete():
 	queue_free()

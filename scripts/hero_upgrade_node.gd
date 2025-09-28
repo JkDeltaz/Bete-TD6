@@ -1,6 +1,6 @@
 extends Node2D
 
-var character
+var character: hero_base
 var mouse_inside = false
 
 var selling_value: int
@@ -13,8 +13,10 @@ func _ready() -> void:
 	visible = false
 
 func _process(_delta):
-	manage_selling_money()
-	manage_levelExp()
+	if character != null and is_instance_valid(character):
+		manage_selling_money()
+		manage_levelExp()
+		get_required_exp()
 	
 	if Input.is_action_just_pressed("left_mouse") and not mouse_inside:
 		hide_menu()
@@ -56,6 +58,12 @@ func manage_levelExp():
 		$levelUp_node/expBar.value = character.current_exp
 		$levelUp_node/expBar.max_value = character.exp_dict.get(character.current_level)
 
+var cost
+func get_required_exp():
+	var ratio = float(character.current_exp) / float(character.exp_dict.get(character.current_level))
+	cost = 10 * character.exp_dict.get(character.current_level) * (1 - ratio)
+	$unlockUpgrade_node/cost_text.text = str(cost)
+
 # SIGNALS
 func _on_click_off_area_mouse_entered() -> void:
 	mouse_inside = true
@@ -92,3 +100,8 @@ func _on_sell_btn_pressed() -> void:
 	Global.action_points += character.cost
 	hide_menu()
 	character.delete()
+
+
+func _on_buy_btn_pressed() -> void:
+	Global.action_points -= cost
+	character.current_level += 1

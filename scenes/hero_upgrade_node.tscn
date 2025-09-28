@@ -344,6 +344,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="pressed" from="unlockUpgrade_node/buy_btn" to="." method="_on_buy_btn_pressed"]
 [connection signal="pressed" from="priority_node/left_arrow" to="." method="_on_left_arrow_pressed"]
 [connection signal="pressed" from="priority_node/right_arrow" to="." method="_on_right_arrow_pressed"]
 [connection signal="mouse_entered" from="click_off_area" to="." method="_on_click_off_area_mouse_entered"]

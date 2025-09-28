@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://djfej8svhsx3"]
+[gd_scene load_steps=13 format=3 uid="uid://djfej8svhsx3"]
 
 [ext_resource type="Script" uid="uid://bk4ihxw26yusa" path="res://hero_scripts/caio.gd" id="1_o1up8"]
 [ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_y8bni"]
 [ext_resource type="Texture2D" uid="uid://begfnhuwnab81" path="res://assets/hero_assets/caio/HackerCaioIdle.png" id="3_m4bpq"]
 [ext_resource type="Texture2D" uid="uid://c4bc5jcdakq4d" path="res://assets/hero_assets/caio/HackerCaioAbillity.png" id="3_o1up8"]
+[ext_resource type="Texture2D" uid="uid://bnk2gj5f8rnwi" path="res://assets/hero_assets/caio/HackerCaioIdleMax.png" id="5_dje7j"]
 
 [sub_resource type="Animation" id="Animation_dje7j"]
 length = 0.001
@@ -163,11 +164,66 @@ tracks/3/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_bg8h7"]
+resource_name = "max_idle"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_dje7j")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_poem2"]
 _data = {
 &"RESET": SubResource("Animation_dje7j"),
 &"default_ability": SubResource("Animation_m4bpq"),
-&"default_idle": SubResource("Animation_1788v")
+&"default_idle": SubResource("Animation_1788v"),
+&"max_idle": SubResource("Animation_bg8h7")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_poem2"]
@@ -228,6 +284,10 @@ offset_bottom = 56.0
 focus_mode = 0
 flat = true
 
+[node name="nala_debuff_timer" type="Timer" parent="."]
+wait_time = 1.5
+
 [connection signal="animation_changed" from="anim" to="." method="_on_anim_animation_changed"]
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
 [connection signal="animation_started" from="anim" to="." method="_on_anim_animation_started"]
+[connection signal="timeout" from="nala_debuff_timer" to="." method="_on_nala_debuff_timer_timeout"]

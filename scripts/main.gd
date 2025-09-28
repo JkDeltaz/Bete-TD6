@@ -14,11 +14,14 @@ signal single_bloon_spawned
 signal round_ended
 
 func _ready():
+	Gui.visible = true
 	get_child(0).connect("all_bloons_popped", Callable(self, "end_round"))
 
 func _process(_delta):
 	if round_started:
 		spawn_bloons()
+	if $placeholder_background/map_path.get_children() == [] and ongoing_round:
+		$bug_catcher.start()
 
 func spawn_bloons():
 	round_started = false
@@ -55,7 +58,7 @@ func get_bloon(bloon_name):
 	return "res://bloons/"+bloon_name+".tscn"
 
 func round_exp(round):
-	var total = 4000
+	var total = 40
 	for i in range(1, round):
 		if i <= 20:
 			total += 20
@@ -64,3 +67,7 @@ func round_exp(round):
 		elif i > 50 and i <= 100:
 			total += 90
 	return total
+
+
+func _on_bug_catcher_timeout() -> void:
+	ongoing_round = false

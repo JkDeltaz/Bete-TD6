@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b05qqxejn6k1y"]
 
 [ext_resource type="Script" uid="uid://bmxvfutbv538c" path="res://ability_scripts/luna_hack.gd" id="1_8nc3p"]
-[ext_resource type="Texture2D" uid="uid://cmd4wwc36opfc" path="res://assets/ability_icons/Logo_Luna.jpg" id="2_xpxuv"]
+[ext_resource type="Texture2D" uid="uid://sn6a0cpjwrwy" path="res://assets/ability_icons/lunaIcon.png" id="2_14r1m"]
 [ext_resource type="Texture2D" uid="uid://ywpipwkf3slk" path="res://assets/GUI/progress_bar_black.png" id="3_14r1m"]
 
 [node name="LunaHack" type="Control"]
@@ -11,12 +11,14 @@ mouse_filter = 2
 script = ExtResource("1_8nc3p")
 
 [node name="sprite" type="Sprite2D" parent="."]
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("2_xpxuv")
+position = Vector2(0, -4)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("2_14r1m")
 region_rect = Rect2(-1.05347, -0.426697, 721.053, 717.427)
 
 [node name="progress_bar" type="TextureProgressBar" parent="."]
 modulate = Color(1, 1, 1, 0.536)
+layout_mode = 0
 offset_left = -28.0
 offset_top = -27.0
 offset_right = 484.0

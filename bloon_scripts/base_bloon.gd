@@ -20,6 +20,8 @@ var bloons_spawned: float = 0
 
 var immunity_to: Area2D
 
+var add_pop_to
+
 signal finished_spawning
 
 var immunity_timer: Timer
@@ -89,9 +91,19 @@ func damage_bloon(projectile, damage):
 func pop(projectile, remaining_damage):
 	$anim.play("pop")
 	
-	if projectile != null and projectile.get_parent().has_method("pierced_bloon"):
-		projectile.get_parent().pierced_bloon(self)
+	if projectile != null:
+		if projectile.get_parent().has_method("pierced_bloon"):
+			projectile.get_parent().pierced_bloon(self)
+			
+		if "character" in projectile.get_parent():
+			add_pop_to = projectile.get_parent().character
+		else:
+			add_pop_to = projectile.get_parent()
 	
+	for debuff in debuffs:
+		if debuff.get("effect") == "remove_layers":
+			Global.action_points += len(child_bloon) * debuff.get("effect_amount")
+			return
 	
 	for bloon_layer in child_bloon:
 		bloons_spawned = 0 # bug: Spawnnando + amarelo
@@ -100,7 +112,10 @@ func pop(projectile, remaining_damage):
 				remaining_damage -= bloon[1]
 				Global.action_points += 1
 				if projectile != null:
-					projectile.get_parent().character.add_pops(1)
+					if "character" in projectile.get_parent():
+						projectile.get_parent().character.add_pops(1)
+					else:
+						projectile.get_parent().add_pops(1)
 				continue
 			
 			var bloon_instance = load(bloon[0]).instantiate()
@@ -129,6 +144,8 @@ func _on_anim_animation_finished(anim_name: StringName) -> void:
 		delete()
 
 func delete():
+	if add_pop_to != null and is_instance_valid(add_pop_to):
+		add_pop_to.add_pops(1)
 	Global.action_points += 1
 	call_deferred("queue_free")
 

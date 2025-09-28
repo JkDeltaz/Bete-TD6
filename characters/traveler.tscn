@@ -1,11 +1,14 @@
 [gd_scene load_steps=15 format=3 uid="uid://dc1o0jc4mbdr0"]
 
 [ext_resource type="Script" uid="uid://bqnfjxrtn4ohq" path="res://character_scripts/traveler.gd" id="1_poem2"]
-[ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_gangq"]
 [ext_resource type="Texture2D" uid="uid://drw0rglnysrf8" path="res://assets/character_assets/viajante_Idle.png" id="3_dc4x5"]
 [ext_resource type="Texture2D" uid="uid://bu4jh2n1r2di6" path="res://assets/character_assets/Viajante_Attack.png" id="4_nsiwn"]
 [ext_resource type="Texture2D" uid="uid://dgw17ggh4pyd7" path="res://assets/character_assets/viajante/viajante_icon.png" id="5_xgrcv"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="6_5nhrv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lcmum"]
+resource_local_to_scene = true
+load_path = "res://.godot/imported/circle.png-1f4cc87a062d639967ca16a5a0666f4a.ctex"
 
 [sub_resource type="Animation" id="Animation_nsiwn"]
 length = 0.001
@@ -201,16 +204,20 @@ _data = {
 &"shoot": SubResource("Animation_dc4x5")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_poem2"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_5nhrv"]
+resource_local_to_scene = true
 radius = 160.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gangq"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78561"]
+resource_local_to_scene = true
 size = Vector2(124.75, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xfyv"]
+resource_local_to_scene = true
 size = Vector2(76, 111)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xgrcv"]
+resource_local_to_scene = true
 
 [node name="traveler" type="Node2D"]
 script = ExtResource("1_poem2")
@@ -218,7 +225,7 @@ script = ExtResource("1_poem2")
 [node name="circle_sprite" type="Sprite2D" parent="."]
 modulate = Color(0, 0.862745, 1, 0.490196)
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("2_gangq")
+texture = SubResource("CompressedTexture2D_lcmum")
 
 [node name="sprite" type="Sprite2D" parent="."]
 rotation = -1.5708
@@ -237,7 +244,7 @@ autoplay = "idle"
 collision_mask = 2
 
 [node name="collision" type="CollisionShape2D" parent="range_area"]
-shape = SubResource("CircleShape2D_poem2")
+shape = SubResource("CircleShape2D_5nhrv")
 
 [node name="hitbox" type="Area2D" parent="."]
 collision_layer = 4
@@ -245,7 +252,7 @@ collision_mask = 8
 
 [node name="collision" type="CollisionShape2D" parent="hitbox"]
 position = Vector2(71.5, 49.5)
-shape = SubResource("RectangleShape2D_gangq")
+shape = SubResource("RectangleShape2D_78561")
 disabled = true
 debug_color = Color(0.991456, 0, 0.19694, 0.42)
 

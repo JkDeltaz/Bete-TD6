@@ -149,9 +149,11 @@ func placement():
 func give_exp(amount):
 	current_exp += amount
 	if current_exp >= exp_dict.get(current_level):
-		current_exp = current_exp - exp_dict.get(current_level)
-		current_level += 1 
+		var exp_remaining = current_exp - exp_dict.get(current_level)
+		current_exp = 0
+		current_level += 1
 		play_anim("ability")
+		give_exp(exp_remaining)
 
 #character.bought_upgrade(effects, function_called, parameters)
 func bought_upgrade(effects, function_called, parameters):
@@ -189,8 +191,10 @@ func play_anim(anim):
 		else:
 			$anim.play("default_idle")
 
+signal pops_increased
 func add_pops(amount):
 	pops += amount
+	emit_signal("pops_increased", amount)
 
 func delete():
 	Global.current_hero = null

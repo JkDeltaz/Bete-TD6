@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://7qycg6672jki"]
+[gd_scene load_steps=12 format=3 uid="uid://7qycg6672jki"]
 
 [ext_resource type="Texture2D" uid="uid://e8s7spwq1yrg" path="res://assets/bloons/red_bloon.png" id="1_2o3p7"]
 [ext_resource type="Script" uid="uid://chl32oi6p7fkw" path="res://bloon_scripts/red_bloon.gd" id="1_4y4nd"]
+[ext_resource type="Texture2D" uid="uid://biaqulu1ybxbj" path="res://assets/bloons/shadow.png" id="2_7dqr3"]
 [ext_resource type="Script" uid="uid://c16i0wnjcs74t" path="res://scripts/hurtbox.gd" id="3_46htm"]
 [ext_resource type="Texture2D" uid="uid://dmps4gn13attb" path="res://assets/bloons/bloon_pop.png" id="3_ci3ma"]
 
@@ -180,6 +181,11 @@ radius = 21.0238
 rotates = false
 loop = false
 script = ExtResource("1_4y4nd")
+
+[node name="shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 23)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_7dqr3")
 
 [node name="sprite" type="Sprite2D" parent="."]
 position = Vector2(0, 6.608)

@@ -1,17 +1,15 @@
 extends Node2D
 
-var increase_damage_amount = 2
+var increase_damage_amount = 3
 var increase_pierce_amount = 2
 var time_remaining = 6
 var money = 0
 
-var starting_pops = 0
-var pops_while_buffed = 0
 
 func _ready():
-	starting_pops = get_parent().pops
 	get_parent().damage += increase_damage_amount
 	get_parent().pierce += increase_pierce_amount
+	get_parent().connect("pops_increased", Callable(self, "add_money"))
 	$timer.start()
 	$timer.connect("timeout", Callable(self, "timer_timeout"))
 
@@ -22,3 +20,6 @@ func timer_timeout():
 	get_parent().damage -= increase_damage_amount
 	get_parent().pierce -= increase_pierce_amount
 	queue_free()
+
+func add_money(amount):
+	Global.action_points += amount * money

@@ -16,6 +16,8 @@ func _ready():
 
 func _process(_delta: float):
 	progress_bar.value = lerp(progress_bar.value, cd_timer.time_left, 0.1)
+	if not is_instance_valid(character) or character == null:
+		queue_free()
 
 func start_timer():
 	button.disabled = true

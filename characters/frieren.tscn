@@ -168,10 +168,12 @@ _data = {
 &"shoot": SubResource("Animation_dc4x5")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_poem2"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ryn6i"]
+resource_local_to_scene = true
 radius = 160.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8xfyv"]
+resource_local_to_scene = true
 size = Vector2(76, 111)
 
 [node name="frieren" type="Node2D"]
@@ -201,7 +203,7 @@ collision_mask = 2
 
 [node name="collision" type="CollisionShape2D" parent="range_area"]
 visible = false
-shape = SubResource("CircleShape2D_poem2")
+shape = SubResource("CircleShape2D_ryn6i")
 
 [node name="space_occupied" type="Area2D" parent="."]
 collision_layer = 16

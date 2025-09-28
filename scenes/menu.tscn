@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2tg4fgqlk42l"]
+
+[ext_resource type="Script" uid="uid://djl7l8xrqr8u" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://d2pwim3kqijl" path="res://assets/menu/Bloons_Pop_Background.jpg" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://b2nw8iiwkr3dv" path="res://assets/menu/title.png" id="3_con2f"]
+
+[node name="menu" type="Node2D"]
+position = Vector2(2, 28)
+script = ExtResource("1_vjb58")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(892, 466)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("1_yqeox")
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(888, 525)
+scale = Vector2(1.27, 1.27)
+skew = -0.0349066
+texture = ExtResource("3_con2f")
