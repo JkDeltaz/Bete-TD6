@@ -1,17 +1,21 @@
 [gd_scene load_steps=4 format=3 uid="uid://d2tg4fgqlk42l"]
 
 [ext_resource type="Script" uid="uid://djl7l8xrqr8u" path="res://scripts/menu.gd" id="1_vjb58"]
-[ext_resource type="Texture2D" uid="uid://d2pwim3kqijl" path="res://assets/menu/Bloons_Pop_Background.jpg" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://b2nw8iiwkr3dv" path="res://assets/menu/title.png" id="3_con2f"]
+[ext_resource type="VideoStream" uid="uid://txu0cvvyiqvm" path="res://assets/menu/genshin-impact-bg.ogv" id="3_mhnvy"]
 
 [node name="menu" type="Node2D"]
 position = Vector2(2, 28)
 script = ExtResource("1_vjb58")
 
-[node name="background" type="Sprite2D" parent="."]
-position = Vector2(892, 466)
-scale = Vector2(1.6, 1.6)
-texture = ExtResource("1_yqeox")
+[node name="background" type="VideoStreamPlayer" parent="."]
+offset_left = -2.0
+offset_top = -28.0
+offset_right = 2558.0
+offset_bottom = 1412.0
+scale = Vector2(0.688, 0.688)
+stream = ExtResource("3_mhnvy")
+autoplay = true
 
 [node name="Title" type="Sprite2D" parent="."]
 position = Vector2(888, 525)
