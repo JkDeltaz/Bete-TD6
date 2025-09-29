@@ -229,14 +229,15 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_poem2"]
 radius = 450.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xfyv"]
-size = Vector2(79, 119)
+[sub_resource type="CircleShape2D" id="CircleShape2D_dje7j"]
+radius = 40.0
 
 [node name="caio" type="Node2D"]
 rotation = 1.5708
 script = ExtResource("1_o1up8")
 
 [node name="circle_sprite" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(0, 0.862745, 1, 0.490196)
 scale = Vector2(7, 7)
 texture = ExtResource("2_y8bni")
@@ -256,12 +257,14 @@ libraries = {
 autoplay = "default_idle"
 
 [node name="range_area" type="Area2D" parent="."]
+visible = false
 collision_mask = 2
 
 [node name="collision" type="CollisionShape2D" parent="range_area"]
 shape = SubResource("CircleShape2D_poem2")
 
 [node name="detect_characters" type="Area2D" parent="."]
+visible = false
 collision_layer = 0
 collision_mask = 16
 
@@ -273,8 +276,8 @@ collision_layer = 16
 collision_mask = 48
 
 [node name="collision" type="CollisionShape2D" parent="space_occupied"]
-position = Vector2(-1.5, -1.49999)
-shape = SubResource("RectangleShape2D_8xfyv")
+position = Vector2(5.99999, -2.00002)
+shape = SubResource("CircleShape2D_dje7j")
 
 [node name="selectBtn" type="Button" parent="."]
 offset_left = -29.0

@@ -68,6 +68,6 @@ func _on_right_arrow_pressed() -> void:
 			$priority_node/priority.text = "Primeiro"
 
 func _on_sell_btn_pressed() -> void:
-	Global.action_points += character.cost
+	Global.action_points += character.cost * 0.75
 	hide_menu()
 	character.queue_free()

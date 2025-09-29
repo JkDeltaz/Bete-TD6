@@ -9,17 +9,16 @@ _data = {
 }
 point_count = 13
 
-[node name="placeholder_background" type="Node2D"]
+[node name="monkey_meadow" type="Node2D"]
 scale = Vector2(1.67, 1.67)
 script = ExtResource("1_1ko2v")
 
 [node name="map_sprite" type="Sprite2D" parent="."]
-position = Vector2(539.521, 306.587)
+position = Vector2(536.527, 306.587)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("2_mhjuc")
 
 [node name="map_path" type="Path2D" parent="."]
-scale = Vector2(1, 1)
 curve = SubResource("Curve2D_47yx8")
 
 [node name="path_area" type="Area2D" parent="."]
@@ -36,15 +35,12 @@ polygon = PackedVector2Array(329.341, 213.772, 331.138, 185.629, 555.09, 197.605
 
 [node name="collision3" type="CollisionPolygon2D" parent="path_area"]
 position = Vector2(-174.85, 154.491)
-scale = Vector2(1, 1)
 polygon = PackedVector2Array(346.108, 347.305, 333.533, 274.252, 346.108, 219.162, 355.09, 201.198, 407.186, 197.006, 561.078, 201.796, 709.581, 201.796, 840.12, 194.012, 837.725, 207.784, 713.772, 217.365, 497.605, 217.964, 408.982, 216.168, 377.844, 237.126, 362.275, 282.036, 376.647, 355.09, 489.222, 352.096, 513.772, 297.006, 511.377, 233.533, 551.497, 231.138, 541.916, 340.719, 497.006, 374.85, 382.036, 371.258)
 
 [node name="collision4" type="CollisionPolygon2D" parent="path_area"]
 position = Vector2(135.928, 271.856)
-scale = Vector2(1, 1)
 polygon = PackedVector2Array(338.323, 231.138, 344.311, 197.006, 553.892, 186.826, 653.293, 176.647, 669.461, 91.6168, 669.461, -12.5749, 661.078, -73.6527, 568.264, -70.6587, 555.09, -4.19162, 540.12, 70.6587, 524.551, 71.8563, 542.515, -73.6527, 578.443, -84.4312, 631.138, -90.4192, 674.85, -80.8383, 681.437, 158.683, 645.509, 198.802, 517.964, 201.198, 364.072, 217.365, 347.305, 398.204, 337.725, 397.006)
 
 [node name="collision5" type="CollisionPolygon2D" parent="path_area"]
 position = Vector2(-62.8742, 161.677)
-scale = Vector2(1, 1)
 polygon = PackedVector2Array(435.329, 166.467, 435.928, 114.97, 400, 117.365, 400.599, 168.862)

@@ -1,26 +1,11 @@
-[gd_scene load_steps=13 format=3 uid="uid://bdqcioasdj3o5"]
+[gd_scene load_steps=12 format=3 uid="uid://bdqcioasdj3o5"]
 
 [ext_resource type="Script" uid="uid://dqpj4sr5nv30r" path="res://bloon_scripts/black_bloon.gd" id="1_alrc0"]
-[ext_resource type="Texture2D" uid="uid://bjeebe2c4vk55" path="res://assets/bloons/pink_bloon.png" id="2_alrc0"]
 [ext_resource type="Texture2D" uid="uid://biaqulu1ybxbj" path="res://assets/bloons/shadow.png" id="2_fqb0s"]
 [ext_resource type="Texture2D" uid="uid://cltoexxocqhmk" path="res://assets/bloons/black_bloon.png" id="3_alrc0"]
 [ext_resource type="Texture2D" uid="uid://dmps4gn13attb" path="res://assets/bloons/bloon_pop.png" id="3_fqb0s"]
 [ext_resource type="Script" uid="uid://c16i0wnjcs74t" path="res://scripts/hurtbox.gd" id="4_kehga"]
-
-[sub_resource type="Animation" id="Animation_13na0"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_alrc0")]
-}
+[ext_resource type="Texture2D" uid="uid://ik3wua6i5ekr" path="res://assets/bloons/camo_sprite.png" id="6_fqb0s"]
 
 [sub_resource type="Animation" id="Animation_4y4nd"]
 resource_name = "default"
@@ -131,7 +116,6 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_46htm"]
 _data = {
-&"RESET": SubResource("Animation_13na0"),
 &"default": SubResource("Animation_4y4nd"),
 &"pop": SubResource("Animation_ci3ma")
 }
@@ -154,7 +138,7 @@ texture = ExtResource("2_fqb0s")
 
 [node name="sprite" type="Sprite2D" parent="."]
 scale = Vector2(0.378, 0.3)
-texture = ExtResource("2_alrc0")
+texture = ExtResource("3_alrc0")
 hframes = 3
 vframes = 2
 
@@ -164,6 +148,7 @@ libraries = {
 }
 
 [node name="hurtbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(0, 3.608)
 collision_layer = 8
 collision_mask = 4
@@ -174,6 +159,7 @@ position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_yoe1j")
 
 [node name="detect_area" type="Area2D" parent="."]
+visible = false
 position = Vector2(0, 12.608)
 collision_layer = 2
 
@@ -181,5 +167,10 @@ collision_layer = 2
 position = Vector2(0, -15)
 shape = SubResource("CircleShape2D_ci3ma")
 debug_color = Color(0.94431, 6.73831e-06, 0.597658, 0.42)
+
+[node name="camo_sprite" type="Sprite2D" parent="."]
+modulate = Color(0.362829, 0.362829, 0.362829, 1)
+scale = Vector2(0.378, 0.3)
+texture = ExtResource("6_fqb0s")
 
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

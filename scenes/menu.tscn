@@ -1,24 +1,50 @@
-[gd_scene load_steps=4 format=3 uid="uid://d2tg4fgqlk42l"]
+[gd_scene load_steps=6 format=3 uid="uid://d2tg4fgqlk42l"]
 
 [ext_resource type="Script" uid="uid://djl7l8xrqr8u" path="res://scripts/menu.gd" id="1_vjb58"]
 [ext_resource type="Texture2D" uid="uid://b2nw8iiwkr3dv" path="res://assets/menu/title.png" id="3_con2f"]
 [ext_resource type="VideoStream" uid="uid://txu0cvvyiqvm" path="res://assets/menu/genshin-impact-bg.ogv" id="3_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="4_mhnvy"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="5_4ytvr"]
 
 [node name="menu" type="Node2D"]
-position = Vector2(2, 28)
 script = ExtResource("1_vjb58")
 
 [node name="background" type="VideoStreamPlayer" parent="."]
-offset_left = -2.0
-offset_top = -28.0
-offset_right = 2558.0
-offset_bottom = 1412.0
+offset_right = 2560.0
+offset_bottom = 1440.0
 scale = Vector2(0.688, 0.688)
 stream = ExtResource("3_mhnvy")
 autoplay = true
+loop = true
 
 [node name="Title" type="Sprite2D" parent="."]
-position = Vector2(888, 525)
-scale = Vector2(1.27, 1.27)
+position = Vector2(896, 488)
+scale = Vector2(1.15, 1.15)
 skew = -0.0349066
 texture = ExtResource("3_con2f")
+
+[node name="button_bg" type="NinePatchRect" parent="."]
+offset_left = 762.0
+offset_top = 792.0
+offset_right = 1057.0
+offset_bottom = 915.0
+texture = ExtResource("4_mhnvy")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="playBtn" type="Button" parent="button_bg"]
+offset_left = 36.0
+offset_top = 35.0
+offset_right = 1547.0
+offset_bottom = 544.0
+scale = Vector2(0.15, 0.15)
+focus_mode = 0
+mouse_force_pass_scroll_events = false
+theme_override_fonts/font = ExtResource("5_4ytvr")
+theme_override_font_sizes/font_size = 500
+text = "Jogar"
+flat = true
+
+[connection signal="pressed" from="button_bg/playBtn" to="." method="_on_play_btn_pressed"]

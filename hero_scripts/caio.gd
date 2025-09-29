@@ -33,7 +33,7 @@ func _ready():
 
 	current_priority = "first"
 
-	cost = 200
+	cost = 500
 	super()
 
 # Eu sou meio idiota, não sou? Eu já devo estar aproximando 200 horas nesse projeto

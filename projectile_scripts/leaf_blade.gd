@@ -24,6 +24,10 @@ func _ready():
 	var sprites = ["res://assets/character_assets/viajante/leaf_02_viajante.png", "res://assets/character_assets/viajante/viajante_leaf.png"]
 	var random_sprite = sprites[randi_range(0, 1)]
 	$sprite.texture = load(random_sprite)
+	if character.can_pop_camo:
+		$hitbox.set_collision_mask_value(7, true)
+	if character.can_pop_lead:
+		$hitbox.set_collision_mask_value(8, true)
 
 func _process(delta):
 	velocity = dir * speed * 3

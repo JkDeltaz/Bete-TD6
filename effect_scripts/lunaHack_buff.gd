@@ -10,6 +10,7 @@ func _ready():
 	get_parent().damage += increase_damage_amount
 	get_parent().pierce += increase_pierce_amount
 	get_parent().connect("pops_increased", Callable(self, "add_money"))
+	$timer.wait_time = time_remaining
 	$timer.start()
 	$timer.connect("timeout", Callable(self, "timer_timeout"))
 

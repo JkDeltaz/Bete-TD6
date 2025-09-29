@@ -7,7 +7,7 @@
 [node name="main" type="Node2D"]
 script = ExtResource("1_o5qli")
 
-[node name="placeholder_background" parent="." instance=ExtResource("2_0wfyh")]
+[node name="monkey_meadow" parent="." instance=ExtResource("2_0wfyh")]
 
 [node name="character_holder" type="Node2D" parent="."]
 

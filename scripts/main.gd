@@ -20,22 +20,44 @@ func _ready():
 func _process(_delta):
 	if round_started:
 		spawn_bloons()
-	if $placeholder_background/map_path.get_children() == [] and ongoing_round:
+	if get_child(0).get_node("map_path").get_children() == [] and ongoing_round:
 		$bug_catcher.start()
 
 func spawn_bloons():
 	round_started = false
 	ongoing_round = true
+	var current_timer = 0.45
 	
 	for bloon_group in rounds.get(str(Global.current_round)):
+		if type_string(typeof(bloon_group)) == "float":
+			continue
 		for i in range(bloon_group[1]):
 			total_bloons += 1
 	
 	for bloon_group in rounds.get(str(Global.current_round)):
+		if type_string(typeof(bloon_group)) == "float":
+			current_timer = bloon_group
+			continue
+		
+		if bloon_group[1] > 20:
+			current_timer = 0.3
+		if bloon_group[1] > 40:
+			current_timer = 0.25
+		if bloon_group[1] > 60:
+			current_timer = 0.2
+		if bloon_group[1] >= 90:
+			current_timer = 0.1
+		
 		for i in range(bloon_group[1]):
-			await get_tree().create_timer(0.45).timeout
-			var bloon_instance = load(get_bloon(bloon_group[0])).instantiate()
-			$placeholder_background/map_path.add_child(bloon_instance)
+			await get_tree().create_timer(current_timer).timeout
+			
+			var path_n_properties = get_bloon(bloon_group[0])
+			var bloon_instance = load(path_n_properties[0]).instantiate()
+			
+			for property in path_n_properties.slice(1):
+				bloon_instance.set(property, true)
+			
+			get_child(0).get_node("map_path").add_child(bloon_instance)
 			bloons_spawned += 1
 			emit_signal("single_bloon_spawned")
 
@@ -44,18 +66,39 @@ func start_round():
 		round_started = true
 
 func end_round():
+	Global.current_round += 1
+	ongoing_round = false
 	if Global.current_hero != null and is_instance_valid(Global.current_hero) and total_bloons == bloons_spawned:
 		Global.current_hero.give_exp(round_exp(Global.current_round))
-		Global.current_round += 1
-		ongoing_round = false
-		if Global.autoplay:
-			start_round()
-		emit_signal("round_ended")
+	if Global.autoplay:
+		start_round()
+	emit_signal("round_ended")
 
 # UTILS
 
-func get_bloon(bloon_name):
-	return "res://bloons/"+bloon_name+".tscn"
+func get_bloon(bloon_name: String) -> Array:
+	var bloon_n_property: Array = []
+	var base_name := bloon_name
+	var removed_camo = false
+	
+	# --- Detecta e remove apenas o camo do path ---
+	if "camo" in base_name:
+		bloon_n_property.append("camo")
+		base_name = base_name.replace("camo_", "")
+		removed_camo = true
+	
+	# --- Mantém regrow e lead no path ---
+	# (não removemos "regrow_" nem "lead_")
+	
+	# --- Path principal ---
+	if removed_camo and "_" not in base_name:
+		bloon_n_property.insert(0, "res://bloons/%s_bloon.tscn" % base_name)
+	elif "regrow" in base_name:
+		bloon_n_property.insert(0, "res://bloons/regrow/%s.tscn" % base_name)
+	else:
+		bloon_n_property.insert(0, "res://bloons/%s.tscn" % base_name)
+	
+	return bloon_n_property
 
 func round_exp(round):
 	var total = 40

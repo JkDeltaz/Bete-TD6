@@ -19,6 +19,10 @@ func _ready():
 	pierce_left -= 1
 	var random_scale = randf_range(5, 6)
 	scale = Vector2(random_scale, random_scale)
+	if character.can_pop_camo:
+		$hitbox.set_collision_mask_value(7, true)
+	if character.can_pop_lead:
+		$hitbox.set_collision_mask_value(8, true)
 
 func _process(delta):
 	move_and_slide()

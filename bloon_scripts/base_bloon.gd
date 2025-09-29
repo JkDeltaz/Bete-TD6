@@ -5,7 +5,10 @@ var speed: float
 
 var immune_to_explosion: bool = false
 var immune_to_ice: bool = false
+var immune_to_magic: bool = false
 var camo: bool = false
+var lead: bool = false
+var regrow: bool = false
 
 var health = 1
 
@@ -26,9 +29,12 @@ signal finished_spawning
 
 var immunity_timer: Timer
 
+@onready var detect_area: Area2D = get_node("detect_area")
+@onready var hurtbox: Area2D = get_node("hurtbox")
+
 func _ready():
 	self.loop = false
-	if $anim.current_animation != "pop":
+	if $anim.current_animation != "pop" and not camo:
 		$anim.play("default")
 	
 	immunity_timer = Timer.new()
@@ -42,6 +48,11 @@ func _ready():
 	one_sec_timer.wait_time = 1
 	add_child(one_sec_timer)
 	one_sec_timer.connect("timeout", Callable(self, "one_sec_timeout"))
+	
+	get_node("camo_sprite").visible = camo
+	if camo:
+		detect_area.set_collision_layer_value(7, true)
+		detect_area.set_collision_layer_value(2, false)
 
 func remove_immunity():
 	immunity_to = null
@@ -90,6 +101,7 @@ func damage_bloon(projectile, damage):
 
 func pop(projectile, remaining_damage):
 	$anim.play("pop")
+	$camo_sprite.visible = false
 	
 	if projectile != null:
 		if projectile.get_parent().has_method("pierced_bloon"):
@@ -112,13 +124,14 @@ func pop(projectile, remaining_damage):
 				remaining_damage -= bloon[1]
 				Global.action_points += 1
 				if projectile != null:
-					if "character" in projectile.get_parent():
+					if "character" in projectile.get_parent() and is_instance_valid(projectile.get_parent().character):
 						projectile.get_parent().character.add_pops(1)
 					else:
 						projectile.get_parent().add_pops(1)
 				continue
 			
 			var bloon_instance = load(bloon[0]).instantiate()
+			bloon_instance.camo = self.camo
 			get_parent().call_deferred("add_child", bloon_instance)
 			bloons_spawned += 1
 			bloon_instance.immunity_to = projectile

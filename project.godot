@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BTD6"
-run/main_scene="uid://co81kni644qyq"
+run/main_scene="uid://d2tg4fgqlk42l"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]
@@ -25,6 +25,7 @@ window/size/viewport_width=1760
 window/size/viewport_height=990
 window/size/mode=3
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://db8hkm828kiax"
 
 [input]
 
@@ -48,6 +49,7 @@ left_mouse={
 2d_physics/layer_5="character_area"
 2d_physics/layer_6="world_area"
 2d_physics/layer_7="camo_bloon"
+2d_physics/layer_8="lead_bloon"
 
 [rendering]
 

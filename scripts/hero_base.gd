@@ -40,7 +40,7 @@ var exp_dict = {
 	17: 20700,
 	18: 16470,
 	19: 17280,
-	20: 9999999999999
+	20: 20000
 }
 
 var buying = false
@@ -53,8 +53,6 @@ var selected = false
 @onready var file: String
 @onready var json_as_text
 @onready var upgrades
-
-var upgrade_path = [0, 0, 0] 
 
 var current_target
 

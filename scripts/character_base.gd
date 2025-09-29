@@ -52,6 +52,7 @@ func deselect():
 	selected = false
 
 func _process(_delta):
+	manage_popping_types()
 	$range_area.get_node("collision").shape.radius = range
 	if $anim.current_animation != "idle":
 		$anim.speed_scale = attack_speed
@@ -60,6 +61,11 @@ func _process(_delta):
 	
 	if not buying:
 		var bloons = range_area.get_overlapping_areas()
+		
+		for bloon in bloons:
+			if bloon.get_parent().camo == true and not can_pop_camo:
+				bloons.erase(bloon) 
+		
 		range_area.get_node("collision").shape.radius = range*5
 
 		if !bloons:
@@ -128,8 +134,11 @@ func bought_upgrade(effects, function_called, parameters):
 	
 	for effect in effects:
 		var effect_dict = effects.get(effect)
-		for effect_type in effect_dict:
-			match_effects(effect, effect_type, effect_dict.get(effect_type))
+		if effect_dict != {}:
+			for effect_type in effect_dict:
+				match_effects(effect, effect_type, effect_dict.get(effect_type))
+		else:
+			match_effects(effect, "", 0)
 
 	
 	if function_called != "":
@@ -137,10 +146,13 @@ func bought_upgrade(effects, function_called, parameters):
 
 func match_effects(effect, effect_type, amount):
 	var last_range = range
-	
 	match effect:
 		"increase":
 			set(effect_type, get(effect_type)+amount)
+		"allow_camo":
+			can_pop_camo = true
+		"allow_lead":
+			can_pop_lead = true
 	
 	if effect_type == "range":
 		var ratio = float(range) / float(last_range)
@@ -151,6 +163,15 @@ signal pops_increased
 func add_pops(amount):
 	pops += amount
 	emit_signal("pops_increased", amount)
+
+func manage_popping_types():
+	var hitbox: Area2D
+	range_area.set_collision_mask_value(7, can_pop_camo)
+	if has_node("hitbox"):
+		hitbox = get_node("hitbox")
+	
+		hitbox.set_collision_mask_value(7, can_pop_camo)
+		hitbox.set_collision_mask_value(8, can_pop_lead)
 
 func delete():
 	queue_free()

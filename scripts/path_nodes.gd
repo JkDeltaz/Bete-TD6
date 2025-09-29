@@ -245,6 +245,7 @@ func _on_top_upgrade_btn_pressed() -> void:
 		character.upgrade_path[0] += 1
 		character.bought_upgrade(effects, function_called, parameters)
 		Global.action_points -= cost
+		character.cost += cost
 
 func _on_middle_upgrade_btn_pressed() -> void:
 	if character.upgrade_path[1] >= 4:
@@ -260,6 +261,7 @@ func _on_middle_upgrade_btn_pressed() -> void:
 		character.upgrade_path[1] += 1
 		character.bought_upgrade(effects, function_called, parameters)
 		Global.action_points -= cost
+		character.cost += cost
 
 func _on_bottom_upgrade_btn_pressed() -> void:
 	if character.upgrade_path[2] >= 4:
@@ -275,3 +277,4 @@ func _on_bottom_upgrade_btn_pressed() -> void:
 		character.upgrade_path[2] += 1
 		character.bought_upgrade(effects, function_called, parameters)
 		Global.action_points -= cost
+		character.cost += cost

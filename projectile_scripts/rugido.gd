@@ -17,6 +17,10 @@ func define_stats(damage: int, pierce: int, direction: Vector2, parent_rotation:
 
 func _ready():
 	pierce_left -= 1
+	if character.can_pop_camo:
+		$hitbox.set_collision_mask_value(7, true)
+	if character.can_pop_lead:
+		$hitbox.set_collision_mask_value(8, true)
 
 func _process(delta):
 	move_and_slide()

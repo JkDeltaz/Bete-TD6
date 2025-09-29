@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://dg3s02aeyq5yy"]
+[gd_scene load_steps=13 format=3 uid="uid://dg3s02aeyq5yy"]
 
 [ext_resource type="Script" uid="uid://bsculnqwuikeg" path="res://bloon_scripts/green_bloon.gd" id="1_sl4sr"]
 [ext_resource type="Texture2D" uid="uid://8yjf1i5s64g2" path="res://assets/bloons/green_bloon.png" id="2_sl4sr"]
 [ext_resource type="Texture2D" uid="uid://biaqulu1ybxbj" path="res://assets/bloons/shadow.png" id="2_um2mu"]
 [ext_resource type="Texture2D" uid="uid://dmps4gn13attb" path="res://assets/bloons/bloon_pop.png" id="4_u7we0"]
 [ext_resource type="Script" uid="uid://c16i0wnjcs74t" path="res://scripts/hurtbox.gd" id="5_yrwvq"]
+[ext_resource type="Texture2D" uid="uid://ik3wua6i5ekr" path="res://assets/bloons/camo_sprite.png" id="6_um2mu"]
 
 [sub_resource type="Animation" id="Animation_46htm"]
 length = 0.001
@@ -200,6 +201,7 @@ libraries = {
 }
 
 [node name="hurtbox" type="Area2D" parent="."]
+visible = false
 position = Vector2(0, 3.608)
 collision_layer = 8
 collision_mask = 4
@@ -210,6 +212,7 @@ position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_yoe1j")
 
 [node name="detect_area" type="Area2D" parent="."]
+visible = false
 position = Vector2(0, 12.608)
 collision_layer = 2
 
@@ -217,5 +220,12 @@ collision_layer = 2
 position = Vector2(0, -15)
 shape = SubResource("CircleShape2D_ci3ma")
 debug_color = Color(0.94431, 6.73831e-06, 0.597658, 0.42)
+
+[node name="camo_sprite" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.20297, 0.641991, 0.410159, 1)
+position = Vector2(0, 7)
+scale = Vector2(0.6, 0.476)
+texture = ExtResource("6_um2mu")
 
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

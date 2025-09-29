@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var speed = 300
 var damage = 1
-var character
+var character: character_base
 
 var pierce_left: int
 var pierce = 1
@@ -19,6 +19,10 @@ func _ready():
 	pierce_left -= 1
 	var random_scale = randf_range(1.5, 2.7)
 	scale = Vector2(random_scale, random_scale)
+	if character.can_pop_camo:
+		$hitbox.set_collision_mask_value(7, true)
+	if character.can_pop_lead:
+		$hitbox.set_collision_mask_value(8, true)
 
 func _process(delta):
 	velocity = dir * speed * 3

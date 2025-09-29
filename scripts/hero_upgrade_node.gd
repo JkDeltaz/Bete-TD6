@@ -14,9 +14,9 @@ func _ready() -> void:
 
 func _process(_delta):
 	if character != null and is_instance_valid(character):
+		get_required_exp()
 		manage_selling_money()
 		manage_levelExp()
-		get_required_exp()
 	
 	if Input.is_action_just_pressed("left_mouse") and not mouse_inside:
 		hide_menu()
@@ -48,7 +48,7 @@ func hide_menu():
 
 func manage_selling_money():
 	if character != null:
-		selling_value = (character.cost * 0.75)
+		selling_value = character.exp_dict.get(character.current_level) + (1+ratio)
 		$sell_node/selling_value_text.text = str(selling_value)
 
 func manage_levelExp():
@@ -59,10 +59,25 @@ func manage_levelExp():
 		$levelUp_node/expBar.max_value = character.exp_dict.get(character.current_level)
 
 var cost
+var ratio
 func get_required_exp():
-	var ratio = float(character.current_exp) / float(character.exp_dict.get(character.current_level))
-	cost = 10 * character.exp_dict.get(character.current_level) * (1 - ratio)
-	$unlockUpgrade_node/cost_text.text = str(cost)
+	if character.current_level == 20:
+		$unlockUpgrade_node/description_text.visible = false
+		$unlockUpgrade_node/buy_btn.visible = false
+		$unlockUpgrade_node/buy_bg.visible = false
+		$unlockUpgrade_node/pa_sprite.visible = false
+		$unlockUpgrade_node/cost_text.visible = false
+		$unlockUpgrade_node/currentLevel_text.text = "Nível Máximo Alcançado"
+		return
+	else:
+		$unlockUpgrade_node/description_text.visible = true
+		$unlockUpgrade_node/buy_btn.visible = true
+		$unlockUpgrade_node/buy_bg.visible = true
+		$unlockUpgrade_node/pa_sprite.visible = true
+		$unlockUpgrade_node/cost_text.visible = true
+		ratio = float(character.current_exp) / float(character.exp_dict.get(character.current_level))
+		cost = 1.5 * character.exp_dict.get(character.current_level) * (1 - ratio)
+		$unlockUpgrade_node/cost_text.text = str(cost)
 
 # SIGNALS
 func _on_click_off_area_mouse_entered() -> void:
@@ -97,11 +112,13 @@ func _on_right_arrow_pressed() -> void:
 			$priority_node/priority.text = "Primeiro"
 
 func _on_sell_btn_pressed() -> void:
-	Global.action_points += character.cost
+	Global.action_points += character.cost * 1.5 * ratio
 	hide_menu()
 	character.delete()
 
 
 func _on_buy_btn_pressed() -> void:
-	Global.action_points -= cost
-	character.current_level += 1
+	if character.current_level != 20:
+		Global.action_points -= cost
+		character.current_level += 1
+		show_character_menu(character)

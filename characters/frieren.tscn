@@ -172,9 +172,9 @@ _data = {
 resource_local_to_scene = true
 radius = 160.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8xfyv"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_cplgy"]
 resource_local_to_scene = true
-size = Vector2(76, 111)
+radius = 39.0128
 
 [node name="frieren" type="Node2D"]
 script = ExtResource("1_ryn6i")
@@ -210,8 +210,8 @@ collision_layer = 16
 collision_mask = 48
 
 [node name="collision" type="CollisionShape2D" parent="space_occupied"]
-position = Vector2(-3, 2.5)
-shape = SubResource("RectangleShape2D_8xfyv")
+position = Vector2(7, 0)
+shape = SubResource("CircleShape2D_cplgy")
 
 [node name="selectBtn" type="Button" parent="."]
 offset_left = -29.0
