@@ -56,6 +56,9 @@ func spawn_bloons():
 			
 			for property in path_n_properties.slice(1):
 				bloon_instance.set(property, true)
+				if property == "regrow":
+					bloon_instance.regrow_last = path_n_properties[0]
+					bloon_instance.regrow_parent = null
 			
 			get_child(0).get_node("map_path").add_child(bloon_instance)
 			bloons_spawned += 1
@@ -79,22 +82,24 @@ func end_round():
 func get_bloon(bloon_name: String) -> Array:
 	var bloon_n_property: Array = []
 	var base_name := bloon_name
-	var removed_camo = false
+	var removed_property = false
 	
 	# --- Detecta e remove apenas o camo do path ---
 	if "camo" in base_name:
 		bloon_n_property.append("camo")
 		base_name = base_name.replace("camo_", "")
-		removed_camo = true
+		removed_property = true
+	if "regrow" in base_name:
+		bloon_n_property.append("regrow")
+		base_name = base_name.replace("regrow_", "")
+		removed_property = true
 	
 	# --- Mantém regrow e lead no path ---
 	# (não removemos "regrow_" nem "lead_")
 	
 	# --- Path principal ---
-	if removed_camo and "_" not in base_name:
+	if removed_property and "_" not in base_name:
 		bloon_n_property.insert(0, "res://bloons/%s_bloon.tscn" % base_name)
-	elif "regrow" in base_name:
-		bloon_n_property.insert(0, "res://bloons/regrow/%s.tscn" % base_name)
 	else:
 		bloon_n_property.insert(0, "res://bloons/%s.tscn" % base_name)
 	

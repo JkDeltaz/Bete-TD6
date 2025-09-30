@@ -9,6 +9,8 @@ var immune_to_magic: bool = false
 var camo: bool = false
 var lead: bool = false
 var regrow: bool = false
+var regrow_last: String
+var regrow_parent
 
 var health = 1
 
@@ -34,8 +36,10 @@ var immunity_timer: Timer
 
 func _ready():
 	self.loop = false
-	if $anim.current_animation != "pop" and not camo:
+	if $anim.current_animation != "pop" and not camo and not regrow:
 		$anim.play("default")
+	if $anim.current_animation != "regrow" and regrow:
+		$anim.play("regrow")
 	
 	immunity_timer = Timer.new()
 	add_child(immunity_timer)
@@ -49,10 +53,20 @@ func _ready():
 	add_child(one_sec_timer)
 	one_sec_timer.connect("timeout", Callable(self, "one_sec_timeout"))
 	
-	get_node("camo_sprite").visible = camo
+	get_node("camo_sprite").visible = camo and not regrow
+	if has_node("regrow_camo"):
+		get_node("regrow_camo").visible = camo and regrow
 	if camo:
 		detect_area.set_collision_layer_value(7, true)
 		detect_area.set_collision_layer_value(2, false)
+	
+	if regrow:
+		var regrow_timer = Timer.new()
+		regrow_timer.wait_time = 1.5
+		regrow_timer.connect("timeout", Callable(self, "regrow_bloon"))
+		
+		add_child(regrow_timer)
+		regrow_timer.start()
 
 func remove_immunity():
 	immunity_to = null
@@ -102,6 +116,8 @@ func damage_bloon(projectile, damage):
 func pop(projectile, remaining_damage):
 	$anim.play("pop")
 	$camo_sprite.visible = false
+	if has_node("regrow_camo"):
+		get_node("regrow_camo").visible = false
 	
 	if projectile != null:
 		if projectile.get_parent().has_method("pierced_bloon"):
@@ -132,6 +148,11 @@ func pop(projectile, remaining_damage):
 			
 			var bloon_instance = load(bloon[0]).instantiate()
 			bloon_instance.camo = self.camo
+			bloon_instance.regrow = self.regrow
+			bloon_instance.lead = self.lead
+			if regrow_parent == null:
+				bloon_instance.regrow_parent = self.scene_file_path
+			bloon_instance.regrow_last = self.regrow_last
 			get_parent().call_deferred("add_child", bloon_instance)
 			bloons_spawned += 1
 			bloon_instance.immunity_to = projectile
@@ -166,3 +187,27 @@ func one_sec_timeout():
 	for debuff in debuffs:
 		if debuff.get("effect") == "dmg_over_time":
 			damage_bloon(null, debuff.get("effect_amount"))
+
+func remove_camo():
+	camo = false
+	get_node("camo_sprite").visible = false
+	if has_node("regrow_camo"):
+		get_node("regrow_camo").visible = camo and regrow
+
+func regrow_bloon():
+	if regrow_parent == null:
+		return
+	
+	var bloon_instance: base_bloon = load(regrow_parent).instantiate()
+	if regrow_parent == regrow_last:
+		bloon_instance.regrow_parent = null
+	else:
+		bloon_instance.regrow_last = self.regrow_last
+	
+	bloon_instance.camo = self.camo
+	bloon_instance.regrow = self.regrow
+	bloon_instance.lead = self.lead
+	bloon_instance.call_deferred("set", "progress_ratio", self.progress_ratio)
+	
+	get_parent().add_child(bloon_instance)
+	queue_free()

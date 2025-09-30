@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://7qycg6672jki"]
+[gd_scene load_steps=19 format=3 uid="uid://7qycg6672jki"]
 
 [ext_resource type="Texture2D" uid="uid://e8s7spwq1yrg" path="res://assets/bloons/red_bloon.png" id="1_2o3p7"]
 [ext_resource type="Script" uid="uid://chl32oi6p7fkw" path="res://bloon_scripts/red_bloon.gd" id="1_4y4nd"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dmps4gn13attb" path="res://assets/bloons/bloon_pop.png" id="3_ci3ma"]
 [ext_resource type="Texture2D" uid="uid://dotews6aku31n" path="res://assets/bloons/regrow/red_regrow.png" id="5_00vsp"]
 [ext_resource type="Texture2D" uid="uid://ik3wua6i5ekr" path="res://assets/bloons/camo_sprite.png" id="6_c4yd5"]
+[ext_resource type="Texture2D" uid="uid://cvciyy7u5cgoo" path="res://assets/bloons/camo_regrow.png" id="8_xv1nd"]
 
 [sub_resource type="Animation" id="Animation_46htm"]
 length = 0.001
@@ -234,6 +235,117 @@ radius = 21.0238
 [sub_resource type="CircleShape2D" id="CircleShape2D_ci3ma"]
 radius = 21.0238
 
+[sub_resource type="Animation" id="Animation_p7ose"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_xv1nd")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_u1orj"]
+resource_name = "default"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_xv1nd")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qv784"]
+_data = {
+&"RESET": SubResource("Animation_p7ose"),
+&"default": SubResource("Animation_u1orj")
+}
+
 [node name="red_bloon" type="PathFollow2D"]
 rotates = false
 loop = false
@@ -283,5 +395,20 @@ modulate = Color(0.638884, 2.02149e-06, 4.81307e-07, 1)
 position = Vector2(0, 7)
 scale = Vector2(0.6, 0.476)
 texture = ExtResource("6_c4yd5")
+
+[node name="regrow_camo" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.638884, 2.02149e-06, 4.81307e-07, 1)
+position = Vector2(0, 7)
+scale = Vector2(0.6, 0.476)
+texture = ExtResource("8_xv1nd")
+hframes = 2
+vframes = 2
+
+[node name="anim" type="AnimationPlayer" parent="regrow_camo"]
+libraries = {
+&"": SubResource("AnimationLibrary_qv784")
+}
+autoplay = "default"
 
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
