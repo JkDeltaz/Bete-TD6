@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://brx1l28p7a6dm"]
+
+[ext_resource type="Script" uid="uid://dbglpqf6wiaq0" path="res://scripts/map_selection.gd" id="1_c30rp"]
+[ext_resource type="Texture2D" uid="uid://cw32svfe13xxe" path="res://assets/background/MonkeyMeadow_No_UI.webp" id="3_j10nd"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="4_l7mhe"]
+
+[node name="map_selection" type="Node2D"]
+script = ExtResource("1_c30rp")
+
+[node name="gray_bg" type="ColorRect" parent="."]
+z_index = 1
+offset_right = 1762.0
+offset_bottom = 1036.0
+color = Color(0.29219, 0.29219, 0.29219, 0.611765)
+
+[node name="monkeyMeadow_btn" type="Button" parent="."]
+z_index = 2
+offset_left = 99.0
+offset_top = 382.0
+offset_right = 592.0
+offset_bottom = 693.0
+focus_mode = 0
+flat = true
+
+[node name="MonkeyMeadowNoUi" type="Sprite2D" parent="monkeyMeadow_btn"]
+position = Vector2(244, 155)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_j10nd")
+
+[node name="map_name" type="RichTextLabel" parent="monkeyMeadow_btn"]
+clip_contents = false
+layout_mode = 0
+offset_left = -126.0
+offset_top = -20.0
+offset_right = 6324.0
+offset_bottom = 360.0
+scale = Vector2(0.12, 0.12)
+theme_override_fonts/normal_font = ExtResource("4_l7mhe")
+theme_override_font_sizes/normal_font_size = 500
+text = "Caminho dos Macacos"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

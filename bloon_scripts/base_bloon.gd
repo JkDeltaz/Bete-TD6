@@ -143,7 +143,8 @@ func pop(projectile, remaining_damage):
 					if "character" in projectile.get_parent() and is_instance_valid(projectile.get_parent().character):
 						projectile.get_parent().character.add_pops(1)
 					else:
-						projectile.get_parent().add_pops(1)
+						if has_method("add_pops"):
+							projectile.get_parent().add_pops(1)
 				continue
 			
 			var bloon_instance = load(bloon[0]).instantiate()

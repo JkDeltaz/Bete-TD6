@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://di6g7lg2kaudu"]
+
+[ext_resource type="Script" uid="uid://cc8e7i26gnx52" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="VideoStream" uid="uid://cenvcb7wipoot" path="res://assets/menu/main_menu_bg.ogv" id="2_rtw2f"]
+[ext_resource type="PackedScene" uid="uid://bvvdxbtm2w0h0" path="res://main_menu_start.tscn" id="3_wu84c"]
+[ext_resource type="PackedScene" uid="uid://brx1l28p7a6dm" path="res://scenes/map_selection.tscn" id="7_oa1go"]
+
+[node name="main_menu" type="Node2D"]
+script = ExtResource("1_ekxnf")
+
+[node name="background" type="VideoStreamPlayer" parent="."]
+offset_right = 2560.0
+offset_bottom = 1440.0
+stream = ExtResource("2_rtw2f")
+autoplay = true
+loop = true
+
+[node name="main_menu_start" parent="." instance=ExtResource("3_wu84c")]
+
+[node name="map_selection" parent="." instance=ExtResource("7_oa1go")]

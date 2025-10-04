@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvvdxbtm2w0h0"]
+
+[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="1_akvay"]
+[ext_resource type="Script" uid="uid://78msy3jil5eu" path="res://scripts/main_menu_start.gd" id="1_ihpa0"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_ihpa0"]
+[ext_resource type="Texture2D" uid="uid://dfr6wn30htcxl" path="res://assets/GUI/arrow.png" id="3_u4w3q"]
+[ext_resource type="Texture2D" uid="uid://cp58tpfur8s3y" path="res://assets/portraits/caio_portrait.png" id="4_885ig"]
+
+[node name="main_menu_start" type="Node2D"]
+script = ExtResource("1_ihpa0")
+
+[node name="selectMap_btn" type="Button" parent="."]
+offset_left = 749.0
+offset_top = 863.0
+offset_right = 1056.0
+offset_bottom = 951.0
+flat = true
+
+[node name="sprite" type="NinePatchRect" parent="selectMap_btn"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 310.0
+offset_bottom = 95.0
+texture = ExtResource("1_akvay")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="text" type="RichTextLabel" parent="selectMap_btn"]
+clip_contents = false
+layout_mode = 0
+offset_left = 33.0
+offset_top = 19.0
+offset_right = 2172.0
+offset_bottom = 489.0
+scale = Vector2(0.115, 0.115)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("2_ihpa0")
+theme_override_font_sizes/normal_font_size = 500
+text = "IniciaR"
+scroll_active = false
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="selectHero" type="Button" parent="."]
+offset_left = 542.0
+offset_top = 667.0
+offset_right = 700.0
+offset_bottom = 885.0
+flat = true
+
+[node name="sprite" type="Sprite2D" parent="selectHero"]
+modulate = Color(0.523483, 0.208067, 0, 1)
+position = Vector2(62.0001, 210)
+rotation = -1.5708
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_u4w3q")
+
+[node name="hero_portraits" type="Node2D" parent="selectHero"]
+
+[node name="CaioPortrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+position = Vector2(55, 130)
+texture = ExtResource("4_885ig")
+
+[node name="text" type="RichTextLabel" parent="selectHero"]
+clip_contents = false
+layout_mode = 0
+offset_left = -57.7999
+offset_top = 260.0
+offset_right = 2081.2
+offset_bottom = 730.0
+scale = Vector2(0.115, 0.115)
+theme_override_fonts/normal_font = ExtResource("2_ihpa0")
+theme_override_font_sizes/normal_font_size = 500
+text = "herói"
+scroll_active = false
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="selectMap_btn" to="." method="_on_select_map_btn_pressed"]

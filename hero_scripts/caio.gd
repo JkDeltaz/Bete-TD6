@@ -36,9 +36,6 @@ func _ready():
 	cost = 500
 	super()
 
-# Eu sou meio idiota, não sou? Eu já devo estar aproximando 200 horas nesse projeto
-# Eu não sei ser "só um amigo", eu já passei meses fazendo esse projeto por uma mulher que não me ama
-# Que eu lembre de apagar essas mensagens depois
 func _process(_delta):
 	super(_delta)
 	if get_tree() != null and not connected_round_ended:

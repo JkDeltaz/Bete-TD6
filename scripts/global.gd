@@ -11,9 +11,9 @@ var current_round = 1
 var current_max_round = 60
 
 var current_hero: Node2D
+var selected_hero: String = "caio"
 
 var autoplay = false
-
 
 func _process(_delta):
 	if Input.is_action_just_pressed("esc"):

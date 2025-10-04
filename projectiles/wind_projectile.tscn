@@ -98,3 +98,7 @@ collision_mask = 8
 [node name="collision" type="CollisionPolygon2D" parent="hitbox"]
 position = Vector2(-26, 20)
 polygon = PackedVector2Array(-35, -29, -22, 0, -5, 10, 42, 15, 42, 17, 34, 18, 8, 17, -9, 13, -24, 3, -32, -10, -35, -21)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

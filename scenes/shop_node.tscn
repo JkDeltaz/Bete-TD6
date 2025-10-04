@@ -19,6 +19,9 @@ texture = ExtResource("1_gaccs")
 
 [node name="shop_items" type="Node2D" parent="."]
 
+[node name="hero_pos" type="Marker2D" parent="shop_items"]
+position = Vector2(1563, 286)
+
 [node name="shop_traveler" parent="shop_items" instance=ExtResource("1_fmxu2")]
 offset_left = 1563.0
 offset_top = 425.0
