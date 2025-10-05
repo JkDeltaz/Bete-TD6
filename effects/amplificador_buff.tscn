@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhm8n0qbtwc0g"]
+
+[ext_resource type="Script" uid="uid://denqc4g48bh8u" path="res://effect_scripts/amplificador_buff.gd" id="1_hp844"]
+
+[node name="amplificador_buff" type="Node2D"]
+script = ExtResource("1_hp844")

@@ -1,8 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://brx1l28p7a6dm"]
+[gd_scene load_steps=11 format=3 uid="uid://brx1l28p7a6dm"]
 
 [ext_resource type="Script" uid="uid://dbglpqf6wiaq0" path="res://scripts/map_selection.gd" id="1_c30rp"]
 [ext_resource type="Texture2D" uid="uid://cw32svfe13xxe" path="res://assets/background/MonkeyMeadow_No_UI.webp" id="3_j10nd"]
+[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="4_bges4"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="4_l7mhe"]
+[ext_resource type="Texture2D" uid="uid://d3ba826wiwu8" path="res://assets/GUI/back_arrow.png" id="5_67kvg"]
+[ext_resource type="Texture2D" uid="uid://ls5iujq8mcao" path="res://assets/menu/difficulty/difficulty_sprite.png" id="6_67kvg"]
+[ext_resource type="Texture2D" uid="uid://b2btsjxcwo2di" path="res://assets/menu/difficulty/DK_switch_icon.webp" id="7_1veqa"]
+[ext_resource type="Texture2D" uid="uid://bsob4plhdhj0x" path="res://assets/GUI/golds.webp" id="7_ncexx"]
+[ext_resource type="Texture2D" uid="uid://e71mfujgsx6h" path="res://assets/menu/difficulty/diddy.png" id="7_vuacy"]
+[ext_resource type="Texture2D" uid="uid://bavcvkyrheb5m" path="res://assets/menu/difficulty/Diddy_Kong_Icon_2.webp" id="8_vuacy"]
 
 [node name="map_selection" type="Node2D"]
 script = ExtResource("1_c30rp")
@@ -11,10 +18,42 @@ script = ExtResource("1_c30rp")
 z_index = 1
 offset_right = 1762.0
 offset_bottom = 1036.0
+mouse_filter = 2
 color = Color(0.29219, 0.29219, 0.29219, 0.611765)
 
-[node name="monkeyMeadow_btn" type="Button" parent="."]
+[node name="go_back" type="Button" parent="."]
+offset_left = 78.0
+offset_top = 43.0
+offset_right = 151.0
+offset_bottom = 120.0
+focus_mode = 0
+
+[node name="button_sprite" type="Sprite2D" parent="go_back"]
 z_index = 2
+position = Vector2(34, 39)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_bges4")
+
+[node name="sprite" type="Sprite2D" parent="go_back"]
+z_index = 3
+position = Vector2(33, 41)
+rotation = -0.226893
+scale = Vector2(0.1, -0.1)
+texture = ExtResource("5_67kvg")
+
+[node name="selection" type="Node2D" parent="."]
+visible = false
+
+[node name="maps" type="Control" parent="selection"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1763.0
+offset_bottom = 991.0
+mouse_filter = 2
+
+[node name="monkeyMeadow_btn" type="Button" parent="selection/maps"]
+z_index = 2
+layout_mode = 0
 offset_left = 99.0
 offset_top = 382.0
 offset_right = 592.0
@@ -22,12 +61,12 @@ offset_bottom = 693.0
 focus_mode = 0
 flat = true
 
-[node name="MonkeyMeadowNoUi" type="Sprite2D" parent="monkeyMeadow_btn"]
+[node name="MonkeyMeadowNoUi" type="Sprite2D" parent="selection/maps/monkeyMeadow_btn"]
 position = Vector2(244, 155)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("3_j10nd")
 
-[node name="map_name" type="RichTextLabel" parent="monkeyMeadow_btn"]
+[node name="map_name" type="RichTextLabel" parent="selection/maps/monkeyMeadow_btn"]
 clip_contents = false
 layout_mode = 0
 offset_left = -126.0
@@ -41,3 +80,118 @@ text = "Caminho dos Macacos"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="difficulty_selection" type="Node2D" parent="."]
+z_index = 2
+
+[node name="easy_button" type="Button" parent="difficulty_selection"]
+offset_left = 401.5
+offset_top = 396.0
+offset_right = 652.5
+offset_bottom = 735.0
+focus_mode = 0
+flat = true
+
+[node name="easy_icon" type="Sprite2D" parent="difficulty_selection/easy_button"]
+position = Vector2(141, 74)
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("7_vuacy")
+
+[node name="gold_sprite" type="Sprite2D" parent="difficulty_selection/easy_button"]
+z_index = 3
+position = Vector2(58.5, 303)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("7_ncexx")
+
+[node name="reward_text" type="RichTextLabel" parent="difficulty_selection/easy_button"]
+z_index = 3
+clip_contents = false
+layout_mode = 0
+offset_left = 90.0
+offset_top = 286.0
+offset_right = 1430.0
+offset_bottom = 682.0
+scale = Vector2(0.1, 0.1)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_l7mhe")
+theme_override_font_sizes/normal_font_size = 500
+text = "100
+"
+scroll_active = false
+
+[node name="medium_button" type="Button" parent="difficulty_selection"]
+offset_left = 401.5
+offset_top = 396.0
+offset_right = 652.5
+offset_bottom = 735.0
+focus_mode = 0
+flat = true
+
+[node name="medium_icon" type="Sprite2D" parent="difficulty_selection/medium_button"]
+position = Vector2(449, 59)
+scale = Vector2(0.395, 0.395)
+texture = ExtResource("8_vuacy")
+
+[node name="gold_sprite" type="Sprite2D" parent="difficulty_selection/medium_button"]
+z_index = 3
+position = Vector2(394.05, 303)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("7_ncexx")
+
+[node name="reward_text" type="RichTextLabel" parent="difficulty_selection/medium_button"]
+z_index = 3
+clip_contents = false
+offset_left = 425.55
+offset_top = 286.0
+offset_right = 1765.55
+offset_bottom = 682.0
+scale = Vector2(0.1, 0.1)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_l7mhe")
+theme_override_font_sizes/normal_font_size = 500
+text = "200"
+scroll_active = false
+
+[node name="hard_button" type="Button" parent="difficulty_selection"]
+offset_left = 401.5
+offset_top = 396.0
+offset_right = 652.5
+offset_bottom = 735.0
+focus_mode = 0
+flat = true
+
+[node name="hard_icon" type="Sprite2D" parent="difficulty_selection/hard_button"]
+position = Vector2(775, 76)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_1veqa")
+
+[node name="gold_sprite" type="Sprite2D" parent="difficulty_selection/hard_button"]
+z_index = 3
+position = Vector2(733.05, 303)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("7_ncexx")
+
+[node name="reward_text" type="RichTextLabel" parent="difficulty_selection/hard_button"]
+z_index = 3
+clip_contents = false
+offset_left = 764.55
+offset_top = 286.0
+offset_right = 2104.55
+offset_bottom = 682.0
+scale = Vector2(0.1, 0.1)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_l7mhe")
+theme_override_font_sizes/normal_font_size = 500
+text = "300
+q"
+scroll_active = false
+
+[node name="difficulty_sprite" type="Sprite2D" parent="difficulty_selection"]
+z_index = 2
+position = Vector2(855.5, 641)
+texture = ExtResource("6_67kvg")
+
+[connection signal="pressed" from="go_back" to="." method="_on_go_back_pressed"]
+[connection signal="pressed" from="difficulty_selection/easy_button" to="." method="_on_easy_button_pressed"]
+[connection signal="pressed" from="difficulty_selection/medium_button" to="." method="_on_easy_button_pressed"]
+[connection signal="pressed" from="difficulty_selection/hard_button" to="." method="_on_easy_button_pressed"]

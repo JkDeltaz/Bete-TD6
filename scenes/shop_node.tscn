@@ -1,11 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://d00l5674yx3qa"]
+[gd_scene load_steps=7 format=3 uid="uid://d00l5674yx3qa"]
 
 [ext_resource type="PackedScene" uid="uid://bhsboahruh4yi" path="res://shop_items/shop_traveler.tscn" id="1_fmxu2"]
 [ext_resource type="Texture2D" uid="uid://rtqmjtdsv656" path="res://assets/GUI/shop_placeholder.png" id="1_gaccs"]
 [ext_resource type="Script" uid="uid://b6oij4uvv6vlp" path="res://scripts/shop_node.gd" id="1_k16f4"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_uh5rx"]
 [ext_resource type="PackedScene" uid="uid://cjxseki6i8ywe" path="res://shop_items/shop_frieren.tscn" id="4_gblp1"]
-[ext_resource type="PackedScene" uid="uid://dw6bii38oap6d" path="res://shop_items/shop_caio.tscn" id="5_406qo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmxu2"]
 size = Vector2(258, 1043)
@@ -32,12 +31,6 @@ offset_bottom = 425.0
 offset_left = 1680.0
 offset_top = 286.0
 offset_right = 1680.0
-offset_bottom = 286.0
-
-[node name="shop_caio" parent="shop_items" instance=ExtResource("5_406qo")]
-offset_left = 1563.0
-offset_top = 286.0
-offset_right = 1563.0
 offset_bottom = 286.0
 
 [node name="character_block" type="Area2D" parent="."]

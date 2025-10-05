@@ -153,29 +153,9 @@ func give_exp(amount):
 		play_anim("ability")
 		give_exp(exp_remaining)
 
-#character.bought_upgrade(effects, function_called, parameters)
-func bought_upgrade(effects, function_called, parameters):
-	
-	for effect in effects:
-		var effect_dict = effects.get(effect)
-		for effect_type in effect_dict:
-			match_effects(effect, effect_type, effect_dict.get(effect_type))
+func update_upgrades():
+	pass
 
-	
-	if function_called != "":
-		call(function_called, parameters)
-
-func match_effects(effect, effect_type, amount):
-	var last_range = range
-	
-	match effect:
-		"increase":
-			set(effect_type, get(effect_type)+amount)
-	
-	if effect_type == "range":
-		var ratio = float(range) / float(last_range)
-		$circle_sprite.scale.x *= ratio
-		$circle_sprite.scale.y *= ratio
 
 func play_anim(anim):
 	if anim == "ability":

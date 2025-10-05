@@ -1,0 +1,319 @@
+[gd_scene load_steps=10 format=3 uid="uid://blx6f1uig5usl"]
+
+[ext_resource type="Script" uid="uid://6wadd3v7k2eo" path="res://scripts/hero_selection.gd" id="1_w8451"]
+[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="2_agyuj"]
+[ext_resource type="Texture2D" uid="uid://d3ba826wiwu8" path="res://assets/GUI/back_arrow.png" id="3_w8fap"]
+[ext_resource type="Texture2D" uid="uid://cp58tpfur8s3y" path="res://assets/portraits/caio_portrait.png" id="4_rc2p2"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="5_80ioq"]
+[ext_resource type="Texture2D" uid="uid://rgbtcgrrogud" path="res://assets/portraits/bete_portrait.png" id="5_y03an"]
+[ext_resource type="Texture2D" uid="uid://c6t0h4shsmcx8" path="res://assets/portraits/miguel_portrait.png" id="6_x8jfe"]
+[ext_resource type="Texture2D" uid="uid://b0dsn1tirdq77" path="res://assets/portraits/heitorPortrait.png" id="7_w8451"]
+[ext_resource type="Texture2D" uid="uid://by1cottla7wfi" path="res://assets/portraits/tiago_portrait.png" id="8_agyuj"]
+
+[node name="hero_selection" type="Node2D"]
+script = ExtResource("1_w8451")
+
+[node name="gray_bg" type="ColorRect" parent="."]
+z_index = 1
+offset_right = 1762.0
+offset_bottom = 1036.0
+mouse_filter = 2
+color = Color(0.29219, 0.29219, 0.29219, 0.611765)
+
+[node name="go_back" type="Button" parent="."]
+offset_left = 78.0
+offset_top = 43.0
+offset_right = 151.0
+offset_bottom = 120.0
+focus_mode = 0
+
+[node name="button_sprite" type="Sprite2D" parent="go_back"]
+z_index = 2
+position = Vector2(34, 39)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_agyuj")
+
+[node name="sprite" type="Sprite2D" parent="go_back"]
+z_index = 3
+position = Vector2(33, 41)
+rotation = -0.226893
+scale = Vector2(0.1, -0.1)
+texture = ExtResource("3_w8fap")
+
+[node name="portraits" type="Node2D" parent="."]
+z_index = 3
+
+[node name="caio_portrait" type="Sprite2D" parent="portraits"]
+position = Vector2(423, 549)
+scale = Vector2(3, 3)
+texture = ExtResource("4_rc2p2")
+
+[node name="bete_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(432, 503)
+scale = Vector2(3, 3)
+texture = ExtResource("5_y03an")
+
+[node name="miguel_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(432, 503)
+scale = Vector2(3, 3)
+texture = ExtResource("6_x8jfe")
+
+[node name="heitor_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(432, 503)
+scale = Vector2(3, 3)
+texture = ExtResource("7_w8451")
+
+[node name="julio_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(432, 503)
+scale = Vector2(3, 3)
+texture = ExtResource("7_w8451")
+
+[node name="tiago_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(423, 485)
+scale = Vector2(3, 3)
+texture = ExtResource("8_agyuj")
+
+[node name="name_text" type="RichTextLabel" parent="."]
+z_index = 1
+clip_contents = false
+offset_left = 685.0
+offset_top = 30.0
+offset_right = 2663.0
+offset_bottom = 466.0
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "caio"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="scroll_container" type="ScrollContainer" parent="."]
+offset_left = 796.0
+offset_top = 237.0
+offset_right = 9296.0
+offset_bottom = 8557.0
+scale = Vector2(0.1, 0.1)
+scroll_vertical_custom_step = 0.01
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="container" type="VBoxContainer" parent="scroll_container"]
+z_index = 2
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 500
+
+[node name="upgrade_01" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Caio hackeia o servidor do Amor Doce, ganhando 70 pontos de ação por rodada."
+fit_content = true
+
+[node name="upgrade_02" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_03" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_04" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_05" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_06" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_07" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_08" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_09" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_10" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_11" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_12" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_13" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_14" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_15" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_16" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_17" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_18" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_19" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="upgrade_20" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "Agora gera 140 Pontos de Ação por rodada."
+fit_content = true
+
+[node name="spacer" type="RichTextLabel" parent="scroll_container/container"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "						
+
+
+"
+fit_content = true
+
+[node name="next_hero" type="Button" parent="."]
+offset_left = 443.0
+offset_top = 883.0
+offset_right = 814.0
+offset_bottom = 1004.0
+scale = Vector2(0.7, 0.7)
+focus_mode = 0
+flat = true
+
+[node name="nextHero_sprite" type="NinePatchRect" parent="next_hero"]
+z_index = 3
+offset_left = -2.85715
+offset_top = -10.0
+offset_right = 374.143
+offset_bottom = 126.0
+texture = ExtResource("2_agyuj")
+patch_margin_left = 30
+patch_margin_top = 30
+patch_margin_right = 30
+patch_margin_bottom = 30
+
+[node name="next_text" type="RichTextLabel" parent="next_hero/nextHero_sprite"]
+clip_contents = false
+layout_mode = 0
+offset_left = 33.0
+offset_top = 40.0
+offset_right = 2283.0
+offset_bottom = 530.0
+scale = Vector2(0.15, 0.15)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("5_80ioq")
+theme_override_font_sizes/normal_font_size = 500
+text = "próximo"
+scroll_active = false
+
+[connection signal="pressed" from="go_back" to="." method="_on_go_back_pressed"]
+[connection signal="pressed" from="next_hero" to="." method="_on_next_hero_pressed"]

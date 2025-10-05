@@ -150,7 +150,6 @@ func pop(projectile, remaining_damage):
 			var bloon_instance = load(bloon[0]).instantiate()
 			bloon_instance.camo = self.camo
 			bloon_instance.regrow = self.regrow
-			bloon_instance.lead = self.lead
 			if regrow_parent == null:
 				bloon_instance.regrow_parent = self.scene_file_path
 			bloon_instance.regrow_last = self.regrow_last

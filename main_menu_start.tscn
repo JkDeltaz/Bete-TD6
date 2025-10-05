@@ -1,10 +1,14 @@
-[gd_scene load_steps=6 format=3 uid="uid://bvvdxbtm2w0h0"]
+[gd_scene load_steps=10 format=3 uid="uid://bvvdxbtm2w0h0"]
 
 [ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="1_akvay"]
 [ext_resource type="Script" uid="uid://78msy3jil5eu" path="res://scripts/main_menu_start.gd" id="1_ihpa0"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_ihpa0"]
 [ext_resource type="Texture2D" uid="uid://dfr6wn30htcxl" path="res://assets/GUI/arrow.png" id="3_u4w3q"]
 [ext_resource type="Texture2D" uid="uid://cp58tpfur8s3y" path="res://assets/portraits/caio_portrait.png" id="4_885ig"]
+[ext_resource type="Texture2D" uid="uid://b0dsn1tirdq77" path="res://assets/portraits/heitorPortrait.png" id="6_52hb5"]
+[ext_resource type="Texture2D" uid="uid://c6t0h4shsmcx8" path="res://assets/portraits/miguel_portrait.png" id="7_2kfmb"]
+[ext_resource type="Texture2D" uid="uid://by1cottla7wfi" path="res://assets/portraits/tiago_portrait.png" id="8_yxt18"]
+[ext_resource type="Texture2D" uid="uid://rgbtcgrrogud" path="res://assets/portraits/bete_portrait.png" id="9_bbwu4"]
 
 [node name="main_menu_start" type="Node2D"]
 script = ExtResource("1_ihpa0")
@@ -14,6 +18,7 @@ offset_left = 749.0
 offset_top = 863.0
 offset_right = 1056.0
 offset_bottom = 951.0
+focus_mode = 0
 flat = true
 
 [node name="sprite" type="NinePatchRect" parent="selectMap_btn"]
@@ -50,6 +55,7 @@ offset_left = 542.0
 offset_top = 667.0
 offset_right = 700.0
 offset_bottom = 885.0
+focus_mode = 0
 flat = true
 
 [node name="sprite" type="Sprite2D" parent="selectHero"]
@@ -61,9 +67,30 @@ texture = ExtResource("3_u4w3q")
 
 [node name="hero_portraits" type="Node2D" parent="selectHero"]
 
-[node name="CaioPortrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+[node name="caio_portrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+visible = false
 position = Vector2(55, 130)
 texture = ExtResource("4_885ig")
+
+[node name="heitor_portrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+visible = false
+position = Vector2(55, 130)
+texture = ExtResource("6_52hb5")
+
+[node name="miguel_portrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+visible = false
+position = Vector2(78, 117)
+texture = ExtResource("7_2kfmb")
+
+[node name="tiago_portrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+visible = false
+position = Vector2(62, 115)
+texture = ExtResource("8_yxt18")
+
+[node name="bete_portrait" type="Sprite2D" parent="selectHero/hero_portraits"]
+visible = false
+position = Vector2(71, 106)
+texture = ExtResource("9_bbwu4")
 
 [node name="text" type="RichTextLabel" parent="selectHero"]
 clip_contents = false
@@ -73,6 +100,7 @@ offset_top = 260.0
 offset_right = 2081.2
 offset_bottom = 730.0
 scale = Vector2(0.115, 0.115)
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_ihpa0")
 theme_override_font_sizes/normal_font_size = 500
 text = "herói"
@@ -82,3 +110,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="pressed" from="selectMap_btn" to="." method="_on_select_map_btn_pressed"]
+[connection signal="pressed" from="selectHero" to="." method="_on_select_hero_pressed"]

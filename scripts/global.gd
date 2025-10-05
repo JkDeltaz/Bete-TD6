@@ -14,6 +14,7 @@ var current_hero: Node2D
 var selected_hero: String = "caio"
 
 var autoplay = false
+var difficulty = "medium"
 
 func _process(_delta):
 	if Input.is_action_just_pressed("esc"):
@@ -33,7 +34,7 @@ func _process(_delta):
 
 func set_fast_foward(value):
 	if value == true:
-		Engine.time_scale = 5
+		Engine.time_scale = 2
 	else:
 		Engine.time_scale = 1
 

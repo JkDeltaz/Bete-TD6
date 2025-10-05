@@ -121,4 +121,5 @@ func _on_buy_btn_pressed() -> void:
 	if character.current_level != 20:
 		Global.action_points -= cost
 		character.current_level += 1
+		character.update_upgrades()
 		show_character_menu(character)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://4rncyfhtejc7"]
 
 [ext_resource type="Script" uid="uid://batq27kdiec6i" path="res://scripts/shop_item.gd" id="1_v5g58"]
-[ext_resource type="Texture2D" uid="uid://cp58tpfur8s3y" path="res://assets/portraits/caio_portrait.png" id="2_jdtqm"]
+[ext_resource type="Texture2D" uid="uid://b0dsn1tirdq77" path="res://assets/portraits/heitorPortrait.png" id="2_v5g58"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_x42uk"]
 
 [node name="shop_heitor" type="Control"]
@@ -29,7 +29,7 @@ color = Color(0.830118, 0.835633, 0.202015, 1)
 [node name="portrait_sprite" type="Sprite2D" parent="."]
 position = Vector2(7, -6)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_jdtqm")
+texture = ExtResource("2_v5g58")
 region_rect = Rect2(-11.5636, 13.8613, 356.257, 587.398)
 
 [node name="gray_cover" type="ColorRect" parent="."]
