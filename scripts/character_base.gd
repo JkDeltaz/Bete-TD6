@@ -53,7 +53,7 @@ func deselect():
 
 func _process(_delta):
 	manage_popping_types()
-	$range_area.get_node("collision").shape.radius = range
+	$range_area.get_node("collision").shape.radius = range*5
 	if $anim.current_animation != "idle":
 		$anim.speed_scale = attack_speed
 	else:
@@ -128,6 +128,7 @@ func placement():
 		$circle_sprite.modulate = Color(0, 0.86, 1, 0.5)
 	else:
 		$circle_sprite.modulate = Color(1, 0, 0, 0.5)
+
 
 #character.bought_upgrade(effects, function_called, parameters)
 func bought_upgrade(effects, function_called, parameters):

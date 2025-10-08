@@ -1,9 +1,111 @@
-[gd_scene load_steps=11 format=3 uid="uid://ugsae0arm7ab"]
+[gd_scene load_steps=18 format=3 uid="uid://ugsae0arm7ab"]
 
 [ext_resource type="Script" uid="uid://pbdur8w4ukx3" path="res://character_scripts/frieren.gd" id="1_ryn6i"]
 [ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_cplgy"]
+[ext_resource type="Texture2D" uid="uid://bkthw0o2vku3k" path="res://assets/character_assets/frieren/aura_effect.png" id="3_cplgy"]
 [ext_resource type="Texture2D" uid="uid://cwfihm2vvevuo" path="res://assets/character_assets/frieren/FrierenIdle.png" id="3_ryn6i"]
 [ext_resource type="Texture2D" uid="uid://dnlm2nepydxbi" path="res://assets/character_assets/frieren/FrierenAttack.png" id="4_ryn6i"]
+
+[sub_resource type="Animation" id="Animation_cplgy"]
+resource_name = "default"
+length = 0.05
+loop_mode = 2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.65, 0.65)]
+}
+
+[sub_resource type="Animation" id="Animation_dq1gc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6, 0.6)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_36gkt"]
+_data = {
+&"RESET": SubResource("Animation_dq1gc"),
+&"default": SubResource("Animation_cplgy")
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cplgy"]
+load_path = "res://.godot/imported/magic_circle.png-9db05b71be6308ee744c07632965a581.ctex"
+
+[sub_resource type="Animation" id="Animation_d75d6"]
+resource_name = "default"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CompressedTexture2D_cplgy")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dq1gc"]
+_data = {
+&"default": SubResource("Animation_d75d6")
+}
 
 [sub_resource type="Animation" id="Animation_nsiwn"]
 length = 0.001
@@ -54,6 +156,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [6]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("magic_circle:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_1788v"]
@@ -108,9 +222,22 @@ tracks/3/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("magic_circle:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_dc4x5"]
 resource_name = "shoot"
+loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -160,6 +287,32 @@ tracks/3/keys = {
 "update": 1,
 "values": [5]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("magic_circle:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_poem2"]
 _data = {
@@ -185,12 +338,42 @@ modulate = Color(0, 0.862745, 1, 0.490196)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_cplgy")
 
+[node name="aura_sprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-60, 0)
+rotation = -1.5708
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_cplgy")
+
+[node name="anim" type="AnimationPlayer" parent="aura_sprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_36gkt")
+}
+autoplay = "default"
+
 [node name="sprite" type="Sprite2D" parent="."]
 rotation = -1.5708
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("3_ryn6i")
 hframes = 2
 vframes = 3
+
+[node name="magic_circle" type="Sprite2D" parent="."]
+position = Vector2(102, -1.18017e-05)
+rotation = 1.20428
+skew = -0.977384
+texture = SubResource("CompressedTexture2D_cplgy")
+hframes = 2
+vframes = 3
+
+[node name="anim" type="AnimationPlayer" parent="magic_circle"]
+libraries = {
+&"": SubResource("AnimationLibrary_dq1gc")
+}
+autoplay = "default"
+
+[node name="zoltraak_position" type="Marker2D" parent="."]
+position = Vector2(124, 0)
 
 [node name="anim" type="AnimationPlayer" parent="."]
 libraries = {
@@ -220,6 +403,27 @@ offset_right = 45.0
 offset_bottom = 56.0
 focus_mode = 0
 flat = true
+
+[node name="mana_timer" type="Timer" parent="."]
+wait_time = 6.0
+
+[node name="judradjim_timer" type="Timer" parent="."]
+wait_time = 8.0
+
+[node name="judradjim_pos_01" type="Marker2D" parent="."]
+position = Vector2(-160, -112)
+
+[node name="judradjim_pos_05" type="Marker2D" parent="."]
+position = Vector2(-58, -171)
+
+[node name="judradjim_pos_02" type="Marker2D" parent="."]
+position = Vector2(-227, 1)
+
+[node name="judradjim_pos_03" type="Marker2D" parent="."]
+position = Vector2(-160, 117)
+
+[node name="judradjim_pos_04" type="Marker2D" parent="."]
+position = Vector2(-58, 146)
 
 [connection signal="animation_changed" from="anim" to="." method="_on_anim_animation_changed"]
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

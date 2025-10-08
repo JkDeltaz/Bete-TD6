@@ -7,6 +7,7 @@ var textures = [
 	]
 
 func _ready():
+	super()
 	$sprite.texture = load(textures[randi_range(0, 2)])
 	var random_color = Color(randf(), randf(), randf())
 	modulate = random_color

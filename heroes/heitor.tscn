@@ -1,10 +1,50 @@
-[gd_scene load_steps=12 format=3 uid="uid://2h43kk82q0sj"]
+[gd_scene load_steps=15 format=3 uid="uid://2h43kk82q0sj"]
 
 [ext_resource type="Script" uid="uid://pxa2586a6hdw" path="res://hero_scripts/heitor.gd" id="1_mbi78"]
 [ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_mbi78"]
-[ext_resource type="Texture2D" uid="uid://bwl8w0nqw4lb0" path="res://assets/hero_assets/heitor/HeitorIdle.png" id="3_j1bre"]
+[ext_resource type="Texture2D" uid="uid://g08pj5w8xrs0" path="res://assets/hero_assets/heitor/HeitorIdleMax.png" id="3_j1bre"]
 [ext_resource type="Texture2D" uid="uid://dxqk427wofr5l" path="res://assets/hero_assets/heitor/HeitorSpecial.png" id="4_p6urm"]
-[ext_resource type="Texture2D" uid="uid://bnk2gj5f8rnwi" path="res://assets/hero_assets/caio/HackerCaioIdleMax.png" id="5_amekp"]
+[ext_resource type="Texture2D" uid="uid://bwl8w0nqw4lb0" path="res://assets/hero_assets/heitor/HeitorIdle.png" id="5_03xec"]
+[ext_resource type="Texture2D" uid="uid://b6wmdtbeqklyk" path="res://assets/hero_assets/heitor/HeitorSpecialMax.png" id="6_mbi78"]
+
+[sub_resource type="Animation" id="Animation_03xec"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_j1bre")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
 
 [sub_resource type="Animation" id="Animation_m4bpq"]
 resource_name = "default_ability"
@@ -58,8 +98,114 @@ tracks/3/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 }
 
-[sub_resource type="Animation" id="Animation_1788v"]
+[sub_resource type="Animation" id="Animation_j1bre"]
 resource_name = "default_idle"
+length = 0.9
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_03xec")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_p6urm"]
+resource_name = "max_ability"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_mbi78")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_1788v"]
+resource_name = "max_idle"
 length = 0.9
 loop_mode = 1
 step = 0.1
@@ -112,65 +258,13 @@ tracks/3/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
 }
 
-[sub_resource type="Animation" id="Animation_bg8h7"]
-resource_name = "max_idle"
-length = 0.4
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("5_amekp")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("sprite:hframes")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("sprite:vframes")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("sprite:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_poem2"]
 _data = {
+&"RESET": SubResource("Animation_03xec"),
 &"default_ability": SubResource("Animation_m4bpq"),
-&"default_idle": SubResource("Animation_1788v"),
-&"max_idle": SubResource("Animation_bg8h7")
+&"default_idle": SubResource("Animation_j1bre"),
+&"max_ability": SubResource("Animation_p6urm"),
+&"max_idle": SubResource("Animation_1788v")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_poem2"]
@@ -192,9 +286,9 @@ texture = ExtResource("2_mbi78")
 [node name="sprite" type="Sprite2D" parent="."]
 rotation = -1.5708
 scale = Vector2(0.85, 0.85)
-texture = ExtResource("4_p6urm")
-hframes = 2
-vframes = 5
+texture = ExtResource("3_j1bre")
+hframes = 3
+vframes = 3
 
 [node name="anim" type="AnimationPlayer" parent="."]
 libraries = {
@@ -235,6 +329,15 @@ flat = true
 [node name="attack_timer" type="Timer" parent="."]
 wait_time = 0.8
 autostart = true
+
+[node name="first_melody" type="Marker2D" parent="."]
+position = Vector2(-23, 4.51207e-05)
+
+[node name="second_melody" type="Marker2D" parent="."]
+position = Vector2(-16.9998, 40)
+
+[node name="third_melody" type="Marker2D" parent="."]
+position = Vector2(-19.0001, -39)
 
 [connection signal="animation_changed" from="anim" to="." method="_on_anim_animation_changed"]
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0ch48fsa3dc6"]
+
+[ext_resource type="Script" uid="uid://batq27kdiec6i" path="res://scripts/shop_item.gd" id="1_flx2x"]
+[ext_resource type="Texture2D" uid="uid://c6t0h4shsmcx8" path="res://assets/portraits/miguel_portrait.png" id="2_flx2x"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_fpkh2"]
+
+[node name="shop_miguel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_flx2x")
+character_path = "res://heroes/miguel.tscn"
+character_name = "Miguel"
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 56.25
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.830118, 0.835633, 0.202015, 1)
+
+[node name="portrait_sprite" type="Sprite2D" parent="."]
+position = Vector2(7, -6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_flx2x")
+region_rect = Rect2(-11.5636, 13.8613, 356.257, 587.398)
+
+[node name="gray_cover" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -52.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 57.0
+color = Color(0.196078, 0.196078, 0.196078, 0.905882)
+
+[node name="price" type="RichTextLabel" parent="."]
+clip_contents = false
+layout_mode = 0
+offset_left = -58.0
+offset_top = 34.0
+offset_right = 3942.0
+offset_bottom = 809.0
+scale = Vector2(0.03, 0.03)
+theme_override_fonts/normal_font = ExtResource("3_fpkh2")
+theme_override_font_sizes/normal_font_size = 1000
+text = "500 PA"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="buy" type="Button" parent="."]
+layout_mode = 0
+offset_left = -52.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 56.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="buy" to="." method="_on_buy_pressed"]

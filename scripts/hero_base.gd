@@ -163,11 +163,16 @@ func play_anim(anim):
 			$anim.play("max_ability")
 		else:
 			$anim.play("default_ability")
-	if anim == "idle" and $anim.current_animation != "default_ability" and $anim.current_animation != "max_ability":
+	elif anim == "idle" and $anim.current_animation != "default_ability" and $anim.current_animation != "max_ability":
 		if current_level == 20:
 			$anim.play("max_idle")
 		else:
 			$anim.play("default_idle")
+	elif anim == "shoot" and $anim.current_animation != "default_ability" and $anim.current_animation != "max_ability":
+		if current_level == 20:
+			$anim.play("max_shoot")
+		else:
+			$anim.play("default_shoot")
 
 signal pops_increased
 func add_pops(amount):

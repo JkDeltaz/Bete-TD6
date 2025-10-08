@@ -7,7 +7,7 @@ var fullscreen = true
 
 var action_points = 650000
 
-var current_round = 1
+var current_round = 35
 var current_max_round = 60
 
 var current_hero: Node2D
@@ -31,6 +31,9 @@ func _process(_delta):
 	else:
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/normal.png"), Input.CURSOR_ARROW)
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/normal.png"), Input.CURSOR_POINTING_HAND)
+
+	if Input.is_action_just_pressed("t"):
+		Engine.time_scale = 50
 
 func set_fast_foward(value):
 	if value == true:

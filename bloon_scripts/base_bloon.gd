@@ -73,6 +73,13 @@ func remove_immunity():
 	immunity_timer.queue_free()
 
 func _process(delta):
+	for debuff in debuffs:
+		if debuff.get("effect") == "knockback":
+			self.progress_ratio = lerp(progress_ratio, progress_ratio-debuff.get("effect_amount")*delta, 0.2)
+			return
+		if debuff.get("effect") == "stun":
+			return
+	
 	if health > 0:
 		self.progress_ratio += speed * delta * 0.05
 	if is_equal_approx(self.progress_ratio, 1.0):
