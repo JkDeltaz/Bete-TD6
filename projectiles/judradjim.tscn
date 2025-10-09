@@ -7,7 +7,7 @@
 radius = 25.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l36lm"]
-size = Vector2(37, 214)
+size = Vector2(37, 139)
 
 [sub_resource type="Animation" id="Animation_1xk6y"]
 resource_name = "default"
@@ -53,7 +53,7 @@ script = ExtResource("1_w3hq2")
 
 [node name="sprite" type="Sprite2D" parent="."]
 position = Vector2(3.63798e-12, 1.90735e-06)
-scale = Vector2(0.06, 0.06)
+scale = Vector2(0.04, 0.04)
 texture = ExtResource("2_w3hq2")
 
 [node name="collision" type="CollisionShape2D" parent="."]
@@ -65,7 +65,7 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="collision" type="CollisionShape2D" parent="hitbox"]
-position = Vector2(-32, 24)
+position = Vector2(-32, 24.5)
 shape = SubResource("RectangleShape2D_l36lm")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]

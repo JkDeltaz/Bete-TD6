@@ -3,9 +3,13 @@ extends character_base
 var current_pierce = 2
 var attack_counter = 0
 
+var zoltraak_stuns = false
+var zoltraak_stun_time = 0.5
 var zoltraak_size_multiplier = 1
 
 var mana_buffed = false
+
+var slowing = false
 
 @onready var zoltraak_preload = preload("res://projectiles/zoltraak.tscn")
 
@@ -42,24 +46,29 @@ func enable_special_attack(attacks):
 				$mana_timer.start()
 			"judradjim":
 				$judradjim_timer.connect("timeout", Callable(self, "summon_judradjim"))
+				summon_judradjim()
 				$judradjim_timer.start()
 			"vollzanbel":
-				pass
+				$vollzanbel_timer.connect("timeout", Callable(self, "summon_vollzanbel"))
+				summon_vollzanbel()
+				$vollzanbel_timer.start()
 			"black_hole":
-				pass
-			"godess_magic":
-				pass
+				$black_hole_timer.connect("timeout", Callable(self, "summon_black_hole"))
+				$black_hole_timer.start()
+				summon_black_hole()
+			"goddess_magic":
+				get_tree().current_scene.connect("round_ended", Callable(self, "heal"))
 			"capture_stille":
-				pass
+				zoltraak_stuns = true
 			"slowing_area":
-				pass
+				slowing = true
 
 
 func fix_zoltraak_pos(_arg):
 	$zoltraak_position.position.x += 200
 
-func buff_capture_stille():
-	pass
+func buff_capture_stille(_arg):
+	zoltraak_stun_time = 1
 
 func mana_buff():
 	if not mana_buffed:
@@ -79,11 +88,31 @@ func summon_judradjim():
 	var judradjim_load = load("res://projectiles/judradjim.tscn")
 	for i in range(1, 5):
 		var judradjim_instance: projectile_base = judradjim_load.instantiate()
-		judradjim_instance.define_stats(3, 2, global_transform.x.normalized(), rotation_degrees-90)
+		judradjim_instance.character = self
+		judradjim_instance.define_stats(2+damage, 1+pierce, global_transform.x.normalized(), rotation_degrees-90)
 		get_parent().add_child(judradjim_instance)
 		judradjim_instance.global_position = get_node("judradjim_pos_0"+str(i)).global_position
 
+func summon_vollzanbel():
+	var vollzanbel_load = load("res://projectiles/vollzanbel.tscn")
+	var vollzanbel_instance: projectile_base = vollzanbel_load.instantiate()
+	vollzanbel_instance.character = self
+	vollzanbel_instance.define_stats(5+damage*2, 2000, global_transform.x.normalized(), 0)
+	vollzanbel_instance.global_position = global_position
+	
+	get_parent().add_child(vollzanbel_instance)
 
+func summon_black_hole():
+	var black_hole_load = load("res://projectiles/black_hole.tscn")
+	var black_hole_instance: projectile_base = black_hole_load.instantiate()
+
+	black_hole_instance.define_stats(6+damage*3, 9999, global_transform.x.normalized(), 0)
+	black_hole_instance.character = self
+
+	get_parent().add_child(black_hole_instance)
+
+func heal():
+	Global.current_hp += 1
 
 func shoot():
 	var zoltraak_instance: projectile_base = zoltraak_preload.instantiate()
@@ -91,6 +120,8 @@ func shoot():
 	zoltraak_instance.character = self
 	zoltraak_instance.global_position = $zoltraak_position.global_position
 	zoltraak_instance.scale *= zoltraak_size_multiplier
+	zoltraak_instance.stun = zoltraak_stuns
+	zoltraak_instance.stun_time = zoltraak_stun_time
 	get_parent().add_child(zoltraak_instance)
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
@@ -116,3 +147,9 @@ func _on_select_btn_pressed() -> void:
 func _on_anim_animation_started(anim_name: StringName) -> void:
 	if anim_name == "shoot":
 		attack_finished()
+
+
+func _on_range_area_area_entered(area: Area2D) -> void:
+	if slowing:
+		var bloon: base_bloon = area.get_parent()
+		bloon.set_debuff("slow", 0.3, 10, null)

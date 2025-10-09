@@ -73,15 +73,18 @@ func remove_immunity():
 	immunity_timer.queue_free()
 
 func _process(delta):
+	var total_speed_multiplier = 1
 	for debuff in debuffs:
 		if debuff.get("effect") == "knockback":
 			self.progress_ratio = lerp(progress_ratio, progress_ratio-debuff.get("effect_amount")*delta, 0.2)
 			return
-		if debuff.get("effect") == "stun":
+		if debuff.get("effect") in ["stun", "dmg_stun"]:
 			return
+		if debuff.get("effect") == "slow":
+			total_speed_multiplier = debuff.get("effect_amount") if total_speed_multiplier == 1 else total_speed_multiplier + debuff.get("effect_amount")
 	
 	if health > 0:
-		self.progress_ratio += speed * delta * 0.05
+		self.progress_ratio += speed * delta * 0.05 * total_speed_multiplier
 	if is_equal_approx(self.progress_ratio, 1.0):
 		Global.damage(health)
 		queue_free()
@@ -111,6 +114,10 @@ func debuff_timeout(debuff_timer):
 func damage_bloon(projectile, damage):
 	if projectile == immunity_to and projectile != null:
 		return
+	
+	for debuff in debuffs:
+		if debuff.get("effect") == "dmg_stun":
+			damage *= 1.5
 	
 	var remaining_damage = damage - health
 	if remaining_damage < 1:

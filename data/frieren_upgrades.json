@@ -8,7 +8,7 @@
 			"function_called": "",
 			"parameters": [],
 			"icon": "res://assets/character_assets/frieren/upgrades/top_path_01.webp",
-			"scale": [0.2, 0.2]
+			"scale": [0.15, 0.15]
 			},
 		"2": 
 			{"name": "Magia Básica",
@@ -17,8 +17,8 @@
 			"effects": {"increase": {"attack_speed": 0.4}},
 			"function_called": "",
 			"parameters": [],
-			"icon": "res://assets/character_assets/viajante/upgrades/top_path_02.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/top_path_02.png",
+			"scale": [0.3, 0.3]
 			},
 		"3": 
 			{"name": "Magia para Matar",
@@ -27,8 +27,8 @@
 			"effects": {"increase": {"damage": 5, "pierce": 4}},
 			"function_called": "",
 			"parameters": [],
-			"icon": "res://assets/character_assets/viajante/upgrades/top_path_03.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/top_path_03.png",
+			"scale": [0.45, 0.45]
 			},
 		"4":
 			{"name": "Frieren a Assassina",
@@ -37,8 +37,8 @@
 			"effects": {"increase": {"zoltraak_size_multiplier": 1.5}},
 			"function_called": "fix_zoltraak_pos",
 			"parameters": [],
-			"icon": "res://assets/character_assets/viajante/upgrades/top_path_04.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/top_path_04.webp",
+			"scale": [0.2, 0.2]
 			}
 		},
 	"middle_path": {
@@ -49,8 +49,8 @@
 			"effects": {},
 			"function_called": "enable_special_attack",
 			"parameters": ["mana_liberation"],
-			"icon": "res://assets/character_assets/viajante/upgrades/middle_path_01.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/middle_path_01.png",
+			"scale": [0.2, 0.2]
 			},
 		"2": 
 			{"name": "Judradjim",
@@ -59,8 +59,8 @@
 			"effects": {},
 			"function_called": "enable_special_attack",
 			"parameters": ["judradjim"],
-			"icon": "res://assets/character_assets/viajante/upgrades/middle_path_02.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/middle_path_02.png",
+			"scale": [0.025, 0.025]
 			},
 		"3": 
 			{"name": "Vollzanbel",
@@ -69,18 +69,18 @@
 			"effects": {},
 			"function_called": "enable_special_attack",
 			"parameters": ["vollzanbel"],
-			"icon": "res://assets/character_assets/viajante/upgrades/middle_path_03.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/middle_path_03.png",
+			"scale": [0.06, 0.06]
 			},
 		"4":
 			{"name": "Buraco Negro",
-			"description": " De tempos em tempos, Frieren invoca um buraco negro que paralisa todos os bloons na tela e causa dano massivo.",
+			"description": " De tempos em tempos, Frieren invoca um buraco negro que paralisa todos os bloons na tela e causa dano massivo a todos os tipos de bloons.",
 			"cost": 5000,
 			"effects": {},
 			"function_called": "enable_special_attack",
 			"parameters": ["black_hole"],
-			"icon": "res://assets/character_assets/viajante/upgrades/middle_path_04.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/middle_path_04.png",
+			"scale": [0.4, 0.4]
 		}
 	},
 	"bottom_path": {
@@ -91,8 +91,8 @@
 			"effects": {"allow_camo": {}},
 			"function_called": "enable_special_attack",
 			"parameters": ["goddess_magic"],
-			"icon": "res://assets/character_assets/viajante/upgrades/bottom_path_01.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/bottom_path_01.png",
+			"scale": [0.1, 0.1]
 			},
 		"2": 
 			{"name": "Capturar Stille",
@@ -101,8 +101,8 @@
 			"effects": {"increase": {"pierce": 2, "attack_speed": 0.15}},
 			"function_called": "enable_special_attack",
 			"parameters": ["capture_stille"],
-			"icon": "res://assets/character_assets/viajante/upgrades/bottom_path_02.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/bottom_path_02.png",
+			"scale": [0.22, 0.22]
 			},
 		"3": 
 			{"name": "Selamento",
@@ -111,18 +111,18 @@
 			"effects": {},
 			"function_called": "buff_capture_stille",
 			"parameters": [],
-			"icon": "res://assets/character_assets/viajante/upgrades/bottom_path_03.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/bottom_path_03.png",
+			"scale": [0.31, 0.31]
 			},
 		"4":
 			{"name": "O Pico da Magia",
-			"description": "Todos os bloons perto de Frieren ficam 30% mais lentos. Agora o selamento afeta todos os tipos de bloons.",
-			"cost": 8000,
-			"effects": {},
+			"description": "Todos os bloons perto de Frieren ficam 60% mais lentos. Agora consegue enxergar todos os tipos de bloons.",
+			"cost": 2000,
+			"effects": {"allow_lead": {}, "increase": {"pierce": 5, "attack_speed": 0.3}},
 			"function_called": "enable_special_attack",
 			"parameters": ["slowing_area"],
-			"icon": "res://assets/character_assets/viajante/upgrades/bottom_path_04.webp",
-			"scale": [0.6, 0.6]
+			"icon": "res://assets/character_assets/frieren/upgrades/bottom_path_04.png",
+			"scale": [0.22, 0.22]
 		}
 	}
 }
