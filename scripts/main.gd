@@ -18,6 +18,10 @@ func _ready():
 	get_child(0).connect("all_bloons_popped", Callable(self, "end_round"))
 
 func _process(_delta):
+	
+	if Input.is_action_just_pressed("tab"):
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	
 	if round_started:
 		spawn_bloons()
 	if get_child(0).get_node("map_path").get_children() == [] and ongoing_round:

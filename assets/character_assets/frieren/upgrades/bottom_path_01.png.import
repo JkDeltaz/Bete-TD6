@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dag83nexq7hti"
-path="res://.godot/imported/bottom_path_01.png-73411e258b00c03cdc9d721e27421395.ctex"
+path="res://.godot/imported/bottom_path_01.png-d44ba1bf0b2a41c3cd5415e3f4072ca6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/character_assets/bottom_path_01.png"
-dest_files=["res://.godot/imported/bottom_path_01.png-73411e258b00c03cdc9d721e27421395.ctex"]
+source_file="res://assets/character_assets/frieren/upgrades/bottom_path_01.png"
+dest_files=["res://.godot/imported/bottom_path_01.png-d44ba1bf0b2a41c3cd5415e3f4072ca6.ctex"]
 
 [params]
 

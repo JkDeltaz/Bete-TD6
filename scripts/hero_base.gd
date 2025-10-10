@@ -75,7 +75,8 @@ func deselect():
 	selected = false
 
 func _process(_delta):
-	$range_area.get_node("collision").shape.radius = range
+	$range_area.get_node("collision").shape.radius = range*5
+	$circle_sprite.scale = Vector2(range*0.075, range*0.075)
 	if $anim.current_animation != "default_idle" and $anim.current_animation != "max_idle":
 		$anim.speed_scale = attack_speed
 	else:

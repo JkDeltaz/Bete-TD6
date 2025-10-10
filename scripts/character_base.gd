@@ -54,6 +54,7 @@ func deselect():
 func _process(_delta):
 	manage_popping_types()
 	$range_area.get_node("collision").shape.radius = range*5
+	$circle_sprite.scale = Vector2(range*0.075, range*0.075)
 	if $anim.current_animation != "idle":
 		$anim.speed_scale = attack_speed
 	else:
@@ -154,11 +155,7 @@ func match_effects(effect, effect_type, amount):
 			can_pop_camo = true
 		"allow_lead":
 			can_pop_lead = true
-	
-	if effect_type == "range":
-		var ratio = float(range) / float(last_range)
-		$circle_sprite.scale.x *= ratio
-		$circle_sprite.scale.y *= ratio
+
 
 signal pops_increased
 func add_pops(amount):
