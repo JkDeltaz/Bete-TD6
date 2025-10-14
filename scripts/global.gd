@@ -5,9 +5,9 @@ var current_hp = 200
 var max_hp = 200
 var fullscreen = true
 
-var action_points = 650000
+var action_points = 6500
 
-var current_round = 35
+var current_round = 1
 var current_max_round = 60
 
 var current_hero: Node2D

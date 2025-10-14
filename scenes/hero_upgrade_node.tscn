@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://db2w0numwqgg3"]
+[gd_scene load_steps=14 format=3 uid="uid://db2w0numwqgg3"]
 
 [ext_resource type="Script" uid="uid://bnsb20f72oq0q" path="res://scripts/hero_upgrade_node.gd" id="1_rl5rn"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_i46n3"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b0dsn1tirdq77" path="res://assets/portraits/heitorPortrait.png" id="5_0ehiu"]
 [ext_resource type="Texture2D" uid="uid://dfr6wn30htcxl" path="res://assets/GUI/arrow.png" id="5_b6xvc"]
 [ext_resource type="Texture2D" uid="uid://c6t0h4shsmcx8" path="res://assets/portraits/miguel_portrait.png" id="6_rl5rn"]
+[ext_resource type="Texture2D" uid="uid://rgbtcgrrogud" path="res://assets/portraits/bete_portrait.png" id="7_1sq0i"]
 [ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="7_wgm37"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n3vwn"]
@@ -243,9 +244,16 @@ texture = ExtResource("5_0ehiu")
 region_rect = Rect2(-5.5899, -3.33856, 340.831, 403.108)
 
 [node name="miguel_portrait" type="Sprite2D" parent="portraits"]
+visible = false
 position = Vector2(1323, 246)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("6_rl5rn")
+region_rect = Rect2(-5.5899, -3.33856, 340.831, 403.108)
+
+[node name="bete_portrait" type="Sprite2D" parent="portraits"]
+position = Vector2(1323, 239)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("7_1sq0i")
 region_rect = Rect2(-5.5899, -3.33856, 340.831, 403.108)
 
 [node name="priority_node" type="Node2D" parent="."]

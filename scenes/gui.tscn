@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b401dio54nx3"]
+[gd_scene load_steps=14 format=3 uid="uid://b401dio54nx3"]
 
 [ext_resource type="Script" uid="uid://cowj61k72bjoi" path="res://scripts/gui.gd" id="1_efmwq"]
 [ext_resource type="PackedScene" uid="uid://d00l5674yx3qa" path="res://scenes/shop_node.tscn" id="2_jqlde"]
@@ -9,7 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://bqbcgrmo07whw" path="res://assets/GUI/start_round.webp" id="5_7yii4"]
 [ext_resource type="PackedScene" uid="uid://db2w0numwqgg3" path="res://scenes/hero_upgrade_node.tscn" id="5_p54wi"]
 [ext_resource type="Texture2D" uid="uid://fucbpwmyonj2" path="res://assets/GUI/end_round.webp" id="6_4yt8u"]
+[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="8_qupqx"]
 [ext_resource type="Texture2D" uid="uid://cbp6mn1qr0ec5" path="res://assets/GUI/fastFoward_btn.webp" id="8_xki8e"]
+[ext_resource type="Texture2D" uid="uid://cctiwo80suw4a" path="res://assets/GUI/configuration.png" id="9_jw8q3"]
 [ext_resource type="Texture2D" uid="uid://dquoxx7rfl7mi" path="res://assets/GUI/fastFowardActivated_btn.webp" id="9_v3be1"]
 
 [node name="GUI" type="CanvasLayer"]
@@ -65,9 +67,9 @@ flat = true
 
 [node name="autoPlayBtn" type="Button" parent="right_side"]
 offset_left = 1093.0
-offset_top = -41.0
+offset_top = -46.0
 offset_right = 1211.0
-offset_bottom = 87.0
+offset_bottom = 82.0
 scale = Vector2(0.5, 0.5)
 pivot_offset = Vector2(92.5, 92.5)
 focus_mode = 0
@@ -77,6 +79,26 @@ toggle_mode = true
 icon = ExtResource("6_4yt8u")
 flat = true
 expand_icon = true
+
+[node name="configBtn" type="Button" parent="right_side"]
+visible = false
+offset_left = 1093.0
+offset_top = -48.0
+offset_right = 1211.0
+offset_bottom = 80.0
+scale = Vector2(0.42, 0.42)
+pivot_offset = Vector2(92.5, 92.5)
+focus_mode = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+icon = ExtResource("8_qupqx")
+flat = true
+expand_icon = true
+
+[node name="Configuration" type="Sprite2D" parent="right_side/configBtn"]
+position = Vector2(60.3567, 65.1191)
+scale = Vector2(0.152, 0.152)
+texture = ExtResource("9_jw8q3")
 
 [node name="fastFowardBtn" type="TextureButton" parent="right_side"]
 offset_left = 1467.0
@@ -142,6 +164,19 @@ theme_override_constants/separation = 80
 
 [node name="anim" type="AnimationPlayer" parent="."]
 
+[node name="pause_menu" type="Node2D" parent="."]
+visible = false
+
+[node name="character_selection_placeholder" type="ColorRect" parent="pause_menu"]
+z_index = 3
+offset_left = 432.0
+offset_top = 214.0
+offset_right = 1323.0
+offset_bottom = 802.0
+mouse_filter = 2
+color = Color(0.692368, 0.526961, 0.314833, 1)
+
 [connection signal="pressed" from="right_side/nextRoundBtn" to="." method="_on_next_round_btn_pressed"]
 [connection signal="toggled" from="right_side/autoPlayBtn" to="." method="_on_auto_play_btn_toggled"]
+[connection signal="pressed" from="right_side/configBtn" to="." method="_on_config_btn_pressed"]
 [connection signal="toggled" from="right_side/fastFowardBtn" to="." method="_on_fast_foward_btn_toggled"]

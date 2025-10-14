@@ -36,6 +36,5 @@ func _process(delta):
 
 func pierced_bloon(bloon):
 	pierce -= 1
-
-func _on_timer_timeout() -> void:
-	queue_free()
+	if bloon.ovni == true:
+		queue_free()

@@ -14,7 +14,10 @@ func pierced_bloon(bloon: base_bloon):
 	pierce -= 1
 	var vfx_load = load("res://visual_effects/capture_stille.tscn")
 	
-	if stun:
+	if bloon.ovni:
+		stun_time /= 3.0
+	
+	if stun and character.upgrade_path[2] >= 4:
 		if stun_time == 0.5: # sem upgrade
 			bloon.set_debuff("stun", stun_time, stun_time, vfx_load)
 		else: #stun_time = 1, com upgrade

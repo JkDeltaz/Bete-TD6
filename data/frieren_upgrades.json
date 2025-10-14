@@ -34,7 +34,7 @@
 			{"name": "Frieren a Assassina",
 			"description": "Aumenta o tamanho do Zoltraak e deixa o seu alcance global.",
 			"cost": 3200,
-			"effects": {"increase": {"zoltraak_size_multiplier": 1.5, "attack_speed": 0.5}},
+			"effects": {"increase": {"zoltraak_size_multiplier": 1.5, "attack_speed": 0.5, "range": 1910}},
 			"function_called": "fix_zoltraak_pos",
 			"parameters": [],
 			"icon": "res://assets/character_assets/frieren/upgrades/top_path_04.webp",
@@ -106,7 +106,7 @@
 			},
 		"3": 
 			{"name": "Selamento",
-			"description": "Inimigos presos por Capturar Stille agora ficam presos por mais tempo e tomam mais dano.",
+			"description": "Inimigos presos por Capturar Stille agora ficam presos por mais tempo e tomam mais dano. ",
 			"cost": 300,
 			"effects": {},
 			"function_called": "buff_capture_stille",
@@ -116,7 +116,7 @@
 			},
 		"4":
 			{"name": "O Pico da Magia",
-			"description": "Todos os bloons perto de Frieren ficam 60% mais lentos. Agora consegue enxergar todos os tipos de bloons.",
+			"description": "Todos os bloons perto de Frieren ficam 60% mais lentos. Agora consegue enxergar todos os tipos de bloons e prender OVNI's",
 			"cost": 2000,
 			"effects": {"allow_lead": {}, "increase": {"pierce": 5, "attack_speed": 0.3}},
 			"function_called": "enable_special_attack",

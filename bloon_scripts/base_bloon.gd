@@ -34,6 +34,8 @@ var immunity_timer: Timer
 @onready var detect_area: Area2D = get_node("detect_area")
 @onready var hurtbox: Area2D = get_node("hurtbox")
 
+var ovni = false
+
 func _ready():
 	self.loop = false
 	if $anim.current_animation != "pop" and not camo and not regrow:
@@ -115,6 +117,10 @@ func damage_bloon(projectile, damage):
 	if projectile == immunity_to and projectile != null:
 		return
 	
+	if projectile != null:
+		if projectile.get_parent().has_method("pierced_bloon"):
+			projectile.get_parent().pierced_bloon(self)
+	
 	for debuff in debuffs:
 		if debuff.get("effect") == "dmg_stun":
 			damage *= 1.5
@@ -134,9 +140,6 @@ func pop(projectile, remaining_damage):
 		get_node("regrow_camo").visible = false
 	
 	if projectile != null:
-		if projectile.get_parent().has_method("pierced_bloon"):
-			projectile.get_parent().pierced_bloon(self)
-			
 		if "character" in projectile.get_parent():
 			add_pop_to = projectile.get_parent().character
 		else:

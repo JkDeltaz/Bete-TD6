@@ -15,7 +15,7 @@ func _process(_delta):
 		$right_side/nextRoundBtn.scale = Vector2(0.5, 0.5)
 
 func show_character_menu(character):
-	if character.character_name in ["elizabete", "caio", "heitor", "miguel", "tiago", "julio"]:
+	if character.character_name in ["bete", "caio", "heitor", "miguel", "tiago", "julio"]:
 		$right_side/hero_upgrade_node.show_character_menu(character)
 	else:
 		$right_side/upgrade_node.show_character_menu(character)
@@ -47,3 +47,7 @@ func _on_show_btn_toggled(toggled_on: bool) -> void:
 		$left_side/abilities_node/abilities_group.visible = true
 		$left_side/abilities_node/showBtn_sprite/anim.play("down")
 		$left_side/abilities_node/showBtn_sprite.global_position.x += 50
+
+
+#func _on_config_btn_pressed() -> void:
+	#$pause_menu.visible = !$pause_menu.visible

@@ -13,9 +13,13 @@ var resenha_attack_speed = 0.3
 var resenha_knockback = 0.2
 var resenha_duration = 6
 
-var can_look = true
+var ally_speed = 1
+var ally_health = 10
+var ally_damage = 1
+var ally_camo = false
+var ally_lead = false
 
-var summon_allies = false
+var can_look = true
 
 var money_chance = 0
 
@@ -117,7 +121,7 @@ func give_exp(exp):
 	if current_level == 8:
 		crit_rate = 0.1
 	if current_level == 9:
-		summon_allies = true
+		pass
 	if current_level == 10:
 		money_chance = 0.2
 	if current_level == 11:
@@ -166,7 +170,7 @@ func update_upgrades():
 	if current_level == 8:
 		crit_rate = 0.1
 	if current_level == 9:
-		summon_allies = true
+		pass
 	if current_level == 10:
 		money_chance = 0.2
 	if current_level == 11:
@@ -205,7 +209,7 @@ func resenha():
 			money_chance = 0.4
 			return
 		
-		damage = 0
+		damage *= 3
 		#damage *= 3
 		attack_speed *= 3
 		shotgun_knockback *= 2
@@ -214,6 +218,7 @@ func resenha():
 		$resenha_timer.wait_time = 10
 		$resenha_timer.start()
 		$anim.play("default_ability")
+		summon_allies()
 		
 		return
 	
@@ -226,12 +231,32 @@ func resenha():
 	damage += resenha_damage if current_level < 15 else damage
 	attack_speed += resenha_attack_speed if current_level < 15 else damage
 	shotgun_knockback += resenha_knockback if current_level < 15 else damage
+	summon_allies()
 	$anim.play("default_ability")
 	$resenha_timer.wait_time = resenha_duration
 	$resenha_timer.start()
 
+func summon_allies():
+	for i in range(current_level):
+		var ally_instance: ally_base = load("res://allies/miguel_ally.tscn").instantiate()
+		ally_instance.speed = ally_speed
+		ally_instance.health = ally_health
+		ally_instance.damage = ally_damage
+		ally_instance.character = self
+		ally_instance.can_pop_camo = ally_camo
+		ally_instance.can_pop_lead = ally_lead
+		
+		get_tree().current_scene.get_child(0).get_node("map_path").add_child(ally_instance)
+		await get_tree().create_timer(0.6).timeout
+
 func buff_resenha_allies():
-	pass
+	if current_level == 11:
+		ally_damage += 2
+		ally_health += 5
+		ally_camo = true
+	else:
+		ally_lead = true
+
 
 func _on_select_btn_pressed() -> void:
 	Gui.show_character_menu(self)
