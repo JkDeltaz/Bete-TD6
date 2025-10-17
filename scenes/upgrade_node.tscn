@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bni1eiso64o2t"]
+[gd_scene load_steps=13 format=3 uid="uid://bni1eiso64o2t"]
 
 [ext_resource type="Script" uid="uid://li6jhvo55idh" path="res://scripts/upgrade_node.gd" id="1_5d8m8"]
 [ext_resource type="Texture2D" uid="uid://cg1rhgsrmc3ue" path="res://assets/portraits/traveler_portrait.webp" id="1_i2vvs"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://yq06pgo1dxgk" path="res://scenes/path_nodes.tscn" id="5_mtsel"]
 [ext_resource type="Texture2D" uid="uid://dmm4wbsmrm8f6" path="res://assets/portraits/kurumi_portrait.webp" id="5_rqfrj"]
 [ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="5_t7abb"]
+[ext_resource type="Texture2D" uid="uid://bxrj8kcys434r" path="res://assets/portraits/ladybug_portrait.png" id="6_biuce"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d8m8"]
 size = Vector2(367, 805)
@@ -89,6 +90,13 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("5_rqfrj")
 region_enabled = true
 region_rect = Rect2(-3.21478, -3.33856, 552.405, 459.787)
+
+[node name="ladybug_portrait" type="Sprite2D" parent="portraits"]
+position = Vector2(1299, 259)
+scale = Vector2(0.455, 0.455)
+texture = ExtResource("6_biuce")
+region_enabled = true
+region_rect = Rect2(-3.21478, -3.33856, 639.657, 533.974)
 
 [node name="priority_node" type="Node2D" parent="."]
 

@@ -1,0 +1,128 @@
+{
+	"top_path": {
+		"1": 
+			{"name": "Pá-kun",
+			"description": "Kurumi ataca 20% mais rápido.",
+			"cost": 100,
+			"effects": {"increase": {"attack_speed": 0.2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_01.png",
+			"scale": [0.4, 0.4]
+			},
+		"2": 
+			{"name": "Golpe Devastador",
+			"description": "Aumenta o dano e a penetração dos ataque de Kurumi",
+			"cost": 200,
+			"effects": {"increase": {"damage": 3, "pierce": 6}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_02.png",
+			"scale": [0.025, 0.025]
+			},
+		"3": 
+			{"name": "Infecção",
+			"description": "Ao atingir mais de 10 bloons consecutivos, Kurumi ganha 50% de velocidade de ataque por poucos segundos",
+			"cost": 800,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["infection"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_03.png",
+			"scale": [0.3, 0.3]
+			},
+		"4":
+			{"name": "Instinto de Sobrevivente",
+			"description": "Aumenta massivamente o dano e a velocidade de ataque e permite ver bloons camuflados.",
+			"cost": 3200,
+			"effects": {"increase": {"damage": 3, "attack_speed": 0.4}, "allow_camo": {}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_04.png",
+			"scale": [0.2, 0.2]
+			}
+		},
+	"middle_path": {
+		"1": 
+			{"name": "Rezar e Atirar",
+			"description": "Kurumi ocasionalmente arremessa Pá-kun, que causa dano à bloons atingidos",
+			"cost": 400,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["allow_throwing"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_01.png",
+			"scale": [0.3, 0.3]
+			},
+		"2": 
+			{"name": "Pá de Retorno",
+			"description": "Agora Kurumi arremessa Pá-kun com mais frequência. Além disso, Pá-kun agora retorna, atingindo bloons na ida e na volta.",
+			"cost": 700,
+			"effects": {"increase": {"range": 10, "damage": 2, "pierce": 2}},
+			"function_called": "enable_special_attack",
+			"parameters": ["go_back"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_02.png",
+			"scale": [0.20, 0.20]
+			},
+		"3": 
+			{"name": "Ricochete",
+			"description": "Agora Pá-kun ricocheteia em direções aleatórias antes de retornar para Kurumi. Também aumenta a frequência e velocidade do arremesso.",
+			"cost": 1500,
+			"effects": {"increase": {"attack_speed": 0.3}},
+			"function_called": "enable_special_attack",
+			"parameters": ["ricochet"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_03.png",
+			"scale": [0.34, 0.34]
+			},
+		"4":
+			{"name": "Pá-Kun????",
+			"description": "Kurumi agora apenas arremessa Pá-kun. Aumenta a quantidade de ricochetes, penetração e dano de Pá-kun.",
+			"cost": 5000,
+			"effects": {"increase": {"pierce": 2, "damage": 5}},
+			"function_called": "enable_special_attack",
+			"parameters": ["only_throwing"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_04.png",
+			"scale": [0.36, 0.36]
+		}
+	},
+	"bottom_path": {
+		"1": 
+			{"name": "Terreno Escolar",
+			"description": "Bloons atingidos ficam mais lentos por 2 segundos.",
+			"cost": 60,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["slowing"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_01.png",
+			"scale": [0.31, 0.31]
+			},
+		"2": 
+			{"name": "Areia nos Olhos",
+			"description": "Ataques da Kurumi agora removem a propriedade de camuflagem dos bloons atingidos. Aumenta a velocidade de ataque.",
+			"cost": 500,
+			"effects": {"increase": {"attack_speed": 0.3}, "allow_camo": {}},
+			"function_called": "enable_special_attack",
+			"parameters": ["remove_camo"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_02.png",
+			"scale": [0.22, 0.22]
+			},
+		"3": 
+			{"name": "Impacto Controlado",
+			"description": "Os ataques de Kurumi não causam mais dano. Aumenta a quantidade de lentidão e permite atingir bloons de chumbo",
+			"cost": 900,
+			"effects": {"allow_lead": {}},
+			"function_called": "enable_special_attack",
+			"parameters": ["controlled_impact"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_03.png",
+			"scale": [0.2, 0.2]
+			},
+		"4":
+			{"name": "Perfurar Defesa",
+			"description": "Bloons regenerativos atingidos são incapazes de se recuperar. Bloons atingidos agora são paralisados. Aumenta a penetração e a velocidade de ataque.",
+			"cost": 2000,
+			"effects": {"increase": {"pierce": 5, "attack_speed": 0.3}},
+			"function_called": "enable_special_attack",
+			"parameters": ["enable_stun"],
+			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_04.png",
+			"scale": [0.05, 0.05]
+		}
+	}
+}

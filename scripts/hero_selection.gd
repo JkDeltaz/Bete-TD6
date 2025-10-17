@@ -35,6 +35,6 @@ func show_selection():
 
 
 func _on_next_hero_pressed() -> void:
-	selected_hero = hero_list[hero_list.find(selected_hero)+1] if hero_list.find(selected_hero) != 5 else hero_list[0]
+	selected_hero = hero_list[hero_list.find(selected_hero)+1] if hero_list.find(selected_hero) != 3 else hero_list[0]
 	Global.selected_hero = self.selected_hero
 	show_selection()

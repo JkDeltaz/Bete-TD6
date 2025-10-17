@@ -1,0 +1,244 @@
+[gd_scene load_steps=11 format=3 uid="uid://brxcba1waf60o"]
+
+[ext_resource type="Script" uid="uid://dtwqqctsq8ilt" path="res://character_scripts/ladybug.gd" id="1_wx2qt"]
+[ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_tyl5h"]
+[ext_resource type="Texture2D" uid="uid://ddq7d2ukvos2s" path="res://assets/character_assets/ladybug/LadybugIdle.png" id="4_sjapo"]
+[ext_resource type="Texture2D" uid="uid://5l7cg466l6dg" path="res://assets/character_assets/ladybug/LadybugAttack.png" id="5_sjapo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ryn6i"]
+resource_local_to_scene = true
+radius = 160.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cplgy"]
+resource_local_to_scene = true
+radius = 39.0128
+
+[sub_resource type="Animation" id="Animation_sjapo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_sjapo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_wx2qt"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_sjapo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_tyl5h"]
+resource_name = "shoot"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_sjapo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 1.4, 1.5, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wd2i0"]
+_data = {
+&"RESET": SubResource("Animation_sjapo"),
+&"idle": SubResource("Animation_wx2qt"),
+&"shoot": SubResource("Animation_tyl5h")
+}
+
+[node name="ladybug" type="Node2D"]
+script = ExtResource("1_wx2qt")
+
+[node name="circle_sprite" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0, 0.862745, 1, 0.490196)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_tyl5h")
+
+[node name="sprite" type="Sprite2D" parent="."]
+rotation = -1.5708
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("5_sjapo")
+hframes = 4
+vframes = 2
+
+[node name="range_area" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="collision" type="CollisionShape2D" parent="range_area"]
+visible = false
+shape = SubResource("CircleShape2D_ryn6i")
+
+[node name="space_occupied" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 48
+
+[node name="collision" type="CollisionShape2D" parent="space_occupied"]
+position = Vector2(7, 0)
+shape = SubResource("CircleShape2D_cplgy")
+
+[node name="selectBtn" type="Button" parent="."]
+offset_left = -29.0
+offset_top = -61.0
+offset_right = 45.0
+offset_bottom = 56.0
+focus_mode = 0
+flat = true
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_wd2i0")
+}
+autoplay = "idle"
+
+[node name="pos" type="Marker2D" parent="."]
+position = Vector2(40, 44)
+
+[connection signal="area_entered" from="range_area" to="." method="_on_range_area_area_entered"]

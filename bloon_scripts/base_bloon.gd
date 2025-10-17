@@ -96,7 +96,11 @@ func _process(delta):
 	if health > 0:
 		self.progress_ratio += speed * delta * 0.05 * total_speed_multiplier
 	if is_equal_approx(self.progress_ratio, 1.0):
-		Global.damage(health)
+		var damage = health
+		for bloon_group in child_bloon:
+			for bloon in bloon_group:
+				damage += bloon[1]
+		Global.damage(damage)
 		queue_free()
 
 func set_debuff(effect, effect_amount, time, vfx):
