@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bdqcioasdj3o5"]
+[gd_scene load_steps=18 format=3 uid="uid://bdqcioasdj3o5"]
 
 [ext_resource type="Script" uid="uid://dqpj4sr5nv30r" path="res://bloon_scripts/black_bloon.gd" id="1_alrc0"]
 [ext_resource type="Texture2D" uid="uid://biaqulu1ybxbj" path="res://assets/bloons/shadow.png" id="2_fqb0s"]
@@ -140,57 +140,6 @@ tracks/4/keys = {
 "values": [Vector2(0.378, 0.3)]
 }
 
-[sub_resource type="Animation" id="Animation_xbwma"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.378, 0.3)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("sprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_dmobk")]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("sprite:hframes")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("sprite:vframes")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
-}
-
 [sub_resource type="Animation" id="Animation_knfkq"]
 resource_name = "regrow"
 length = 0.8
@@ -259,7 +208,6 @@ tracks/4/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_46htm"]
 _data = {
-&"RESET": SubResource("Animation_xbwma"),
 &"default": SubResource("Animation_4y4nd"),
 &"pop": SubResource("Animation_ci3ma"),
 &"regrow": SubResource("Animation_knfkq")
@@ -394,8 +342,8 @@ texture = ExtResource("2_fqb0s")
 
 [node name="sprite" type="Sprite2D" parent="."]
 scale = Vector2(0.378, 0.3)
-texture = ExtResource("3_dmobk")
-hframes = 2
+texture = ExtResource("3_alrc0")
+hframes = 3
 vframes = 2
 
 [node name="anim" type="AnimationPlayer" parent="."]
@@ -431,6 +379,7 @@ scale = Vector2(0.378, 0.3)
 texture = ExtResource("6_fqb0s")
 
 [node name="regrow_camo" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(0.364706, 0.364706, 0.364706, 1)
 position = Vector2(8.88178e-16, -5.96046e-08)
 scale = Vector2(0.6, 0.455)

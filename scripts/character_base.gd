@@ -36,6 +36,8 @@ var current_target
 var attacking: bool = false
 var looking_at
 
+var variable_dict = {}
+
 func _ready() -> void:
 	range_area_collision.shape.resource_local_to_scene = true
 	if not $selectBtn.is_connected("pressed", Callable(self, "selectBtn_pressed")):

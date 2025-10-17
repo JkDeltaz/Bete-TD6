@@ -5,13 +5,13 @@ var current_hp = 200
 var max_hp = 200
 var fullscreen = true
 
-var action_points = 6500
+var action_points = 650000
 
-var current_round = 1
+var current_round = 50
 var current_max_round = 60
 
 var current_hero: Node2D
-var selected_hero: String = "caio"
+var selected_hero: String = "bete"
 
 var autoplay = false
 var difficulty = "medium"
@@ -33,7 +33,10 @@ func _process(_delta):
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/normal.png"), Input.CURSOR_POINTING_HAND)
 
 	if Input.is_action_just_pressed("t"):
-		Engine.time_scale = 50
+		if Engine.time_scale >= 25:
+			Engine.time_scale = 1
+		else:
+			Engine.time_scale = 25
 
 func set_fast_foward(value):
 	if value == true:

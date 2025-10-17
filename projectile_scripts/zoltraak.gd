@@ -16,8 +16,10 @@ func pierced_bloon(bloon: base_bloon):
 	
 	if bloon.ovni:
 		stun_time /= 3.0
+		if character.upgrade_path[2] < 4:
+			return
 	
-	if stun and character.upgrade_path[2] >= 4:
+	if stun:
 		if stun_time == 0.5: # sem upgrade
 			bloon.set_debuff("stun", stun_time, stun_time, vfx_load)
 		else: #stun_time = 1, com upgrade

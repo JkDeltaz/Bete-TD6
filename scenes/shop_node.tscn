@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://b6oij4uvv6vlp" path="res://scripts/shop_node.gd" id="1_k16f4"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_uh5rx"]
 [ext_resource type="PackedScene" uid="uid://cjxseki6i8ywe" path="res://shop_items/shop_frieren.tscn" id="4_gblp1"]
-[ext_resource type="PackedScene" uid="uid://fgkivw4yuel" path="res://projectile_scripts/shop_kurumi.tscn" id="5_406qo"]
+[ext_resource type="PackedScene" uid="uid://fgkivw4yuel" path="res://shop_items/shop_kurumi.tscn" id="5_406qo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmxu2"]
 size = Vector2(258, 1043)

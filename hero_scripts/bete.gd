@@ -6,6 +6,18 @@ var attack_counter = 0
 var golden = false
 var fnaf = false
 
+var damage_buff = 2
+var crit_rate = 0
+
+var buff_yokai = false
+var niver_buff = false
+
+var meu_tempo_acabou_wait_time = 6
+
+var rodada = 0
+
+var missing_children_buff = 1.9
+
 @onready var bullet = preload("res://projectiles/bete_bullet.tscn")
 
 # Bete
@@ -19,7 +31,7 @@ func _ready():
 	current_level = 1
 
 	can_pop_camo = false
-	can_pop_lead = false
+	can_pop_lead = true
 
 	current_priority = "first"
 
@@ -37,19 +49,22 @@ func _process(_delta):
 	if not buying:
 		var bloons = range_area.get_overlapping_areas()
 		range_area.get_node("collision").shape.radius = range*5
-
-		if !bloons and "ability" not in $anim.current_animation:
-			if golden: $anim.play("golden_idle")
-			elif fnaf: $anim.play("fnaf_idle")
-			else: $anim.play("default_idle")
-			rotation = rotate_toward(rotation, 0, 0.5)
-			$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
+		
+		if not "ability" in $anim.current_animation:
+			if !bloons:
+				if golden: $anim.play("golden_idle")
+				elif fnaf: $anim.play("fnaf_idle")
+				else: $anim.play("default_idle")
+				rotation = rotate_toward(rotation, 0, 0.5)
+				$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
+				return
+			else:
+				if golden: $anim.play("golden_shoot")
+				elif fnaf: $anim.play("fnaf_shoot")
+				else: $anim.play("default_shoot")
+				$sprite.rotation = -89.5
+		elif !bloons:
 			return
-		else:
-			if golden: $anim.play("golden_shoot")
-			elif fnaf: $anim.play("fnaf_shoot")
-			else: $anim.play("default_shoot")
-			$sprite.rotation = -89.5
 		
 		if not attacking and bloons != []:
 			match current_priority:
@@ -78,6 +93,19 @@ func _process(_delta):
 		else:
 			queue_free()
 
+	if buff_yokai:
+		for bloon in get_tree().current_scene.get_child(0).get_node("map_path").get_children():
+			if not "child_bloon" in bloon and bloon.buffed == false:
+				bloon.damage += 6
+				bloon.buffed = true
+	
+	if niver_buff:
+		for character_area in $detect_characters.get_overlapping_areas():
+			var character = character_area.get_parent()
+			if character.variable_dict.has("bete_buff") == false:
+				character.damage *= 2
+				character.variable_dict["bete_buff"] = true
+
 func give_exp(exp):
 	var last_level = current_level
 	super(exp)
@@ -86,83 +114,139 @@ func give_exp(exp):
 		return
 	
 	if current_level == 2:
-		pass
+		damage += 3
+		pierce += 2
 	if current_level == 3:
-		pass
+		var meu_tempo_acabou: ability_base = load("res://abilities/meu_tempo_acabou.tscn").instantiate()
+		meu_tempo_acabou.character = self
+		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(meu_tempo_acabou)
 	if current_level == 4:
-		pass
+		get_tree().current_scene.connect("round_ended", Callable(self, "trem_das_onze"))
 	if current_level == 5:
-		pass
+		attack_speed += 0.3
 	if current_level == 6:
-		pass
+		damage += 2
 	if current_level == 7:
-		pass
+		$meu_tempo_acabou_timer.wait_time = 10
 	if current_level == 8:
-		pass
+		can_pop_camo = true
 	if current_level == 9:
-		pass
+		missing_children_buff *= 1.2
 	if current_level == 10:
-		pass
+		var golden_bete: ability_base = load("res://abilities/golden_bete.tscn").instantiate()
+		golden_bete.character = self
+		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(golden_bete)
 	if current_level == 11:
 		pass
 	if current_level == 12:
-		pass
+		damage *= 1.19
+		pierce *= 1.19
+		attack_speed *= 1.19
 	if current_level == 13:
-		pass
+		crit_rate = 0.19
 	if current_level == 14:
-		pass
+		get_node("/root/Gui").get_node("left_side/abilities_node/golden_bete/cd_timer").wait_time -= 8
+		get_node("/root/Gui").get_node("left_side/abilities_node/meu_tempo_acabou/cd_timer").wait_time -= 5
 	if current_level == 15:
-		pass
+		damage_buff = 5
 	if current_level == 16:
-		pass
+		attack_speed += 0.2
+		pierce += 2
 	if current_level == 17:
-		pass
+		buff_yokai = true
 	if current_level == 18:
-		pass
+		damage += 5
+		pierce += 5
 	if current_level == 19:
-		pass
+		$tia_anne_timer.start()
 	if current_level == 20:
-		pass
+		niver_buff = true
+
+func trem_das_onze():
+	rodada += 1
+	if rodada >= 11:
+		if current_level < 11:
+			Global.action_points += 110
+			Global.current_hp += 1
+		else:
+			Global.action_points += 1810
+			Global.current_hp += 1
+		rodada = 0
+
+func meu_tempo_acabou():
+	var children_instance: projectile_base = load("res://projectiles/missing_children.tscn").instantiate()
+	children_instance.define_stats(0, 0, Vector2(), 0)
+	children_instance.character = self
+	children_instance.global_position = global_position
+	children_instance.wait_time = meu_tempo_acabou_wait_time
+	children_instance.buff_amount = missing_children_buff
+	fnaf = true
+	$meu_tempo_acabou_timer.wait_time = meu_tempo_acabou_wait_time
+	$meu_tempo_acabou_timer.start()
+	$anim.play("fnaf_ability")
+	
+	
+	get_parent().add_child(children_instance)
+
+func golden_bete():
+	$anim.play("golden_ability")
+	$golden_bete_timer.wait_time = 10
+	$golden_bete_timer.start()
+	golden = true
+	
+	damage *= 5
+	attack_speed *= 3
+	range *= 10
 
 func update_upgrades():
 	if current_level == 2:
-		pass
+		damage += 3
+		pierce += 2
 	if current_level == 3:
-		pass
+		var meu_tempo_acabou: ability_base = load("res://abilities/meu_tempo_acabou.tscn").instantiate()
+		meu_tempo_acabou.character = self
+		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(meu_tempo_acabou)
 	if current_level == 4:
-		pass
+		get_tree().current_scene.connect("round_ended", Callable(self, "trem_das_onze"))
 	if current_level == 5:
-		pass
+		attack_speed += 0.3
 	if current_level == 6:
-		pass
+		damage += 2
 	if current_level == 7:
-		pass
+		$meu_tempo_acabou_timer.wait_time = 10
 	if current_level == 8:
-		pass
+		can_pop_camo = true
 	if current_level == 9:
-		pass
+		missing_children_buff *= 1.2
 	if current_level == 10:
-		pass
+		var golden_bete: ability_base = load("res://abilities/golden_bete.tscn").instantiate()
+		golden_bete.character = self
+		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(golden_bete)
 	if current_level == 11:
 		pass
 	if current_level == 12:
-		pass
+		damage *= 1.19
+		pierce *= 1.19
+		attack_speed *= 1.19
 	if current_level == 13:
-		pass
+		crit_rate = 0.19
 	if current_level == 14:
-		pass
+		get_node("/root/Gui").get_node("left_side/abilities_node/golden_bete/cd_timer").wait_time -= 8
+		get_node("/root/Gui").get_node("left_side/abilities_node/meu_tempo_acabou/cd_timer").wait_time -= 5
 	if current_level == 15:
-		pass
+		damage_buff = 5
 	if current_level == 16:
-		pass
+		attack_speed += 0.2
+		pierce += 2
 	if current_level == 17:
-		pass
+		buff_yokai = true
 	if current_level == 18:
-		pass
+		damage += 5
+		pierce += 5
 	if current_level == 19:
-		pass
+		$tia_anne_timer.start()
 	if current_level == 20:
-		pass
+		niver_buff = true
 
 func _on_select_btn_pressed() -> void:
 	Gui.show_character_menu(self)
@@ -181,5 +265,26 @@ func shoot():
 	bullet_instance.define_stats(damage, pierce, (global_transform.x).normalized(), rotation_degrees)
 	bullet_instance.character = self
 	bullet_instance.global_position = $bullet_position.global_position
+	bullet_instance.crit_rate = crit_rate
+	bullet_instance.golden = golden
 	get_parent().add_child(bullet_instance)
+
+
+func _on_meu_tempo_acabou_timer_timeout() -> void:
+	fnaf = false
+
+
+func _on_golden_bete_timer_timeout() -> void:
+	golden = false
 	
+	damage /= 5
+	attack_speed /= 3
+	range /= 10
+
+
+func _on_tia_anne_timer_timeout() -> void:
+	$camera.visible = true
+	$camera/anim.play("photo")
+	for bloon in get_tree().current_scene.get_child(0).get_node("map_path").get_children():
+		if not "is_ally" in bloon:
+			bloon.set_debuff("stun", 4, 4, null)

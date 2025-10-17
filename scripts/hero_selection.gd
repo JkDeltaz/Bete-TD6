@@ -1,13 +1,13 @@
 extends Node2D
 
 @onready var main_menu_start = get_parent().get_node("main_menu_start")
-var selected_hero = "caio"
+var selected_hero = "bete"
 
 var file = "res://data/"+selected_hero+"_upgrades.json"
 var json_as_text = FileAccess.get_file_as_string(file)
 var hero_upgrades = JSON.parse_string(json_as_text)
 
-var hero_list = ["caio", "bete", "miguel", "heitor", "julio", "tiago"]
+var hero_list = ["caio", "bete", "miguel", "heitor"]
 
 func _ready():
 	Gui.visible = false

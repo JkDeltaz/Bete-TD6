@@ -1,14 +1,16 @@
-[gd_scene load_steps=20 format=3 uid="uid://bebl6mt1487s5"]
+[gd_scene load_steps=27 format=3 uid="uid://bebl6mt1487s5"]
 
 [ext_resource type="Script" uid="uid://bt347ecqsjtqb" path="res://hero_scripts/bete.gd" id="1_y675s"]
 [ext_resource type="Texture2D" uid="uid://bqqtvcms715a5" path="res://assets/GUI/circle.png" id="2_mrafm"]
+[ext_resource type="Texture2D" uid="uid://def6y42e51yjk" path="res://assets/hero_assets/bete/BeteFnafShoot.png" id="3_758e5"]
 [ext_resource type="Texture2D" uid="uid://ddwxa0xov7gvd" path="res://assets/hero_assets/bete/BeteGoldenIdle.png" id="3_kciy0"]
 [ext_resource type="Texture2D" uid="uid://cd3pva5oea4xw" path="res://assets/hero_assets/bete/BeteTransform_1.png" id="4_mrafm"]
 [ext_resource type="Texture2D" uid="uid://cu4xjwdfk84j4" path="res://assets/hero_assets/bete/BeteIdle_2.png" id="5_y675s"]
-[ext_resource type="Texture2D" uid="uid://r131av7cry63" path="res://assets/hero_assets/bete/BeteAbillityAttack2.png" id="7_758e5"]
 [ext_resource type="Texture2D" uid="uid://c14483tpd38vl" path="res://assets/hero_assets/bete/BeteAttack2_1.png" id="7_mrafm"]
 [ext_resource type="Texture2D" uid="uid://dkno2e1q3xnq" path="res://assets/hero_assets/bete/BeteGoldenAttack.png" id="8_ubu3s"]
 [ext_resource type="Texture2D" uid="uid://dnhofbaup1rff" path="res://assets/hero_assets/bete/BeteTransformFnaf.png" id="9_1w1h8"]
+[ext_resource type="Texture2D" uid="uid://c7db0wdor7701" path="res://assets/hero_assets/bete/BeteFnafIdle.png" id="10_1w1h8"]
+[ext_resource type="Texture2D" uid="uid://ym3jbtv3ofyf" path="res://assets/hero_assets/bete/camera_flash.png" id="11_1w1h8"]
 
 [sub_resource type="Animation" id="Animation_j1bre"]
 resource_name = "default_idle"
@@ -132,8 +134,9 @@ tracks/4/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_cmcbu"]
-resource_name = "fnaf_ability"
+[sub_resource type="Animation" id="Animation_ngkuj"]
+resource_name = "fnaf_shoot"
+length = 0.3
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -146,7 +149,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("9_1w1h8")]
+"values": [ExtResource("3_758e5")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -158,7 +161,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [7]
+"values": [2]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -179,60 +182,6 @@ tracks/3/path = NodePath("sprite:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-}
-
-[sub_resource type="Animation" id="Animation_ngkuj"]
-resource_name = "fnaf_shoot"
-length = 0.3
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("sprite:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("7_758e5")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("sprite:hframes")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [3]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("sprite:vframes")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("sprite:frame")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
@@ -245,7 +194,7 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.2),
+"times": PackedFloat32Array(0.1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -428,11 +377,170 @@ tracks/4/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_cmcbu"]
+resource_name = "fnaf_ability"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_1w1h8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_qrd8t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_758e5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_ve2fu"]
+resource_name = "fnaf_idle"
+length = 0.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_1w1h8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_poem2"]
 _data = {
+&"RESET": SubResource("Animation_qrd8t"),
 &"default_idle": SubResource("Animation_j1bre"),
 &"default_shoot": SubResource("Animation_ubu3s"),
 &"fnaf_ability": SubResource("Animation_cmcbu"),
+&"fnaf_idle": SubResource("Animation_ve2fu"),
 &"fnaf_shoot": SubResource("Animation_ngkuj"),
 &"golden_ability": SubResource("Animation_m4bpq"),
 &"golden_idle": SubResource("Animation_onpfv"),
@@ -445,6 +553,68 @@ radius = 450.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dje7j"]
 radius = 40.0
+
+[sub_resource type="Animation" id="Animation_1w1h8"]
+resource_name = "photo"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_uspe4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4apgd"]
+_data = {
+&"RESET": SubResource("Animation_uspe4"),
+&"photo": SubResource("Animation_1w1h8")
+}
 
 [node name="bete" type="Node2D"]
 rotation = 1.5708
@@ -459,9 +629,8 @@ texture = ExtResource("2_mrafm")
 [node name="sprite" type="Sprite2D" parent="."]
 rotation = -1.5708
 scale = Vector2(0.85, 0.85)
-texture = ExtResource("5_y675s")
+texture = ExtResource("3_758e5")
 hframes = 2
-vframes = 3
 
 [node name="anim" type="AnimationPlayer" parent="."]
 libraries = {
@@ -502,7 +671,34 @@ flat = true
 [node name="bullet_position" type="Marker2D" parent="."]
 position = Vector2(62.0001, 28.9998)
 
+[node name="meu_tempo_acabou_timer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+
+[node name="golden_bete_timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="tia_anne_timer" type="Timer" parent="."]
+wait_time = 19.0
+
+[node name="camera" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+top_level = true
+z_index = 3
+position = Vector2(876, 507)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("11_1w1h8")
+
+[node name="anim" type="AnimationPlayer" parent="camera"]
+libraries = {
+&"": SubResource("AnimationLibrary_4apgd")
+}
+
 [connection signal="animation_changed" from="anim" to="." method="_on_anim_animation_changed"]
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
 [connection signal="animation_started" from="anim" to="." method="_on_anim_animation_started"]
 [connection signal="area_entered" from="detect_characters" to="." method="_on_detect_characters_area_entered"]
+[connection signal="timeout" from="meu_tempo_acabou_timer" to="." method="_on_meu_tempo_acabou_timer_timeout"]
+[connection signal="timeout" from="golden_bete_timer" to="." method="_on_golden_bete_timer_timeout"]
+[connection signal="timeout" from="tia_anne_timer" to="." method="_on_tia_anne_timer_timeout"]

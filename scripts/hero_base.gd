@@ -20,6 +20,8 @@ var projectile: PackedScene # Preload
 var current_exp = 0
 var current_level = 1
 
+var variable_dict = {}
+
 var exp_dict = {
 	1: 180,
 	2: 460,

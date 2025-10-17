@@ -70,6 +70,14 @@ func _ready():
 		add_child(regrow_timer)
 		regrow_timer.start()
 
+func set_camo(value):
+	camo = value
+	get_node("camo_sprite").visible = camo and not regrow
+	if has_node("regrow_camo"):
+		get_node("regrow_camo").visible = camo and regrow
+	detect_area.set_collision_layer_value(7, camo)
+	detect_area.set_collision_layer_value(2, !camo)
+
 func remove_immunity():
 	immunity_to = null
 	immunity_timer.queue_free()
@@ -212,6 +220,9 @@ func remove_camo():
 		get_node("regrow_camo").visible = camo and regrow
 
 func regrow_bloon():
+	for debuff in debuffs:
+		if debuff.get("effect") == "remove_regrow":
+			return
 	if regrow_parent == null:
 		return
 	

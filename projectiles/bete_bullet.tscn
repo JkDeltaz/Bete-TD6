@@ -1,27 +1,40 @@
-[gd_scene load_steps=4 format=3 uid="uid://blx110uhplf1e"]
+[gd_scene load_steps=8 format=3 uid="uid://blx110uhplf1e"]
+
+[ext_resource type="Texture2D" uid="uid://btpgalqom4diw" path="res://assets/hero_assets/bete/golden_bete_projectile.png" id="1_tqup4"]
 
 [sub_resource type="GDScript" id="GDScript_tbolb"]
 script/source = "extends projectile_base
 
 var stun = false
 var stun_time = 0.5
+var crit_rate = 0
+
+var golden = false
+
+func _ready():
+	super()
+	if golden:
+		$sprite.visible = true
+		$color_rect.visible = false
+		$hitbox/collision.shape.size.y *= 15
+		$hitbox.position.y -= 50
+	else:
+		$sprite.visible = false
+		$color_rect.visible = true
 
 func _process(delta):
 	velocity = dir * speed * 22 # BOLSONARO É NORTE BOLSONARO É NORDESTE VAI DEZESSETE (pera é 17 não 22...)
 	move_and_slide()
-	
+
 	if pierce <= 0:
 		queue_free()
 
 func pierced_bloon(bloon: base_bloon):
 	pierce -= 1
 	
-	#if stun:
-		#if stun_time == 0.5: # sem upgrade
-			#bloon.set_debuff(\"stun\", stun_time, stun_time, vfx_load)
-		#else: #stun_time = 1, com upgrade
-			#bloon.set_debuff(\"dmg_stun\", stun_time, stun_time, vfx_load)
-
+	if randf() <= crit_rate:
+		bloon.damage_bloon(null, damage*3)
+	
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
 	queue_free()
 "
@@ -30,7 +43,119 @@ func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
 size = Vector2(6, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l36lm"]
+resource_local_to_scene = true
 size = Vector2(29, 8)
+
+[sub_resource type="Animation" id="Animation_pl06b"]
+resource_name = "default"
+length = 0.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_tqup4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_u5o1j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_tqup4")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4xbb1"]
+_data = {
+&"RESET": SubResource("Animation_u5o1j"),
+&"default": SubResource("Animation_pl06b")
+}
 
 [node name="bete_bullet" type="CharacterBody2D"]
 collision_layer = 4
@@ -54,11 +179,24 @@ shape = SubResource("RectangleShape2D_l36lm")
 position = Vector2(-2.98023e-08, 0.5)
 scale = Vector2(0.3, 0.05)
 
-[node name="sprite" type="ColorRect" parent="."]
+[node name="color_rect" type="ColorRect" parent="."]
 offset_left = -15.0
 offset_top = -4.0
 offset_right = 14.0
 offset_bottom = 4.0
 color = Color(0.520805, 0.478094, 0.113923, 1)
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -31)
+rotation = -1.5708
+texture = ExtResource("1_tqup4")
+hframes = 2
+vframes = 2
+
+[node name="anim" type="AnimationPlayer" parent="sprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_4xbb1")
+}
+autoplay = "default"
 
 [connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

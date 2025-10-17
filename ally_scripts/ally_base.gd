@@ -7,7 +7,11 @@ var speed: float
 var damage: int
 var health: int
 
+var is_ally = true
+
 var total_speed_multiplier: float = 1
+
+var buffed = false
 
 func _ready():
 	var hitbox: Area2D = get_node("hitbox")
