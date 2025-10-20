@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5mjae6wms78p"
-path="res://.godot/imported/placeholder_afonso_throw.png-1aef759bc275df70062c98174cc34ed6.ctex"
+uid="uid://coybg1fpx74ti"
+path="res://.godot/imported/middle_path_02.png-b22e1daab6aae55278fb7a7d3b6c00da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/character_assets/placeholder_afonso_throw.png"
-dest_files=["res://.godot/imported/placeholder_afonso_throw.png-1aef759bc275df70062c98174cc34ed6.ctex"]
+source_file="res://assets/character_assets/kawaki/upgrades/middle_path_02.png"
+dest_files=["res://.godot/imported/middle_path_02.png-b22e1daab6aae55278fb7a7d3b6c00da.ctex"]
 
 [params]
 

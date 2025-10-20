@@ -55,8 +55,9 @@ func _process(_delta):
 		if !bloons and "ability" not in $anim.current_animation:
 			await get_tree().create_timer(0.02).timeout
 			play_anim("idle")
-			rotation = rotate_toward(rotation, 0, 0.5)
-			$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
+			if get_tree().current_scene.get_child(0).get_node("map_path").get_children() == []:
+				rotation = rotate_toward(rotation, 0, 0.5)
+				$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
 			return
 		else:
 			if resenha_active:

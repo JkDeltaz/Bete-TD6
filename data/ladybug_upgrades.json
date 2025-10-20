@@ -1,128 +1,128 @@
 {
 	"top_path": {
 		"1": 
-			{"name": "Pá-kun",
-			"description": "Kurumi ataca 20% mais rápido.",
-			"cost": 100,
+			{"name": "Poder da Joaninha",
+			"description": "Ladybug ataca 20% mais rápido.",
+			"cost": 200,
 			"effects": {"increase": {"attack_speed": 0.2}},
 			"function_called": "",
 			"parameters": [],
-			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_01.png",
-			"scale": [0.4, 0.4]
+			"icon": "res://assets/character_assets/ladybug/upgrades/top_path_01.png",
+			"scale": [0.15, 0.15]
 			},
 		"2": 
-			{"name": "Golpe Devastador",
-			"description": "Aumenta o dano e a penetração dos ataque de Kurumi",
-			"cost": 200,
-			"effects": {"increase": {"damage": 3, "pierce": 6}},
-			"function_called": "",
+			{"name": "Controle Perfeito",
+			"description": "Aumenta o dano da corda e principalmente do Io-iô.",
+			"cost": 500,
+			"effects": {"increase": {"damage": 6}},
+			"function_called": "increase_yoyo_damage",
 			"parameters": [],
-			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_02.png",
-			"scale": [0.025, 0.025]
+			"icon": "res://assets/character_assets/ladybug/upgrades/top_path_02.png",
+			"scale": [0.3, 0.3]
 			},
 		"3": 
-			{"name": "Infecção",
-			"description": "Ao atingir mais de 10 bloons consecutivos, Kurumi ganha 50% de velocidade de ataque por poucos segundos",
+			{"name": "Laço Mágico",
+			"description": "Bloons atingidos pela corda do io-iô tomam mais dano e são desacelerados por 2 segundos.",
 			"cost": 800,
 			"effects": {},
 			"function_called": "enable_special_attack",
-			"parameters": ["infection"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_03.png",
+			"parameters": ["string_slow"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/top_path_03.png",
 			"scale": [0.3, 0.3]
 			},
 		"4":
-			{"name": "Instinto de Sobrevivente",
-			"description": "Aumenta massivamente o dano e a velocidade de ataque e permite ver bloons camuflados.",
-			"cost": 3200,
-			"effects": {"increase": {"damage": 3, "attack_speed": 0.4}, "allow_camo": {}},
-			"function_called": "",
-			"parameters": [],
-			"icon": "res://assets/character_assets/kurumi/upgrades/top_path_04.png",
-			"scale": [0.2, 0.2]
+			{"name": "Io-iô Triplo",
+			"description": "Marinette agora arremessa outros 2 io-iôs ao lado de seu io-iô principal.",
+			"cost": 10000,
+			"effects": {"increase": {"damage": 3, "attack_speed": 0.1}},
+			"function_called": "enable_special_attack",
+			"parameters": ["triple_yoyo"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/top_path_04.webp",
+			"scale": [0.3, 0.3]
 			}
 		},
 	"middle_path": {
 		"1": 
-			{"name": "Rezar e Atirar",
-			"description": "Kurumi ocasionalmente arremessa Pá-kun, que causa dano à bloons atingidos",
-			"cost": 400,
+			{"name": "Charme Protetor",
+			"description": "Bloons atingidos são marcados pelo Tikki e recebem mais 30% de dano de ataques.",
+			"cost": 500,
 			"effects": {},
 			"function_called": "enable_special_attack",
-			"parameters": ["allow_throwing"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_01.png",
-			"scale": [0.3, 0.3]
+			"parameters": ["charm"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/middle_path_01.png",
+			"scale": [0.27, 0.27]
 			},
 		"2": 
-			{"name": "Pá de Retorno",
-			"description": "Agora Kurumi arremessa Pá-kun com mais frequência. Além disso, Pá-kun agora retorna, atingindo bloons na ida e na volta.",
+			{"name": "Purificar Akuma",
+			"description": "Bloons atingidos perdem sua camuflagem. Também aumenta o dano e a velocidade de ataque da Marinette.",
 			"cost": 700,
-			"effects": {"increase": {"range": 10, "damage": 2, "pierce": 2}},
+			"effects": {"increase": {"damage": 3, "attack_speed": 0.3}, "allow_camo": {}},
 			"function_called": "enable_special_attack",
-			"parameters": ["go_back"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_02.png",
-			"scale": [0.20, 0.20]
+			"parameters": ["remove_camo"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/middle_path_02.png",
+			"scale": [0.09, 0.09]
 			},
 		"3": 
-			{"name": "Ricochete",
-			"description": "Agora Pá-kun ricocheteia em direções aleatórias antes de retornar para Kurumi. Também aumenta a frequência e velocidade do arremesso.",
+			{"name": "Teia do Destino",
+			"description": "Aumenta o alcance e velocidade de ataque da Marinette.",
 			"cost": 1500,
-			"effects": {"increase": {"attack_speed": 0.3}},
-			"function_called": "enable_special_attack",
-			"parameters": ["ricochet"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_03.png",
-			"scale": [0.34, 0.34]
+			"effects": {"increase": {"attack_speed": 0.2, "range": 20}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ladybug/upgrades/middle_path_03.png",
+			"scale": [0.24, 0.24]
 			},
 		"4":
-			{"name": "Pá-Kun????",
-			"description": "Kurumi agora apenas arremessa Pá-kun. Aumenta a quantidade de ricochetes, penetração e dano de Pá-kun.",
-			"cost": 5000,
-			"effects": {"increase": {"pierce": 2, "damage": 5}},
+			{"name": "Miraculous Ladybug",
+			"description": "Marinette lança seu talismã para o alto, revertendo todo o dano causado por bloons na rodada.",
+			"cost": 8000,
+			"effects": {"increase": {"pierce": 2, "damage": 2}},
 			"function_called": "enable_special_attack",
-			"parameters": ["only_throwing"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_04.png",
+			"parameters": ["miraculous_ladybug"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/middle_path_04.png",
 			"scale": [0.36, 0.36]
 		}
 	},
 	"bottom_path": {
 		"1": 
-			{"name": "Terreno Escolar",
-			"description": "Bloons atingidos ficam mais lentos por 2 segundos.",
-			"cost": 60,
-			"effects": {},
+			{"name": "Miraculous: Joaninha",
+			"description": "Aumenta massivamente o dano. Além disso, ganha o poder da criação, ativando efeitos baseados na necessidade atual.",
+			"cost": 2000,
+			"effects": {"increase": {"damage": 10}},
 			"function_called": "enable_special_attack",
-			"parameters": ["slowing"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_01.png",
-			"scale": [0.31, 0.31]
+			"parameters": ["ladybug"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/bottom_path_01.png",
+			"scale": [0.05, 0.05]
 			},
 		"2": 
-			{"name": "Areia nos Olhos",
-			"description": "Ataques da Kurumi agora removem a propriedade de camuflagem dos bloons atingidos. Aumenta a velocidade de ataque.",
-			"cost": 500,
-			"effects": {"increase": {"attack_speed": 0.3}, "allow_camo": {}},
-			"function_called": "enable_special_attack",
-			"parameters": ["remove_camo"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_02.png",
-			"scale": [0.22, 0.22]
+			{"name": "Miraculous: Gato",
+			"description": "Aumenta massivamente a velocidade de ataque. Além disso, agora pode estourar todos os tipos de bloons.",
+			"cost": 4000,
+			"effects": {"increase": {"attack_speed": 1}, "allow_camo": {}, "allow_lead": {}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ladybug/upgrades/bottom_path_02.png",
+			"scale": [0.02, 0.02]
 			},
 		"3": 
-			{"name": "Impacto Controlado",
-			"description": "Os ataques de Kurumi não causam mais dano. Aumenta a quantidade de lentidão e permite atingir bloons de chumbo",
-			"cost": 900,
-			"effects": {"allow_lead": {}},
+			{"name": "Miraculous: Dragão",
+			"description": "De alguns em alguns segundos, invoca uma espada que segue e estoura bloons próximos.",
+			"cost": 3000,
+			"effects": {},
 			"function_called": "enable_special_attack",
-			"parameters": ["controlled_impact"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_03.png",
-			"scale": [0.2, 0.2]
+			"parameters": ["dragon"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/bottom_path_03.png",
+			"scale": [0.1, 0.1]
 			},
 		"4":
-			{"name": "Perfurar Defesa",
-			"description": "Bloons regenerativos atingidos são incapazes de se recuperar. Bloons atingidos agora são paralisados. Aumenta a penetração e a velocidade de ataque.",
+			{"name": "Miraculous: Abelha",
+			"description": "Ganha a habilidade Ferroada: Paralisa todos os bloons na tela por 4 segundos.",
 			"cost": 2000,
-			"effects": {"increase": {"pierce": 5, "attack_speed": 0.3}},
+			"effects": {},
 			"function_called": "enable_special_attack",
-			"parameters": ["enable_stun"],
-			"icon": "res://assets/character_assets/kurumi/upgrades/bottom_path_04.png",
-			"scale": [0.05, 0.05]
+			"parameters": ["bee"],
+			"icon": "res://assets/character_assets/ladybug/upgrades/bottom_path_04.png",
+			"scale": [0.02, 0.02]
 		}
 	}
 }

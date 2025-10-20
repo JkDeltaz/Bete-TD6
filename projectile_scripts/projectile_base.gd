@@ -18,9 +18,9 @@ func define_stats(damage: int, pierce: int, direction: Vector2, parent_rotation:
 	self.rotation_degrees = parent_rotation
 
 func _ready():
-	if not has_node("hitbox"):
-		return
-	if character.can_pop_camo:
-		$hitbox.set_collision_mask_value(7, true)
-	if character.can_pop_lead:
-		$hitbox.set_collision_mask_value(8, true)
+	for node in get_children():
+		if node is Area2D:
+			if character.can_pop_camo:
+				node.set_collision_mask_value(7, true)
+			if character.can_pop_lead:
+				node.set_collision_mask_value(8, true)

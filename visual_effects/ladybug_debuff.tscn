@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpkpv0kuy17kd"]
+
+[ext_resource type="Texture2D" uid="uid://b5xtakwln6a2o" path="res://assets/character_assets/ladybug/upgrades/bottom_path_01.png" id="1_cpwjo"]
+[ext_resource type="Script" uid="uid://cbawo7ml571r4" path="res://vfx_scripts/ladybug_debuff.gd" id="2_cpwjo"]
+
+[node name="ladybug_debuff" type="Sprite2D"]
+modulate = Color(1, 1, 1, 0.219608)
+position = Vector2(0, 9)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("1_cpwjo")
+script = ExtResource("2_cpwjo")
+
+[node name="timer" type="Timer" parent="."]
+wait_time = 0.9
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

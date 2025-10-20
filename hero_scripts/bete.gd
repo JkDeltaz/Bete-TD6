@@ -113,54 +113,7 @@ func give_exp(exp):
 	if current_level == last_level:
 		return
 	
-	if current_level == 2:
-		damage += 3
-		pierce += 2
-	if current_level == 3:
-		var meu_tempo_acabou: ability_base = load("res://abilities/meu_tempo_acabou.tscn").instantiate()
-		meu_tempo_acabou.character = self
-		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(meu_tempo_acabou)
-	if current_level == 4:
-		get_tree().current_scene.connect("round_ended", Callable(self, "trem_das_onze"))
-	if current_level == 5:
-		attack_speed += 0.3
-	if current_level == 6:
-		damage += 2
-	if current_level == 7:
-		$meu_tempo_acabou_timer.wait_time = 10
-	if current_level == 8:
-		can_pop_camo = true
-	if current_level == 9:
-		missing_children_buff *= 1.2
-	if current_level == 10:
-		var golden_bete: ability_base = load("res://abilities/golden_bete.tscn").instantiate()
-		golden_bete.character = self
-		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(golden_bete)
-	if current_level == 11:
-		pass
-	if current_level == 12:
-		damage *= 1.19
-		pierce *= 1.19
-		attack_speed *= 1.19
-	if current_level == 13:
-		crit_rate = 0.19
-	if current_level == 14:
-		get_node("/root/Gui").get_node("left_side/abilities_node/golden_bete/cd_timer").wait_time -= 8
-		get_node("/root/Gui").get_node("left_side/abilities_node/meu_tempo_acabou/cd_timer").wait_time -= 5
-	if current_level == 15:
-		damage_buff = 5
-	if current_level == 16:
-		attack_speed += 0.2
-		pierce += 2
-	if current_level == 17:
-		buff_yokai = true
-	if current_level == 18:
-		damage += 5
-		pierce += 5
-	if current_level == 19:
-		$tia_anne_timer.start()
-	if current_level == 20:
-		niver_buff = true
+	update_upgrades()
 
 func trem_das_onze():
 	rodada += 1

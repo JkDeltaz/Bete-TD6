@@ -121,7 +121,6 @@ tracks/3/keys = {
 [sub_resource type="Animation" id="Animation_tyl5h"]
 resource_name = "shoot"
 length = 2.0
-loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -239,6 +238,13 @@ libraries = {
 autoplay = "idle"
 
 [node name="pos" type="Marker2D" parent="."]
-position = Vector2(40, 44)
+position = Vector2(37, 40)
+
+[node name="dragon_timer" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="dragon_pos" type="Marker2D" parent="."]
+position = Vector2(-125, -1)
 
 [connection signal="area_entered" from="range_area" to="." method="_on_range_area_area_entered"]
+[connection signal="timeout" from="dragon_timer" to="." method="_on_dragon_timer_timeout"]

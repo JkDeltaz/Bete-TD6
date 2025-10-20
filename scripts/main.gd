@@ -12,6 +12,7 @@ var bloons_spawned = 0
 
 signal single_bloon_spawned
 signal round_ended
+signal round_started_signal
 
 func _ready():
 	Gui.visible = true
@@ -71,6 +72,7 @@ func spawn_bloons():
 func start_round():
 	if not round_started and not ongoing_round:
 		round_started = true
+		emit_signal("round_started_signal")
 
 func end_round():
 	Global.current_round += 1

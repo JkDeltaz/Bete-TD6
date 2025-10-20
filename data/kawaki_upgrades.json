@@ -1,0 +1,128 @@
+{
+	"top_path": {
+		"1": 
+			{"name": "Energia Instável",
+			"description": "Aumenta a velocidade de disparo e dano do Karma disparado",
+			"cost": 110,
+			"effects": {"increase": {"attack_speed": 0.5, "damage": 1}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kawaki/upgrades/top_path_01.webp",
+			"scale": [0.42, 0.42]
+			},
+		"2": 
+			{"name": "Rajada Condensada",
+			"description": "Os disparos agora atravessam 4 bloons",
+			"cost": 400,
+			"effects": {"increase": {"pierce": 4}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kawaki/upgrades/top_path_02.webp",
+			"scale": [0.3, 0.3]
+			},
+		"3": 
+			{"name": "Despertar do Karma",
+			"description": "Aumenta ainda mais o dano das rajadas e permite estourar bloons de chumbo",
+			"cost": 1000,
+			"effects": {"increase": {"damage": 5, "pierce": 5}, "allow_lead": {}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kawaki/upgrades/top_path_03.png",
+			"scale": [0.27, 0.27]
+			},
+		"4":
+			{"name": "Karma Dominante",
+			"description": "O poder de Kawaki é completamente liberado. Os disparos criam uma pequena explosão que atinge uma área ao redor do impacto.",
+			"cost": 3200,
+			"effects": {"increase": {"damage": 2, "attack_speed": 1, "pierce": 4}},
+			"function_called": "enable_special_attack",
+			"parameters": ["karma_explosion"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/top_path_04.png",
+			"scale": [0.25, 0.25]
+			}
+		},
+	"middle_path": {
+		"1": 
+			{"name": "Passos Silenciosos",
+			"description": "Aumenta o alcance e a cadência de disparo.",
+			"cost": 200,
+			"effects": {"increase": {"range": 10, "attack_speed": 0.2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kawaki/upgrades/middle_path_01.png",
+			"scale": [0.15, 0.15]
+			},
+		"2": 
+			{"name": "Movimento Instântaneo",
+			"description": "Kawaki agora atira duas rajadas de Karma e aumenta a velocidade de ataque.",
+			"cost": 800,
+			"effects": {"increase": {"attack_speed": 0.2}},
+			"function_called": "enable_special_attack",
+			"parameters": ["double_attack"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/middle_path_02.png",
+			"scale": [0.15, 0.15]
+			},
+		"3": 
+			{"name": "Finta Dimensional",
+			"description": "Os ataques de Kawaki agora atingem bloons camuflados.",
+			"cost": 800,
+			"effects": {"allow_camo": {}},
+			"function_called": "",
+			"parameters": [""],
+			"icon": "res://assets/character_assets/kawaki/upgrades/middle_path_03.png",
+			"scale": [0.26, 0.26]
+			},
+		"4":
+			{"name": "Jutsu Bola de Fogo",
+			"description": "Em intervalos, Kawaki ativa um ninjutsu de fogo, causando dano massivo a todos os tipos de bloons em sua frente.",
+			"cost": 5200,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["fireball"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/middle_path_04.png",
+			"scale": [0.35, 0.35]
+		}
+	},
+	"bottom_path": {
+		"1": 
+			{"name": "Selo Ativo",
+			"description": "Rajadas aplicam uma lentidão temporária nos bloons atingidos.",
+			"cost": 50,
+			"effects": {"increase": {"pierce": 2, "attack_speed": 0.1}},
+			"function_called": "enable_special_attack",
+			"parameters": ["slow"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/bottom_path_01.png",
+			"scale": [0.22, 0.22]
+			},
+		"2": 
+			{"name": "Absorção de Energia",
+			"description": "Cada ataque carrega o selo, aumentando gradualmente o dano das próximas rajadas.",
+			"cost": 500,
+			"effects": {"increase": {"pierce": 2, "attack_speed": 0.1}},
+			"function_called": "enable_special_attack",
+			"parameters": ["energy_absorption"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/bottom_path_02.png",
+			"scale": [0.22, 0.22]
+			},
+		"3": 
+			{"name": "Espelho de Karma",
+			"description": "Uma vez carregado, libera uma rajada de Karma que causa dano e paralisa todos os bloons ao redor.",
+			"cost": 1400,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["karma_mirror"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/bottom_path_03.png",
+			"scale": [0.20, 0.20]
+			},
+		"4":
+			{"name": "Vínculo Perfeito",
+			"description": "O Espelho de Karma agora marca os bloons atingidos, que perdem propriedade regrow e recebem dano aumentado.",
+			"cost": 2000,
+			"effects": {"increase": {"pierce": 1, "attack_speed": 3}},
+			"function_called": "enable_special_attack",
+			"parameters": ["perfect_vessel"],
+			"icon": "res://assets/character_assets/kawaki/upgrades/bottom_path_04.png",
+			"scale": [0.28, 0.28]
+		}
+	}
+}

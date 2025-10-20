@@ -3,13 +3,24 @@ extends character_base
 var current_pierce = 2
 var attack_counter = 0
 
+var yoyo_extra_damage = 0
+var string_extra_damage = 0
+
+var string_slow = false
+var triple_yoyo = false
+var charm = false
+var dragon = false
+var remove_camo = false
+var miraculous_ladybug = false
+
+
 # Ladybug
 func _ready():
 	super()
 	damage = 1
 	pierce = 999
 	current_pierce = pierce
-	attack_speed = 1
+	attack_speed = 2
 	range = 80
 	character_name = "ladybug"
 
@@ -46,12 +57,13 @@ func _process(_delta):
 
 		if !bloons:
 			$anim.play("idle")
-			rotation = rotate_toward(rotation, 0, 0.5)
-			$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
+			if get_tree().current_scene.get_child(0).get_node("map_path").get_children() == []:
+				rotation = rotate_toward(rotation, 0, 0.5)
+				$sprite.rotation = rotate_toward($sprite.rotation, 0, 0.5)
 			return
 		else:
 			$anim.play("shoot")
-			$sprite.rotation = -90
+			$sprite.rotation = -89.6
 		
 		if not attacking:
 			match current_priority:
@@ -87,8 +99,30 @@ func enable_special_attack(attacks):
 		return
 	for attack in attacks:
 		match attack:
-			pass
+			"string_slow":
+				string_slow = true
+			"triple_yoyo":
+				triple_yoyo = true
+			"charm":
+				charm = true
+			"remove_camo":
+				remove_camo = true
+			"miraculous_ladybug":
+				var ability_instance: ability_base = load("res://abilities/miraculous_ladybug.tscn").instantiate()
+				ability_instance.character = self
+				Gui.get_node("left_side/abilities_node").add_child(ability_instance)
+				miraculous_ladybug = true
+			"bee":
+				var ability_instance: ability_base = load("res://abilities/bee.tscn").instantiate()
+				ability_instance.character = self
+				Gui.get_node("left_side/abilities_node").add_child(ability_instance)
+			"dragon":
+				dragon = true
+				$dragon_timer.start()
 
+
+func increase_yoyo_damage(_args):
+	yoyo_extra_damage += 3
 
 func shoot():
 	for node in get_children():
@@ -100,7 +134,35 @@ func shoot():
 	yoyo_instance.character = self
 	yoyo_instance.define_stats(damage, pierce, Vector2(), 0)
 	yoyo_instance.position = $pos.position
+	yoyo_instance.speed = attack_speed
+	yoyo_instance.string_slow = string_slow
+	yoyo_instance.charm = charm
+	yoyo_instance.remove_camo = remove_camo
 	add_child(yoyo_instance)
+	
+	if triple_yoyo:
+		var left_yoyo_instance = load("res://projectiles/yoyo.tscn").instantiate()
+		left_yoyo_instance.character = self
+		left_yoyo_instance.define_stats(damage, pierce, Vector2(), 0)
+		left_yoyo_instance.position = $pos.position
+		left_yoyo_instance.speed = attack_speed
+		left_yoyo_instance.string_slow = string_slow
+		left_yoyo_instance.rotation_degrees -= 45
+		left_yoyo_instance.charm = charm
+		left_yoyo_instance.remove_camo = remove_camo
+		
+		var right_yoyo_instance = load("res://projectiles/yoyo.tscn").instantiate()
+		right_yoyo_instance.character = self
+		right_yoyo_instance.define_stats(damage, pierce, Vector2(), 0)
+		right_yoyo_instance.position = $pos.position
+		right_yoyo_instance.speed = attack_speed
+		right_yoyo_instance.string_slow = string_slow
+		right_yoyo_instance.rotation_degrees += 45
+		right_yoyo_instance.charm = charm
+		right_yoyo_instance.remove_camo = remove_camo
+		
+		add_child(left_yoyo_instance)
+		add_child(right_yoyo_instance)
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	current_pierce -= 1
@@ -138,3 +200,11 @@ func _on_anim_animation_started(anim_name: StringName) -> void:
 		for node in get_children():
 			if "yoyo" in node.name:
 				node.queue_free()
+
+
+func _on_dragon_timer_timeout() -> void:
+	var dragon_instance: projectile_base = load("res://projectiles/dragon.tscn").instantiate()
+	dragon_instance.character = self
+	dragon_instance.define_stats(damage*2, 5, Vector2(), 0)
+	dragon_instance.global_position = $dragon_pos.global_position
+	get_parent().add_child(dragon_instance)

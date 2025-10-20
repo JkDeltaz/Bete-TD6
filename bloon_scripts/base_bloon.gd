@@ -136,6 +136,8 @@ func damage_bloon(projectile, damage):
 	for debuff in debuffs:
 		if debuff.get("effect") == "dmg_stun":
 			damage *= 1.5
+		if debuff.get("effect") == "increase_damage":
+			damage *= debuff.get("effect_amount")
 	
 	var remaining_damage = damage - health
 	if remaining_damage < 1:

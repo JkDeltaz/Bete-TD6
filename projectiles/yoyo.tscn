@@ -1,8 +1,23 @@
-[gd_scene load_steps=14 format=3 uid="uid://cefrb28th4ku7"]
+[gd_scene load_steps=15 format=3 uid="uid://cefrb28th4ku7"]
 
 [ext_resource type="Script" uid="uid://deifa41ekuo1u" path="res://projectile_scripts/yoyo.gd" id="1_3tnm2"]
 [ext_resource type="Texture2D" uid="uid://vk5fdu0ij13u" path="res://assets/character_assets/ladybug/yoyo.png" id="3_i5x0r"]
 [ext_resource type="Texture2D" uid="uid://b64q50mxu0rqm" path="res://assets/character_assets/ladybug/LadybugThrow_1.png" id="4_3m4lk"]
+
+[sub_resource type="Animation" id="Animation_3m4lk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="Animation" id="Animation_i5x0r"]
 resource_name = "spin"
@@ -22,21 +37,6 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3]
 }
 
-[sub_resource type="Animation" id="Animation_3m4lk"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sv8kr"]
 _data = {
 &"RESET": SubResource("Animation_3m4lk"),
@@ -47,7 +47,12 @@ _data = {
 radius = 25.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l36lm"]
+resource_local_to_scene = true
 size = Vector2(37, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5x0r"]
+resource_local_to_scene = true
+size = Vector2(62.375, 69.8438)
 
 [sub_resource type="Animation" id="Animation_8ydw1"]
 length = 0.001
@@ -114,7 +119,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../hitbox/collision:shape:size")
+tracks/5/path = NodePath("../string_hitbox/collision:shape:size")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -126,7 +131,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../hitbox/collision:position")
+tracks/6/path = NodePath("../string_hitbox/collision:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -134,6 +139,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-31, 157)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../yoyo_hitbox:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(157, -76)]
 }
 
 [sub_resource type="Animation" id="Animation_droao"]
@@ -203,7 +220,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../hitbox/collision:position")
+tracks/5/path = NodePath("../string_hitbox/collision:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -215,7 +232,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../hitbox/collision:shape:size")
+tracks/6/path = NodePath("../string_hitbox/collision:shape:size")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -223,6 +240,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(37, 27), Vector2(37, 371.5)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../yoyo_hitbox:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(157, -76), Vector2(159, -425)]
 }
 
 [sub_resource type="Animation" id="Animation_sv8kr"]
@@ -289,6 +318,18 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, -349.89)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../yoyo_hitbox:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(159, -425)]
 }
 
 [sub_resource type="Animation" id="Animation_3ibib"]
@@ -358,7 +399,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../hitbox/collision:shape:size")
+tracks/5/path = NodePath("../string_hitbox/collision:shape:size")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -370,7 +411,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../hitbox/collision:position")
+tracks/6/path = NodePath("../string_hitbox/collision:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -378,6 +419,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(-31, -13), Vector2(-31, 157)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../yoyo_hitbox:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(159, -425), Vector2(160, -75), Vector2(160, -75)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3ibib"]
@@ -389,7 +442,7 @@ _data = {
 }
 
 [node name="yoyo" type="CharacterBody2D"]
-rotation = 0.785398
+rotation = 1.5708
 collision_layer = 4
 collision_mask = 8
 script = ExtResource("1_3tnm2")
@@ -416,14 +469,23 @@ autoplay = "spin"
 [node name="collision" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_11tid")
 
-[node name="hitbox" type="Area2D" parent="."]
+[node name="string_hitbox" type="Area2D" parent="."]
 position = Vector2(32, -172)
 collision_layer = 4
 collision_mask = 8
 
-[node name="collision" type="CollisionShape2D" parent="hitbox"]
+[node name="collision" type="CollisionShape2D" parent="string_hitbox"]
 position = Vector2(-31, 157)
 shape = SubResource("RectangleShape2D_l36lm")
+
+[node name="yoyo_hitbox" type="Area2D" parent="."]
+position = Vector2(157, -76)
+collision_layer = 4
+collision_mask = 8
+
+[node name="collision" type="CollisionShape2D" parent="yoyo_hitbox"]
+position = Vector2(-160, 76)
+shape = SubResource("RectangleShape2D_i5x0r")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 position = Vector2(0, -1)
@@ -438,6 +500,8 @@ libraries = {
 [node name="timer" type="Timer" parent="."]
 wait_time = 0.5
 
+[connection signal="area_entered" from="string_hitbox" to="." method="_on_string_hitbox_area_entered"]
+[connection signal="area_entered" from="yoyo_hitbox" to="." method="_on_yoyo_hitbox_area_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
 [connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
 [connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

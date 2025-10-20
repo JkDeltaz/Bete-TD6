@@ -1,0 +1,81 @@
+[gd_scene load_steps=8 format=3 uid="uid://bd0ndfv6646km"]
+
+[ext_resource type="Script" uid="uid://bgmhkdndtwnku" path="res://projectile_scripts/dragon.gd" id="1_qnqf8"]
+[ext_resource type="Texture2D" uid="uid://ugoxw1sp41ps" path="res://assets/character_assets/ladybug/dragon_sword.png" id="2_qnqf8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_11tid"]
+radius = 25.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l36lm"]
+size = Vector2(37, 207)
+
+[sub_resource type="Animation" id="Animation_w3hq2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_1xk6y"]
+resource_name = "default"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.566667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 18.8496]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fbi2v"]
+_data = {
+&"RESET": SubResource("Animation_w3hq2"),
+&"default": SubResource("Animation_1xk6y")
+}
+
+[node name="dragon" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_qnqf8")
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(3.63798e-12, 1.90735e-06)
+texture = ExtResource("2_qnqf8")
+
+[node name="collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_11tid")
+
+[node name="hitbox" type="Area2D" parent="."]
+position = Vector2(32, -28)
+collision_layer = 4
+collision_mask = 8
+
+[node name="collision" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(-32, 27.5)
+shape = SubResource("RectangleShape2D_l36lm")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(1.9, 1.8)
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fbi2v")
+}
+autoplay = "default"
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]

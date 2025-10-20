@@ -33,3 +33,6 @@ func remove_health(area):
 	health -= damage_self
 	if health <= 0:
 		queue_free()
+
+func set_debuff(a, b, c, d):
+	pass
