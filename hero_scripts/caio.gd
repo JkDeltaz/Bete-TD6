@@ -8,6 +8,9 @@ var lunahack_money = 0
 var lunahack_connected = false
 var single_bloon_connected = false
 
+var first_lb_buff = false
+var second_lb_buff = false
+
 var nalaBloon_money = 1
 
 var connected_round_ended = false
@@ -47,6 +50,14 @@ func _process(_delta):
 		var lunaHack_instance = lunaHack_preload.instantiate()
 		lunaHack_instance.character = self
 		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(lunaHack_instance)
+	
+	if current_level >= 5 and not first_lb_buff:
+		lb_buff(1)
+		first_lb_buff = true
+	if current_level >= 9 and not second_lb_buff:
+		lb_buff(2)
+		second_lb_buff = true
+	
 	if current_level >= 10 and not single_bloon_connected:
 		single_bloon_connected = true
 		get_tree().current_scene.connect("single_bloon_spawned", Callable(self, "bloon_spawned"))
@@ -95,6 +106,10 @@ func round_ended():
 	elif current_level >= 14:
 		Global.current_hp += 10
 
+func lb_buff(level):
+	for character in get_parent().get_children():
+		if character.name == "locomotive_breath":
+			character.value *= 1.1 if level == 5 else 1.2
 
 func lunaHack():
 	var close_characters = $detect_characters.get_overlapping_areas()

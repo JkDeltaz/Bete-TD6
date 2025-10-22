@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://d00l5674yx3qa"]
+[gd_scene load_steps=12 format=3 uid="uid://d00l5674yx3qa"]
 
 [ext_resource type="PackedScene" uid="uid://bhsboahruh4yi" path="res://shop_items/shop_traveler.tscn" id="1_fmxu2"]
 [ext_resource type="Texture2D" uid="uid://rtqmjtdsv656" path="res://assets/GUI/shop_placeholder.png" id="1_gaccs"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://fgkivw4yuel" path="res://shop_items/shop_kurumi.tscn" id="5_406qo"]
 [ext_resource type="PackedScene" uid="uid://dpr8v0y2eioep" path="res://shop_items/shop_ladybug.tscn" id="6_bio8m"]
 [ext_resource type="PackedScene" uid="uid://b72n48sohh3mq" path="res://shop_items/shop_kawaki.tscn" id="7_obaw5"]
+[ext_resource type="PackedScene" uid="uid://bvqhmmfp5a8va" path="res://shop_items/shop_locomotive_breath.tscn" id="8_ka0il"]
+[ext_resource type="PackedScene" uid="uid://tpcs6t36vosw" path="res://shop_items/shop_ivan.tscn" id="9_sdlds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmxu2"]
 size = Vector2(258, 1043)
@@ -53,6 +55,18 @@ offset_left = 1680.0
 offset_top = 565.0
 offset_right = 1680.0
 offset_bottom = 565.0
+
+[node name="shop_locomotive_breath" parent="shop_items" instance=ExtResource("8_ka0il")]
+offset_left = 1563.0
+offset_top = 705.0
+offset_right = 1563.0
+offset_bottom = 705.0
+
+[node name="shop_ivan" parent="shop_items" instance=ExtResource("9_sdlds")]
+offset_left = 1680.0
+offset_top = 705.0
+offset_right = 1680.0
+offset_bottom = 705.0
 
 [node name="character_block" type="Area2D" parent="."]
 collision_layer = 32

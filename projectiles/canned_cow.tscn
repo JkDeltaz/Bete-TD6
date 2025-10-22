@@ -1,0 +1,72 @@
+[gd_scene load_steps=7 format=3 uid="uid://ccrs607mqvfjx"]
+
+[ext_resource type="Script" uid="uid://cppjlwx2wmwxg" path="res://projectile_scripts/canned_cow.gd" id="1_ivc60"]
+[ext_resource type="Texture2D" uid="uid://dl5juwrr3rtbi" path="res://assets/character_assets/locomotive_breath/upgrades/middle_path_03.png" id="2_ivc60"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kc8sl"]
+radius = 74.027
+
+[sub_resource type="Animation" id="Animation_smdsu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kc8sl"]
+resource_name = "fade_out"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8dd1"]
+_data = {
+&"RESET": SubResource("Animation_smdsu"),
+&"fade_out": SubResource("Animation_kc8sl")
+}
+
+[node name="canned_cow" type="Area2D"]
+script = ExtResource("1_ivc60")
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(1, -3)
+shape = SubResource("CircleShape2D_kc8sl")
+
+[node name="sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_ivc60")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_h8dd1")
+}
+
+[node name="move_timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="despawn_timer" type="Timer" parent="."]
+wait_time = 5.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="animation_finished" from="anim" to="." method="_on_anim_animation_finished"]
+[connection signal="timeout" from="move_timer" to="." method="_on_move_timer_timeout"]
+[connection signal="timeout" from="despawn_timer" to="." method="_on_despawn_timer_timeout"]

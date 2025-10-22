@@ -124,4 +124,5 @@ func round_exp(round):
 
 
 func _on_bug_catcher_timeout() -> void:
-	ongoing_round = false
+	if get_child(0).get_node("map_path").get_children() == []:
+		ongoing_round = false

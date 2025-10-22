@@ -26,7 +26,7 @@ func pierced_bloon(bloon: base_bloon):
 	
 	
 	if bloon.ovni:
-		stun_time /= 3.0
+		stun_time /= 6.0
 		if character.upgrade_path[2] < 4:
 			return
 	

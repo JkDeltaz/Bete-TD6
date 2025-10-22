@@ -1,0 +1,128 @@
+{
+	"top_path": {
+		"1": 
+			{"name": "Sede Desperta",
+			"description": "O Cálice de Ivan tem seu dano aumentado em 2.",
+			"cost": 400,
+			"effects": {"increase": {"damage": 2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/top_path_01.png",
+			"scale": [0.42, 0.42]
+			},
+		"2": 
+			{"name": "Banquete Carmesim",
+			"description": "Também aumenta a penetração do Cálice.",
+			"cost": 500,
+			"effects": {"increase": {"pierce": 2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/top_path_02.png",
+			"scale": [0.3, 0.3]
+			},
+		"3": 
+			{"name": "Sangue em Fúria",
+			"description": "Agora também aumenta a velocidade de ataque do Cálice.",
+			"cost": 800,
+			"effects": {"increase": {"attack_speed": 0.5}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/top_path_03.png",
+			"scale": [0.27, 0.27]
+			},
+		"4":
+			{"name": "Transfusão Nobre",
+			"description": "Ivan sacrifica sua própria energia para conceder um aumento de dano, penetração e velocidade de ataque ao seu Cálice.",
+			"cost": 19000,
+			"effects": {"increase": {"damage": 2, "attack_speed": 1, "pierce": 4}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/top_path_04.png",
+			"scale": [0.25, 0.25]
+			}
+		},
+	"middle_path": {
+		"1": 
+			{"name": "Aura da Noite",
+			"description": "Aumenta o alcance de ataque do Cálice de Ivan.",
+			"cost": 300,
+			"effects": {"increase": {"range": 15}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_01.png",
+			"scale": [0.15, 0.15]
+			},
+		"2": 
+			{"name": "Névoa Suave",
+			"description": "Permite que o Cálice estoure bloons camuflados.",
+			"cost": 1200,
+			"effects": {"allow_camo": {}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_02.png",
+			"scale": [0.15, 0.15]
+			},
+		"3": 
+			{"name": "Abraço da Escuridão",
+			"description": "Permite que o Cálice estoure bloons de chumbo. Também aumenta o dano do Cálice.",
+			"cost": 2000,
+			"effects": {"allow_lead": {}, "increase": {"damage": 2}},
+			"function_called": "",
+			"parameters": [""],
+			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_03.png",
+			"scale": [0.26, 0.26]
+			},
+		"4":
+			{"name": "Cálice Eterno",
+			"description": "Dobra os atributos concedidos ao Cálice. Porém, se Ivan ou o Cálice forem vendidos, ambos serão.",
+			"cost": 10000,
+			"effects": {},
+			"function_called": "double_stats",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_04.png",
+			"scale": [0.35, 0.35]
+		}
+	},
+	"bottom_path": {
+		"1": 
+			{"name": "Vínculo de Sangue",
+			"description": "O Cálice recebe +15% de dano e +15% de velocidade de ataque.",
+			"cost": 500,
+			"effects": {},
+			"function_called": "buff_chalice",
+			"parameters": ["1"],
+			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_01.png",
+			"scale": [0.22, 0.22]
+			},
+		"2": 
+			{"name": "Pacto Carmesim",
+			"description": "A presença de Ivan intensifica o poder de seu Cálice, que agora recebe +10% de dano e velocidade de ataque acima do aumento anterior",
+			"cost": 1200,
+			"effects": {"increase": {"pierce": 2, "attack_speed": 0.1}},
+			"function_called": "buff_chalice",
+			"parameters": ["2"],
+			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_02.png",
+			"scale": [0.22, 0.22]
+			},
+		"3": 
+			{"name": "Coração Compartilhado",
+			"description": "Aumenta a penetração do Cálice em 2 e aumenta seu alcance.",
+			"cost": 4000,
+			"effects": {},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_03.png",
+			"scale": [0.20, 0.20]
+			},
+		"4":
+			{"name": "O Impetuoso",
+			"description": "Aumenta o dano e a velocidade de ataque do Cálice em +20%.",
+			"cost": 12000,
+			"effects": {},
+			"function_called": "buff_chalice",
+			"parameters": ["3"],
+			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_04.png",
+			"scale": [0.28, 0.28]
+		}
+	}
+}

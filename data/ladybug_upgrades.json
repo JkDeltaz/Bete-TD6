@@ -33,7 +33,7 @@
 		"4":
 			{"name": "Io-iô Triplo",
 			"description": "Marinette agora arremessa outros 2 io-iôs ao lado de seu io-iô principal.",
-			"cost": 10000,
+			"cost": 12000,
 			"effects": {"increase": {"damage": 3, "attack_speed": 0.1}},
 			"function_called": "enable_special_attack",
 			"parameters": ["triple_yoyo"],

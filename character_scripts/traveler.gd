@@ -56,6 +56,8 @@ func _process(_delta):
 	super(_delta)
 	$detect_travelers/collision.shape.radius = range*5
 	
+	
+	
 	travelers_in_area = 0
 	if group_buff:
 		$group_buff_indicator.visible = selected

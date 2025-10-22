@@ -1,0 +1,128 @@
+{
+	"top_path": {
+		"1": 
+			{"name": "Lata de Ar",
+			"description": "Entrega uma lata de ar fresco para Tom e Elis, aumentando a velocidade de geração de Pontos de Ação.",
+			"cost": 1000,
+			"effects": {"increase": {"efficiency": 1}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/top_path_01.png",
+			"scale": [0.5, 0.5]
+			},
+		"2": 
+			{"name": "Lata de Motivação",
+			"description": "Entrega uma Lata de Motivação, deixando Tom e Elis extremamente motivados. Aumenta ainda mais a velocidade de geração de Pontos de Ação.",
+			"cost": 1800,
+			"effects": {"increase": {"efficiency": 1.5}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/top_path_02.png",
+			"scale": [0.5, 0.5]
+			},
+		"3": 
+			{"name": "Componentes Ritualísticos",
+			"description": "Tom e Elis utilizam de rituais para aumentar a quantidade de Pontos de Ação produzidos.",
+			"cost": 3800,
+			"effects": {"increase": {"value": 25}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/top_path_03.png",
+			"scale": [0.5, 0.5]
+			},
+		"4":
+			{"name": "Solução de Morfânio",
+			"description": "Utiliza Morfânio para ligar o Locomotive Breath. Diminui o tempo de geração de Pontos de Ação pela metade.",
+			"cost": 10000,
+			"effects": {},
+			"function_called": "half_time",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/top_path_04.png",
+			"scale": [0.5, 0.5]
+			}
+		},
+	"middle_path": {
+		"1": 
+			{"name": "Fertilizante",
+			"description": "Tom e Elis melhoram o solo ao redor do Locomotive Breath, aumentando a quantidade de Pontos de Ação gerados.",
+			"cost": 1200,
+			"effects": {"increase": {"value": 25}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/middle_path_01.png",
+			"scale": [0.5, 0.5]
+			},
+		"2": 
+			{"name": "Catwo",
+			"description": "O solo ao redor do Locomotive Breath dá frutas, que quando colhidas dão 10 Pontos de Ação extras.",
+			"cost": 1500,
+			"effects": {},
+			"function_called": "enable_catwo",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/middle_path_02.png",
+			"scale": [0.5, 0.5]
+			},
+		"3": 
+			{"name": "Vaca Enlatada",
+			"description": "No fim de toda rodada, o Locomotive Breath gera vacas enlatadas de chocolate, que dão 500 pontos de ação quando colhidas.",
+			"cost": 3000,
+			"effects": {},
+			"function_called": "enable_canned_cow",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/middle_path_03.png",
+			"scale": [0.5, 0.5]
+			},
+		"4":
+			{"name": "Máscara de Morfânio",
+			"description": "Tom e Elis se protegem completamente do Morfânio. Aumenta massivamente a geração de Pontos de Ação mas diminui a velocidade de geração.",
+			"cost": 16000,
+			"effects": {"increase": {"value": 1500}},
+			"function_called": "decrease_speed",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/middle_path_04.png",
+			"scale": [0.5, 0.5]
+		}
+	},
+	"bottom_path": {
+		"1": 
+			{"name": "Ticket",
+			"description": "Entrega um ticket para Tom e Elis jogarem o mais novo jogo do Luna! Aumenta a velocidade de geração e a quantidade de Pontos de Ação gerados.",
+			"cost": 2000,
+			"effects": {"increase": {"value": 25, "efficiency": 0.2}},
+			"function_called": "enable_special_attack",
+			"parameters": ["slow"],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/bottom_path_01.png",
+			"scale": [0.5, 0.5]
+			},
+		"2": 
+			{"name": "Chico Chicote",
+			"description": "De volta ao trabalho! Dá uma chicotada para que Tom e Elis trabalhem mais. Aumenta massivamente a velocidade mas diminui a quantidade de Pontos de Ação gerados pela metade.",
+			"cost": 6000,
+			"effects": {"increase": {"efficiency": 3}},
+			"function_called": "decrease_value",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/bottom_path_02.png",
+			"scale": [0.5, 0.5]
+			},
+		"3": 
+			{"name": "Falso Profeta",
+			"description": "Todos sigam o profeta...",
+			"cost": 10000,
+			"effects": {},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/bottom_path_03.png",
+			"scale": [0.5, 0.5]
+			},
+		"4":
+			{"name": "...GNOSIS...",
+			"description": "É feita a Gnose.",
+			"cost": 100000,
+			"effects": {"increase": {"value": 5000, "efficiency": 5}},
+			"function_called": "activate_gnosis",
+			"parameters": [],
+			"icon": "res://assets/character_assets/locomotive_breath/upgrades/bottom_path_04.png",
+			"scale": [0.5, 0.5]
+		}
+	}
+}

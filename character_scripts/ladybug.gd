@@ -18,7 +18,7 @@ var miraculous_ladybug = false
 func _ready():
 	super()
 	damage = 1
-	pierce = 999
+	pierce = 30
 	current_pierce = pierce
 	attack_speed = 2
 	range = 80

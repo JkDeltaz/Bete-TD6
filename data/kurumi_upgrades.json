@@ -76,7 +76,7 @@
 			{"name": "Pá-Kun????",
 			"description": "Kurumi agora apenas arremessa Pá-kun. Aumenta a quantidade de ricochetes, penetração e dano de Pá-kun.",
 			"cost": 5000,
-			"effects": {"increase": {"pierce": 2, "damage": 5}},
+			"effects": {"increase": {"pierce": 2, "damage": 5, "range": 50}},
 			"function_called": "enable_special_attack",
 			"parameters": ["only_throwing"],
 			"icon": "res://assets/character_assets/kurumi/upgrades/middle_path_04.png",

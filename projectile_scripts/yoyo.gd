@@ -24,7 +24,7 @@ func _process(delta):
 	move_and_slide()
 	
 	if pierce <= 0:
-		queue_free()
+		$anim.play("retract")
 
 func pierced_bloon(bloon: base_bloon):
 	if is_instance_valid(bloon) and bloon != null:

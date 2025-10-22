@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3 uid="uid://c31dafdhjv3nx"]
+
+[ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="1_s6s2a"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_uksje"]
+
+[sub_resource type="Animation" id="Animation_gwvjp"]
+resource_name = "default"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(0.25, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-13, -44), Vector2(-17, -180)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xkejq"]
+_data = {
+&"default": SubResource("Animation_gwvjp")
+}
+
+[node name="actionPoint_sprite" type="Sprite2D"]
+modulate = Color(1, 1, 1, 0.999873)
+position = Vector2(-16.0001, -146.004)
+scale = Vector2(0.212505, 0.212505)
+texture = ExtResource("1_s6s2a")
+offset = Vector2(-170, 0)
+
+[node name="text" type="RichTextLabel" parent="."]
+clip_contents = false
+offset_left = -42.0
+offset_top = -80.0
+offset_right = 8099.0
+offset_bottom = 670.0
+scale = Vector2(0.2, 0.2)
+theme_override_fonts/normal_font = ExtResource("2_uksje")
+theme_override_font_sizes/normal_font_size = 1000
+text = "+ 500"
+scroll_active = false
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xkejq")
+}
+autoplay = "default"

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://co52fqpwe808g"]
+
+[ext_resource type="Script" uid="uid://dvkpyfum7fqjd" path="res://effect_scripts/ivan_buff.gd" id="1_urtso"]
+[ext_resource type="Texture2D" uid="uid://cbwfp23c3x43m" path="res://assets/character_assets/ivan/blood_rose.webp" id="2_kx13k"]
+
+[node name="ivan_buff" type="Node2D"]
+script = ExtResource("1_urtso")
+
+[node name="sprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.776471)
+top_level = true
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_kx13k")

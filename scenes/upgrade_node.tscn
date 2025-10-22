@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bni1eiso64o2t"]
+[gd_scene load_steps=16 format=3 uid="uid://bni1eiso64o2t"]
 
 [ext_resource type="Script" uid="uid://li6jhvo55idh" path="res://scripts/upgrade_node.gd" id="1_5d8m8"]
 [ext_resource type="Texture2D" uid="uid://cg1rhgsrmc3ue" path="res://assets/portraits/traveler_portrait.webp" id="1_i2vvs"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://xr6v4xqb4tu2" path="res://assets/GUI/action_points.webp" id="5_t7abb"]
 [ext_resource type="Texture2D" uid="uid://bxrj8kcys434r" path="res://assets/portraits/ladybug_portrait.png" id="6_biuce"]
 [ext_resource type="Texture2D" uid="uid://beioc5x0xbnfp" path="res://assets/portraits/kawaki_portrait.png" id="7_ownw7"]
+[ext_resource type="Texture2D" uid="uid://bxfpqi1ng8pr6" path="res://assets/character_assets/locomotive_breath/LocomotiveOMG.png" id="8_kbtsr"]
+[ext_resource type="Texture2D" uid="uid://qphv07miuanc" path="res://assets/portraits/ivan_portrait.webp" id="9_2n8ki"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d8m8"]
 size = Vector2(367, 805)
@@ -107,6 +109,22 @@ scale = Vector2(0.12, 0.12)
 texture = ExtResource("7_ownw7")
 region_enabled = true
 region_rect = Rect2(-3.21478, -3.33856, 2888.9, 2440.64)
+
+[node name="locomotive_breath_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(1318, 252)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_kbtsr")
+region_enabled = true
+region_rect = Rect2(118.816, -3.33856, 558.042, 506.371)
+
+[node name="ivan_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(1317, 239)
+scale = Vector2(-0.7, 0.7)
+texture = ExtResource("9_2n8ki")
+region_enabled = true
+region_rect = Rect2(2.1091, -2.27994, 317.8, 406.735)
 
 [node name="priority_node" type="Node2D" parent="."]
 

@@ -35,6 +35,9 @@ func _ready():
 	json_as_text = FileAccess.get_file_as_string(file)
 	upgrades = JSON.parse_string(json_as_text)
 
+func _process(delta: float) -> void:
+	#print(range)
+	super(delta)
 
 func enable_special_attack(attacks):
 	if attacks == null:
@@ -62,7 +65,6 @@ func enable_special_attack(attacks):
 				zoltraak_stuns = true
 			"slowing_area":
 				slowing = true
-
 
 func fix_zoltraak_pos(_arg):
 	$zoltraak_position.position.x += 200
