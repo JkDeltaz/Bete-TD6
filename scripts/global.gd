@@ -1,5 +1,6 @@
 extends Node
 
+var golds = 1000
 
 var current_hp = 200
 var max_hp = 200
@@ -7,7 +8,7 @@ var fullscreen = true
 
 var action_points = 650000
 
-var current_round = 1
+var current_round = 30
 var current_max_round = 60
 
 var current_hero: Node2D
@@ -15,6 +16,8 @@ var selected_hero: String = "bete"
 
 var autoplay = false
 var difficulty = "medium"
+
+var beaten_maps = []
 
 func _process(_delta):
 	if Input.is_action_just_pressed("esc"):
@@ -47,5 +50,4 @@ func set_fast_foward(value):
 func damage(damage_amount): 
 	current_hp -= damage_amount
 	if current_hp <= 0:
-		print("MORREU")
-		
+		Gui.get_node("gameover").gameover()

@@ -4,6 +4,10 @@ extends CanvasLayer
 @onready var action_points_text = $left_side/action_points_node/action_points_text
 @onready var current_round_text = $right_side/round_node/current_round_text
 
+func _ready():
+	$gameover.visible = false
+	$victory.visible = false
+
 func _process(_delta):
 	hp_text.text = str(Global.current_hp)+"/"+str(Global.max_hp)
 	action_points_text.text = "PA: " + str(Global.action_points)
@@ -47,7 +51,6 @@ func _on_show_btn_toggled(toggled_on: bool) -> void:
 		$left_side/abilities_node/abilities_group.visible = true
 		$left_side/abilities_node/showBtn_sprite/anim.play("down")
 		$left_side/abilities_node/showBtn_sprite.global_position.x += 50
-
 
 #func _on_config_btn_pressed() -> void:
 	#$pause_menu.visible = !$pause_menu.visible

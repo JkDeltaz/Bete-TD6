@@ -8,7 +8,7 @@
 			"function_called": "",
 			"parameters": [],
 			"icon": "res://assets/character_assets/ivan/upgrades/top_path_01.png",
-			"scale": [0.42, 0.42]
+			"scale": [0.2, 0.2]
 			},
 		"2": 
 			{"name": "Banquete Carmesim",
@@ -38,7 +38,7 @@
 			"function_called": "",
 			"parameters": [],
 			"icon": "res://assets/character_assets/ivan/upgrades/top_path_04.png",
-			"scale": [0.25, 0.25]
+			"scale": [0.038, 0.038]
 			}
 		},
 	"middle_path": {
@@ -50,7 +50,7 @@
 			"function_called": "",
 			"parameters": [],
 			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_01.png",
-			"scale": [0.15, 0.15]
+			"scale": [0.05, 0.05]
 			},
 		"2": 
 			{"name": "Névoa Suave",
@@ -70,7 +70,7 @@
 			"function_called": "",
 			"parameters": [""],
 			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_03.png",
-			"scale": [0.26, 0.26]
+			"scale": [0.033, 0.033]
 			},
 		"4":
 			{"name": "Cálice Eterno",
@@ -80,7 +80,7 @@
 			"function_called": "double_stats",
 			"parameters": [],
 			"icon": "res://assets/character_assets/ivan/upgrades/middle_path_04.png",
-			"scale": [0.35, 0.35]
+			"scale": [0.05, 0.05]
 		}
 	},
 	"bottom_path": {
@@ -92,7 +92,7 @@
 			"function_called": "buff_chalice",
 			"parameters": ["1"],
 			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_01.png",
-			"scale": [0.22, 0.22]
+			"scale": [0.1, 0.1]
 			},
 		"2": 
 			{"name": "Pacto Carmesim",
@@ -112,7 +112,7 @@
 			"function_called": "",
 			"parameters": [],
 			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_03.png",
-			"scale": [0.20, 0.20]
+			"scale": [0.08, 0.08]
 			},
 		"4":
 			{"name": "O Impetuoso",
@@ -122,7 +122,7 @@
 			"function_called": "buff_chalice",
 			"parameters": ["3"],
 			"icon": "res://assets/character_assets/ivan/upgrades/bottom_path_04.png",
-			"scale": [0.28, 0.28]
+			"scale": [0.2, 0.2]
 		}
 	}
 }

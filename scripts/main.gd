@@ -79,9 +79,12 @@ func end_round():
 	ongoing_round = false
 	if Global.current_hero != null and is_instance_valid(Global.current_hero) and total_bloons == bloons_spawned:
 		Global.current_hero.give_exp(round_exp(Global.current_round))
-	if Global.autoplay:
+	if Global.autoplay and Global.current_round != Global.current_max_round:
 		start_round()
 	emit_signal("round_ended")
+	
+	if Global.current_round >= Global.current_max_round:
+		Gui.get_node("victory").victory()
 
 # UTILS
 

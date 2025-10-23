@@ -4,6 +4,8 @@ var current_pierce = 2
 var attack_counter = 0
 
 var chalice
+var permanent_chalice = false
+
 
 # Ivan
 func _ready():
@@ -59,19 +61,10 @@ func _process(_delta):
 		return
 	
 	
-	if chalice == null or not is_instance_valid(chalice):
-		var character_areas = $detect_characters.get_overlapping_areas()
-		for character_area in $detect_characters.get_overlapping_areas():
-			var character = character_area.get_parent()
-			if character.character_name == character_name:
-				continue
-			if chalice == null:
-				chalice = character
-				continue
-			if (global_position-character.global_position) > (global_position-chalice.global_position):
-				chalice = character
-	
-	chalice = find_closest()
+	if not permanent_chalice:
+		chalice = find_closest()
+	elif chalice == null or not is_instance_valid(chalice):
+		queue_free()
 	if chalice != null and is_instance_valid(chalice):
 		buff_chalice(null)
 		look_at_character(chalice)
@@ -88,7 +81,7 @@ func bought_upgrade(effects, function_called, parameters):
 
 func buff_chalice(args):
 	
-	if args == null:
+	if args == null and is_instance_valid(chalice) and chalice != null:
 		for buff in chalice.variable_dict:
 			if buff == "ivan_buff":
 				chalice.get_node("ivan_buff").update(damage, pierce, attack_speed-1, range-51, can_pop_camo, can_pop_lead)
@@ -123,6 +116,7 @@ func double_stats(_args):
 	damage *= 2
 	attack_speed *= 2
 	pierce *= 2
+	permanent_chalice = true
 
 
 func enable_special_attack(attacks):
@@ -180,3 +174,8 @@ func _on_select_btn_pressed() -> void:
 func _on_anim_animation_started(anim_name: StringName) -> void:
 	if anim_name == "shoot":
 		attack_finished()
+
+func delete():
+	if permanent_chalice:
+		chalice.delete()
+	super()
