@@ -15,6 +15,7 @@ func _ready():
 func _on_go_back_pressed() -> void:
 	main_menu_start.visible = true
 	visible = false
+	SoundManager.play_sound("click_02")
 
 func show_selection():
 	visible = true
@@ -38,3 +39,4 @@ func _on_next_hero_pressed() -> void:
 	selected_hero = hero_list[hero_list.find(selected_hero)+1] if hero_list.find(selected_hero) != 3 else hero_list[0]
 	Global.selected_hero = self.selected_hero
 	show_selection()
+	SoundManager.play_sound("click_02")

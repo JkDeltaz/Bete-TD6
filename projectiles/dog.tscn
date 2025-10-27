@@ -1,0 +1,112 @@
+[gd_scene load_steps=7 format=3 uid="uid://cg21cq7r5n0sf"]
+
+[ext_resource type="Script" uid="uid://paxlp33aofc8" path="res://projectile_scripts/dog.gd" id="1_afmyo"]
+[ext_resource type="Texture2D" uid="uid://cq2jet02ptm3x" path="res://assets/character_assets/stella_e_lucy/sirius_dog.png" id="2_afmyo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_11tid"]
+radius = 83.006
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eaf48"]
+radius = 57.4282
+
+[sub_resource type="Animation" id="Animation_ef3ry"]
+resource_name = "default"
+length = 1.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_afmyo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fbi2v"]
+_data = {
+&"default": SubResource("Animation_ef3ry")
+}
+
+[node name="dog" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_afmyo")
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, -9.53674e-07)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_afmyo")
+hframes = 5
+vframes = 3
+frame = 10
+
+[node name="collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_11tid")
+
+[node name="hitbox" type="Area2D" parent="."]
+position = Vector2(32, -28)
+collision_layer = 4
+collision_mask = 24
+
+[node name="collision" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(-42, 28)
+shape = SubResource("CircleShape2D_eaf48")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-19.5, 0.500001)
+scale = Vector2(5.15, 2.05)
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fbi2v")
+}
+autoplay = "default"
+speed_scale = 2.0
+
+[node name="moving_timer" type="Timer" parent="."]
+wait_time = 8.0
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="timeout" from="moving_timer" to="." method="_on_moving_timer_timeout"]

@@ -115,11 +115,13 @@ func _on_sell_btn_pressed() -> void:
 	Global.action_points += character.cost * 1.5 * ratio
 	hide_menu()
 	character.delete()
+	SoundManager.play_sound("click_01")
 
 
 func _on_buy_btn_pressed() -> void:
-	if character.current_level != 20:
+	if character.current_level != 20 and Global.action_points >= cost:
 		Global.action_points -= cost
 		character.current_level += 1
 		character.update_upgrades()
 		show_character_menu(character)
+		SoundManager.play_sound("tower_levelup")

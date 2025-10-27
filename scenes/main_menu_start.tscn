@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://bvvdxbtm2w0h0"]
 
-[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="1_akvay"]
+[ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="1_akvay"]
 [ext_resource type="Script" uid="uid://78msy3jil5eu" path="res://scripts/main_menu_start.gd" id="1_ihpa0"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_ihpa0"]
 [ext_resource type="Texture2D" uid="uid://dfr6wn30htcxl" path="res://assets/GUI/arrow.png" id="3_u4w3q"]

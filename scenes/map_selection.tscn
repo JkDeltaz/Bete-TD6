@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbglpqf6wiaq0" path="res://scripts/map_selection.gd" id="1_c30rp"]
 [ext_resource type="Texture2D" uid="uid://cw32svfe13xxe" path="res://assets/background/MonkeyMeadow_No_UI.webp" id="3_j10nd"]
-[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="4_bges4"]
+[ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="4_bges4"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="4_l7mhe"]
 [ext_resource type="Texture2D" uid="uid://d3ba826wiwu8" path="res://assets/GUI/back_arrow.png" id="5_67kvg"]
 [ext_resource type="Texture2D" uid="uid://ls5iujq8mcao" path="res://assets/menu/difficulty/difficulty_sprite.png" id="6_67kvg"]
@@ -120,31 +120,31 @@ text = "100
 scroll_active = false
 
 [node name="medium_button" type="Button" parent="difficulty_selection"]
-offset_left = 401.5
-offset_top = 396.0
-offset_right = 652.5
-offset_bottom = 735.0
+offset_left = 729.0
+offset_top = 399.0
+offset_right = 980.0
+offset_bottom = 738.0
 focus_mode = 0
 flat = true
 
 [node name="medium_icon" type="Sprite2D" parent="difficulty_selection/medium_button"]
-position = Vector2(449, 59)
+position = Vector2(121.5, 56)
 scale = Vector2(0.395, 0.395)
 texture = ExtResource("8_vuacy")
 
 [node name="gold_sprite" type="Sprite2D" parent="difficulty_selection/medium_button"]
 z_index = 3
-position = Vector2(394.05, 303)
+position = Vector2(66.55, 300)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("7_ncexx")
 
 [node name="reward_text" type="RichTextLabel" parent="difficulty_selection/medium_button"]
 z_index = 3
 clip_contents = false
-offset_left = 425.55
-offset_top = 286.0
-offset_right = 1765.55
-offset_bottom = 682.0
+offset_left = 98.05
+offset_top = 283.0
+offset_right = 1438.05
+offset_bottom = 679.0
 scale = Vector2(0.1, 0.1)
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
@@ -153,31 +153,31 @@ text = "200"
 scroll_active = false
 
 [node name="hard_button" type="Button" parent="difficulty_selection"]
-offset_left = 401.5
-offset_top = 396.0
-offset_right = 652.5
-offset_bottom = 735.0
+offset_left = 1070.0
+offset_top = 390.0
+offset_right = 1321.0
+offset_bottom = 729.0
 focus_mode = 0
 flat = true
 
 [node name="hard_icon" type="Sprite2D" parent="difficulty_selection/hard_button"]
-position = Vector2(775, 76)
+position = Vector2(106.5, 82)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("7_1veqa")
 
 [node name="gold_sprite" type="Sprite2D" parent="difficulty_selection/hard_button"]
 z_index = 3
-position = Vector2(733.05, 303)
+position = Vector2(64.55, 309)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("7_ncexx")
 
 [node name="reward_text" type="RichTextLabel" parent="difficulty_selection/hard_button"]
 z_index = 3
 clip_contents = false
-offset_left = 764.55
-offset_top = 286.0
-offset_right = 2104.55
-offset_bottom = 682.0
+offset_left = 96.05
+offset_top = 292.0
+offset_right = 1436.05
+offset_bottom = 688.0
 scale = Vector2(0.1, 0.1)
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
@@ -193,5 +193,5 @@ texture = ExtResource("6_67kvg")
 
 [connection signal="pressed" from="go_back" to="." method="_on_go_back_pressed"]
 [connection signal="pressed" from="difficulty_selection/easy_button" to="." method="_on_easy_button_pressed"]
-[connection signal="pressed" from="difficulty_selection/medium_button" to="." method="_on_easy_button_pressed"]
-[connection signal="pressed" from="difficulty_selection/hard_button" to="." method="_on_easy_button_pressed"]
+[connection signal="pressed" from="difficulty_selection/medium_button" to="." method="_on_medium_button_pressed"]
+[connection signal="pressed" from="difficulty_selection/hard_button" to="." method="_on_hard_button_pressed"]

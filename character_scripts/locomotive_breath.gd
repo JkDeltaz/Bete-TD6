@@ -19,7 +19,7 @@ func _ready():
 	current_pierce = pierce
 	attack_speed = 1
 	range = 30
-	character_name = "Locomotive Breath"
+	character_name = "locomotive_breath"
 
 	can_pop_camo = false
 	can_pop_lead = false

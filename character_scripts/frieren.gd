@@ -36,7 +36,6 @@ func _ready():
 	upgrades = JSON.parse_string(json_as_text)
 
 func _process(delta: float) -> void:
-	#print(range)
 	super(delta)
 
 func enable_special_attack(attacks):

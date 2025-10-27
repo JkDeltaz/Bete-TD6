@@ -1,0 +1,128 @@
+{
+	"top_path": {
+		"1": 
+			{"name": "Chama Viva",
+			"description": "As chamas que Stella conjura agora incendeiam bloons atingidos, causando dano ao longo do tempo.",
+			"cost": 200,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["burn"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/top_path_01.png",
+			"scale": [0.42, 0.42]
+			},
+		"2": 
+			{"name": "Explosão Solar",
+			"description": "As chamas agora explodem em uma pequena área, afetando múltiplos bloons.",
+			"cost": 800,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["explosion"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/top_path_02.png",
+			"scale": [0.07, 0.07]
+			},
+		"3": 
+			{"name": "Olhar do Boitatá",
+			"description": "Aumenta a velocidade de ataque e penetração dos ataque de Stella.",
+			"cost": 1000,
+			"effects": {"increase": {"attack_speed": 0.3, "pierce": 2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/top_path_03.webp",
+			"scale": [0.5, 0.5]
+			},
+		"4":
+			{"name": "Fúria da Serpente de Fogo",
+			"description": "Stella invoca uma serpente flamejante que percorre o caminho por alguns segundos, queimando tudo que toca.",
+			"cost": 3200,
+			"effects": {"increase": {"damage": 1, "attack_speed": 0.1, "pierce": 1}},
+			"function_called": "enable_special_attack",
+			"parameters": ["fire_serpent"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/top_path_04.png",
+			"scale": [0.25, 0.25]
+			}
+		},
+	"middle_path": {
+		"1": 
+			{"name": "Petrificus Totalus",
+			"description": "Stella periódicamente lança o feitiço Petrificus, paralisando um bloon atingido permanentemente.",
+			"cost": 700,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["petrificus"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/middle_path_01.webp",
+			"scale": [0.25, 0.25]
+			},
+		"2": 
+			{"name": "Lumos Maxima",
+			"description": "Stella conjura uma esfera de luz acima de si mesma, revelando bloons camuflados ao seu redor.",
+			"cost": 900,
+			"effects": {"allow_camo": {}},
+			"function_called": "enable_special_attack",
+			"parameters": ["lumos"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/middle_path_02.webp",
+			"scale": [0.18, 0.18]
+			},
+		"3": 
+			{"name": "Expulso",
+			"description": "Periódicamente, Stella lança um feitiço que empurra bloons atingidos até o começo do percurso.",
+			"cost": 2000,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["expulso"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/middle_path_03.webp",
+			"scale": [0.26, 0.26]
+			},
+		"4":
+			{"name": "Marca dos Black",
+			"description": "Stella conjura o feitiço proibido Avada Kedavra, eliminando até mesmo o mais forte dos OVNI's...",
+			"cost": 20000,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["avada_kedavra"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/middle_path_04.webp",
+			"scale": [0.35, 0.35]
+		}
+	},
+	"bottom_path": {
+		"1": 
+			{"name": "Presença de Lucy",
+			"description": "Lucy começa a proteger Stella, aumentando o dano e a velocidade dela.",
+			"cost": 100,
+			"effects": {"increase": {"attack_speed": 0.2, "damage": 3}},
+			"function_called": "enable_special_attack",
+			"parameters": ["enable_lucy"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/bottom_path_01.png",
+			"scale": [0.22, 0.22]
+			},
+		"2": 
+			{"name": "Sombra Reativa",
+			"description": "Lucy agora periodicamente ataca usando tentáculos negros, causando dano e diminuindo a velocidade de bloons atingidos.",
+			"cost": 700,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["lucy_tentacles"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/bottom_path_02.png",
+			"scale": [0.1, 0.1]
+			},
+		"3": 
+			{"name": "Pacto Protetor",
+			"description": "Lucy aumenta o alcance e a velocidade de ataque de Stella.",
+			"cost": 1500,
+			"effects": {"increase": {"attack_speed": 0.5, "range": 15}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/bottom_path_03.png",
+			"scale": [0.06, 0.06]
+			},
+		"4":
+			{"name": "Guardião Eterno",
+			"description": "Lucy incorpora completamente o espírito do Animago Sirius Black, assumindo a forma de um cão negro e atacando bloons próximos.",
+			"cost": 3000,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["lucy_transformation"],
+			"icon": "res://assets/character_assets/stella_e_lucy/upgrades/bottom_path_04.png",
+			"scale": [0.1, 0.1]
+		}
+	}
+}

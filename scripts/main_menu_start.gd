@@ -13,8 +13,10 @@ func _process(_delta):
 func _on_select_map_btn_pressed() -> void:
 	visible = false
 	map_selection.visible = true
+	SoundManager.play_sound("click_02")
 
 func _on_select_hero_pressed() -> void:
 	visible = false
 	hero_selection.visible = true
 	hero_selection.show_selection()
+	SoundManager.play_sound("click_02")

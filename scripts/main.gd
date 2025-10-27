@@ -16,12 +16,18 @@ signal round_started_signal
 
 func _ready():
 	Gui.visible = true
+	Global.action_points = 650
 	get_child(0).connect("all_bloons_popped", Callable(self, "end_round"))
+	SoundManager.play_music("battle_music")
 
 func _process(_delta):
 	
 	if Input.is_action_just_pressed("tab"):
-		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+		Global.action_points += 10000
+	if Input.is_action_just_pressed("next_round"):
+		Global.current_round += 1
+	if Input.is_action_just_pressed("previous_round"):
+		Global.current_round -= 1
 	
 	if round_started:
 		spawn_bloons()
@@ -83,7 +89,7 @@ func end_round():
 		start_round()
 	emit_signal("round_ended")
 	
-	if Global.current_round >= Global.current_max_round:
+	if Global.current_round > Global.current_max_round:
 		Gui.get_node("victory").victory()
 
 # UTILS

@@ -40,7 +40,7 @@ func pierced_bloon(bloon: base_bloon):
 	
 	if ricochet and not going_back:
 		await get_tree().create_timer(0.1).timeout
-		dir = Vector2(randf_range(-1, 1), randf_range(-1, 1))
+		dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
 		pierce += 10
 	
 	if not is_instance_valid(bloon) or bloon == null:

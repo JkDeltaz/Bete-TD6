@@ -114,6 +114,7 @@ func summon_slash():
 		wind_projectile_instance.global_position = $slash_pos.global_position
 		wind_projectile_instance.character = self
 		get_parent().add_child(wind_projectile_instance)
+		SoundManager.play_sound_with_speed("sword_swing", attack_speed)
 
 func summon_raikage():
 	var raikage_blade_01 = raikage_preload.instantiate()

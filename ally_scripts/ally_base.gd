@@ -20,6 +20,8 @@ func _ready():
 
 func _process(delta):
 	self.progress_ratio -= speed * delta * 0.05 * total_speed_multiplier
+	if self.progress_ratio <= 0.01:
+		queue_free()
 
 func remove_health(area):
 	var bloon: base_bloon = area.get_parent()

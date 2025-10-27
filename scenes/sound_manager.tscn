@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjxdl6vbeag6d"]
+
+[ext_resource type="Script" uid="uid://brxgoucorvu21" path="res://scripts/sound_manager.gd" id="1_gbdfy"]
+[ext_resource type="AudioStream" uid="uid://d0o32spgtxs8b" path="res://assets/music/BTD 6 THEME.mp3" id="2_s6peo"]
+[ext_resource type="AudioStream" uid="uid://dubugwtqywska" path="res://assets/music/battle_theme.mp3" id="3_shlr6"]
+
+[node name="soundManager" type="Node"]
+script = ExtResource("1_gbdfy")
+
+[node name="main_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_s6peo")
+volume_db = -80.0
+
+[node name="battle_music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_shlr6")
+volume_db = -80.0

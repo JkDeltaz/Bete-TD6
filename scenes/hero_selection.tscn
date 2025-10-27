@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://blx6f1uig5usl"]
 
 [ext_resource type="Script" uid="uid://6wadd3v7k2eo" path="res://scripts/hero_selection.gd" id="1_w8451"]
-[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="2_agyuj"]
+[ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="2_agyuj"]
 [ext_resource type="Texture2D" uid="uid://d3ba826wiwu8" path="res://assets/GUI/back_arrow.png" id="3_w8fap"]
 [ext_resource type="Texture2D" uid="uid://cp58tpfur8s3y" path="res://assets/portraits/caio_portrait.png" id="4_rc2p2"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="5_80ioq"]
@@ -291,6 +291,7 @@ flat = true
 
 [node name="nextHero_sprite" type="NinePatchRect" parent="next_hero"]
 z_index = 3
+layout_mode = 0
 offset_left = -2.85715
 offset_top = -10.0
 offset_right = 374.143

@@ -19,7 +19,7 @@ func define_stats(damage: int, pierce: int, direction: Vector2, parent_rotation:
 
 func _ready():
 	for node in get_children():
-		if node is Area2D:
+		if node is Area2D and is_instance_valid(character) and character != null:
 			if character.can_pop_camo:
 				node.set_collision_mask_value(7, true)
 			if character.can_pop_lead:

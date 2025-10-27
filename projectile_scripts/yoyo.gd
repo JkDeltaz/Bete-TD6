@@ -28,7 +28,7 @@ func _process(delta):
 
 func pierced_bloon(bloon: base_bloon):
 	if is_instance_valid(bloon) and bloon != null:
-		if charm:
+		if charm and not bloon.has_debuff("increase_damage"):
 			bloon.set_debuff("increase_damage", 1.5, 3, load("res://visual_effects/ladybug_debuff.tscn"))
 		if remove_camo:
 			bloon.set_camo(false)

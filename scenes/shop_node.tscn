@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d00l5674yx3qa"]
+[gd_scene load_steps=13 format=3 uid="uid://d00l5674yx3qa"]
 
 [ext_resource type="PackedScene" uid="uid://bhsboahruh4yi" path="res://shop_items/shop_traveler.tscn" id="1_fmxu2"]
 [ext_resource type="Texture2D" uid="uid://rtqmjtdsv656" path="res://assets/GUI/shop_placeholder.png" id="1_gaccs"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b72n48sohh3mq" path="res://shop_items/shop_kawaki.tscn" id="7_obaw5"]
 [ext_resource type="PackedScene" uid="uid://bvqhmmfp5a8va" path="res://shop_items/shop_locomotive_breath.tscn" id="8_ka0il"]
 [ext_resource type="PackedScene" uid="uid://tpcs6t36vosw" path="res://shop_items/shop_ivan.tscn" id="9_sdlds"]
+[ext_resource type="PackedScene" uid="uid://c2i10l2vlb21p" path="res://shop_items/shop_stella.tscn" id="10_6pp83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmxu2"]
 size = Vector2(258, 1043)
@@ -67,6 +68,12 @@ offset_left = 1680.0
 offset_top = 705.0
 offset_right = 1680.0
 offset_bottom = 705.0
+
+[node name="shop_stella" parent="shop_items" instance=ExtResource("10_6pp83")]
+offset_left = 1563.0
+offset_top = 846.0
+offset_right = 1563.0
+offset_bottom = 846.0
 
 [node name="character_block" type="Area2D" parent="."]
 collision_layer = 32

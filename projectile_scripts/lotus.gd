@@ -49,7 +49,6 @@ func _on_buff_area_area_entered(area: Area2D) -> void:
 			return
 	area.get_parent().damage += buff_amount
 	area.get_parent().pierce += buff_amount
-	print(area.get_parent())
 	buffed.append(area.get_parent())
 
 func increase_buff(amount):

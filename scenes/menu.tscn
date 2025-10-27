@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://djl7l8xrqr8u" path="res://scripts/menu.gd" id="1_vjb58"]
 [ext_resource type="Texture2D" uid="uid://b2nw8iiwkr3dv" path="res://assets/menu/title.png" id="3_con2f"]
 [ext_resource type="VideoStream" uid="uid://txu0cvvyiqvm" path="res://assets/menu/genshin-impact-bg.ogv" id="3_mhnvy"]
-[ext_resource type="Texture2D" uid="uid://bpy5vp0l3hquh" path="res://assets/GUI/base_button.png" id="4_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="4_mhnvy"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="5_4ytvr"]
 [ext_resource type="Texture2D" uid="uid://dng5llftb02gp" path="res://assets/menu/MENU.png" id="6_g3eks"]
 

@@ -71,6 +71,7 @@ func selectBtn_pressed():
 	Gui.show_character_menu(self)
 	$circle_sprite.visible = true
 	selected = true
+	SoundManager.play_sound("click_02")
 
 func deselect():
 	$circle_sprite.visible = false
@@ -124,6 +125,12 @@ func _process(_delta):
 		else:
 			queue_free()
 
+var played_placement_sound = false
+func _physics_process(_delta: float) -> void:
+	if not buying and not played_placement_sound:
+		SoundManager.play_sound("place")
+		played_placement_sound = true
+
 func look_at_bloon(bloon):
 	if bloon != looking_at and attacking:
 		return
@@ -155,6 +162,7 @@ func give_exp(amount):
 		current_level += 1
 		play_anim("ability")
 		give_exp(exp_remaining)
+		SoundManager.play_sound("tower_levelup")
 
 func update_upgrades():
 	pass

@@ -10,7 +10,7 @@ func _ready():
 
 func _process(_delta):
 	hp_text.text = str(Global.current_hp)+"/"+str(Global.max_hp)
-	action_points_text.text = "PA: " + str(Global.action_points)
+	action_points_text.text = "PA: " + str(int(Global.action_points))
 	current_round_text.text = str(Global.current_round)+"/"+str(Global.current_max_round)
 	
 	if $right_side/nextRoundBtn.button_pressed:
@@ -29,6 +29,7 @@ func _on_open_shop_pressed() -> void:
 
 func _on_next_round_btn_pressed() -> void:
 	get_tree().current_scene.start_round()
+	SoundManager.play_sound("click_02")
 
 func _on_auto_play_btn_toggled(toggled_on: bool) -> void:
 	Global.autoplay = toggled_on
@@ -36,10 +37,12 @@ func _on_auto_play_btn_toggled(toggled_on: bool) -> void:
 		$right_side/autoPlayBtn.modulate = "57cc00"
 	else:
 		$right_side/autoPlayBtn.modulate = "ffffff"
+	SoundManager.play_sound("click_01")
 
 
 func _on_fast_foward_btn_toggled(toggled_on: bool) -> void:
 	Global.set_fast_foward(toggled_on)
+	SoundManager.play_sound("click_01")
 
 
 func _on_show_btn_toggled(toggled_on: bool) -> void:
@@ -51,6 +54,7 @@ func _on_show_btn_toggled(toggled_on: bool) -> void:
 		$left_side/abilities_node/abilities_group.visible = true
 		$left_side/abilities_node/showBtn_sprite/anim.play("down")
 		$left_side/abilities_node/showBtn_sprite.global_position.x += 50
+	SoundManager.play_sound("click_02")
 
 #func _on_config_btn_pressed() -> void:
 	#$pause_menu.visible = !$pause_menu.visible

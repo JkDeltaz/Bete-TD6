@@ -35,6 +35,7 @@ var immunity_timer: Timer
 @onready var hurtbox: Area2D = get_node("hurtbox")
 
 var ovni = false
+var damage_multiplied = false
 
 func _ready():
 	self.loop = false
@@ -117,10 +118,21 @@ func set_debuff(effect, effect_amount, time, vfx):
 		vfx_instance.time_remaining = time
 		add_child(vfx.instantiate())
 	
+	if effect == "increase_damage":
+		damage_multiplied = true
+	
 	debuffs.append({"effect": effect, "effect_amount": effect_amount, "time": time, "vfx": vfx, "timer": debuff_timer})
+
+func has_debuff(debuff_name):
+	for debuff in debuffs:
+		if debuff.get("effect") == debuff_name:
+			return true
+	return false
 
 func debuff_timeout(debuff_timer):
 	for debuff in debuffs:
+		if debuff.get("effect") == "increase_damage":
+			damage_multiplied = false
 		if debuff.get("timer") == debuff_timer:
 			debuffs.erase(debuff)
 	debuff_timer.queue_free()
@@ -136,7 +148,7 @@ func damage_bloon(projectile, damage):
 	for debuff in debuffs:
 		if debuff.get("effect") == "dmg_stun":
 			damage *= 1.5
-		if debuff.get("effect") == "increase_damage":
+		if debuff.get("effect") == "increase_damage" and not damage_multiplied:
 			damage *= debuff.get("effect_amount")
 	
 	var remaining_damage = damage - health
@@ -146,12 +158,18 @@ func damage_bloon(projectile, damage):
 	health -= damage
 	if health <= 0:
 		pop(projectile, remaining_damage)
+	elif "ceramic" in name:
+		SoundManager.play_sound("hitceramic_0"+str(randi_range(1, 4)))
+	elif lead:
+		SoundManager.play_sound("hitmetal_0"+str(randi_range(1, 4)))
 
 func pop(projectile, remaining_damage):
 	$anim.play("pop")
 	$camo_sprite.visible = false
 	if has_node("regrow_camo"):
 		get_node("regrow_camo").visible = false
+	
+	SoundManager.play_sound("pop_0"+str(randi_range(1, 4)))
 	
 	if projectile != null:
 		if "character" in projectile.get_parent():

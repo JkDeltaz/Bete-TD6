@@ -3,8 +3,9 @@ extends Node2D
 func victory():
 	visible = true
 	get_tree().paused = true
-	$round_text.text = "Rodada " + str(Global.current_round)
-
+	$round_text.text = "Rodada " + str(Global.current_round-1)
+	SoundManager.play_sound("victory")
+	
 
 func _on_home_button_pressed() -> void:
 	Global.current_round = 1
@@ -12,7 +13,7 @@ func _on_home_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	visible = false
 	match_hp()
-
+	SoundManager.play_sound("click_01")
 
 func _on_reset_button_pressed() -> void:
 	Global.current_round = 1
@@ -20,7 +21,7 @@ func _on_reset_button_pressed() -> void:
 	get_tree().reload_current_scene()
 	visible = false
 	match_hp()
-
+	SoundManager.play_sound("click_01")
 
 func match_hp():
 	match Global.difficulty:

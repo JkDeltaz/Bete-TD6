@@ -9,6 +9,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if not area.get_collision_mask_value(7) and get_parent().camo == true:
 		return
 	if not area.get_collision_mask_value(8) and get_parent().lead == true:
+		SoundManager.play_sound("hitmetal_0"+str(randi_range(1, 4)))
 		return
 	
 	

@@ -9,6 +9,14 @@ func _ready() -> void:
 	$buy.connect("button_down", Callable(self, "_on_buy_pressed"))
 	if has_node("gray_cover"):
 		$gray_cover.visible = false
+	
+	var character_instance = load(character_path).instantiate()
+	character_instance._ready()
+	$price.text = str(character_instance.cost) + " PA"
+	character_instance.queue_free()
+	
+	$price.size.x = 7467
+	$price.position.x = -112
 
 func _process(_delta):
 	if Global.current_hero == null or not is_instance_valid(Global.current_hero):
@@ -24,6 +32,7 @@ func _process(_delta):
 			$portrait_sprite.modulate = Color(0.198, 0.198, 0.198, 1)
 
 func _on_buy_pressed() -> void:
+	SoundManager.play_sound("click_01")
 	shop_node.change_character_name(character_name)
 	var character_instance = load(character_path).instantiate()
 	character_instance._ready()
