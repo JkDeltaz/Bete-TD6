@@ -8,7 +8,7 @@ var amplificador_pierce = 0
 var amplificador_speed = 0.2 # Porcentagem
 
 var melodia_damage = 2
-var melodia_pierce = 1
+var melodia_pierce = 2
 var melodia_amount = 1
 
 var thunder_damage = 4
@@ -27,9 +27,9 @@ var melody = preload("res://projectiles/music_note.tscn")
 # Heitor
 func _ready():
 	damage = 1
-	pierce = 1
+	pierce = 2
 	current_pierce = pierce
-	attack_speed = 0.8
+	attack_speed = 1
 	range = 64
 	character_name = "heitor"
 	current_level = 1

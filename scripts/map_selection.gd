@@ -1,5 +1,8 @@
 extends Node2D
 
+@onready var monkey_meadow_preload = preload("res://maps/monkey_meadow.tscn")
+@onready var nelson_preload = preload("res://maps/nelson.tscn")
+
 @onready var main_menu_start = get_parent().get_node("main_menu_start")
 var current_map
 
@@ -8,12 +11,18 @@ func _ready():
 	$selection.visible = true
 	$difficulty_selection.visible = false
 	for map in $selection/maps.get_children():
-		map.connect("pressed", Callable(self, "go_to_difficulty_settings").bind(map))
+		map.connect("pressed", Callable(self, "go_to_difficulty_settings").bind(map.name))
 
 func go_to_difficulty_settings(map):
 	$selection.visible = false
 	$difficulty_selection.visible = true
-	current_map = map
+	
+	match map:
+		"monkeyMeadow_btn":
+			Global.current_map = monkey_meadow_preload
+		"nelson_btn":
+			Global.current_map = nelson_preload
+	
 	SoundManager.play_sound("click_02")
 
 func _on_go_back_pressed() -> void:

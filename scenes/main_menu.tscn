@@ -1,10 +1,13 @@
-[gd_scene load_steps=6 format=3 uid="uid://di6g7lg2kaudu"]
+[gd_scene load_steps=9 format=3 uid="uid://di6g7lg2kaudu"]
 
 [ext_resource type="Script" uid="uid://cc8e7i26gnx52" path="res://scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="VideoStream" uid="uid://cenvcb7wipoot" path="res://assets/menu/main_menu_bg.ogv" id="2_rtw2f"]
 [ext_resource type="PackedScene" uid="uid://bvvdxbtm2w0h0" path="res://scenes/main_menu_start.tscn" id="3_wu84c"]
 [ext_resource type="PackedScene" uid="uid://blx6f1uig5usl" path="res://scenes/hero_selection.tscn" id="5_8ln24"]
+[ext_resource type="Texture2D" uid="uid://bsob4plhdhj0x" path="res://assets/GUI/golds.webp" id="6_oa1go"]
+[ext_resource type="PackedScene" uid="uid://cmfhbsmkahyif" path="res://scenes/shop.tscn" id="6_tbmy8"]
 [ext_resource type="PackedScene" uid="uid://brx1l28p7a6dm" path="res://scenes/map_selection.tscn" id="7_oa1go"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="7_tbmy8"]
 
 [node name="main_menu" type="Node2D"]
 script = ExtResource("1_ekxnf")
@@ -17,9 +20,50 @@ autoplay = true
 loop = true
 
 [node name="main_menu_start" parent="." instance=ExtResource("3_wu84c")]
+visible = false
 
 [node name="map_selection" parent="." instance=ExtResource("7_oa1go")]
 visible = false
 
 [node name="hero_selection" parent="." instance=ExtResource("5_8ln24")]
 visible = false
+
+[node name="shop" parent="." instance=ExtResource("6_tbmy8")]
+
+[node name="golds" type="Node2D" parent="."]
+z_index = 3
+position = Vector2(-866, -1)
+scale = Vector2(1.5, 1.5)
+
+[node name="gold_background" type="ColorRect" parent="golds"]
+offset_left = 1599.0
+offset_top = 14.0
+offset_right = 1738.0
+offset_bottom = 54.0
+color = Color(0.694118, 0.52549, 0.313726, 1)
+
+[node name="gold_background2" type="ColorRect" parent="golds"]
+offset_left = 1602.0
+offset_top = 16.0
+offset_right = 1749.0
+offset_bottom = 56.0
+scale = Vector2(0.9, 0.9)
+color = Color(0.450065, 0.329772, 0.176464, 1)
+
+[node name="sprite" type="Sprite2D" parent="golds"]
+position = Vector2(1602, 34)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("6_oa1go")
+
+[node name="golds_text" type="RichTextLabel" parent="golds"]
+offset_left = 1619.0
+offset_top = 24.0
+offset_right = 3469.0
+offset_bottom = 491.0
+scale = Vector2(0.06, 0.06)
+theme_override_fonts/normal_font = ExtResource("7_tbmy8")
+theme_override_font_sizes/normal_font_size = 500
+text = "1"
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 1

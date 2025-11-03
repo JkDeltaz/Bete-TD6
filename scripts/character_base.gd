@@ -117,7 +117,7 @@ func _physics_process(_delta: float) -> void:
 		played_placement_sound = true
 
 func look_at_bloon(bloon):
-	if bloon != looking_at and attacking:
+	if attacking:
 		return
 	look_at(bloon.global_position)
 	looking_at = bloon

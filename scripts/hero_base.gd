@@ -132,7 +132,7 @@ func _physics_process(_delta: float) -> void:
 		played_placement_sound = true
 
 func look_at_bloon(bloon):
-	if bloon != looking_at and attacking:
+	if attacking:
 		return
 	look_at(bloon.global_position)
 	looking_at = bloon
@@ -156,7 +156,7 @@ func placement():
 
 func give_exp(amount):
 	current_exp += amount
-	if current_exp >= exp_dict.get(current_level):
+	if current_level != 20 and current_exp >= exp_dict.get(current_level):
 		var exp_remaining = current_exp - exp_dict.get(current_level)
 		current_exp = 0
 		current_level += 1

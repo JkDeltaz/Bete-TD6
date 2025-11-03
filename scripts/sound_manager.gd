@@ -35,29 +35,41 @@ extends Node
 @onready var current_music
 var currently_playing = []
 
+var volume = 100
 
 # MUSIC
 
+var fade_in_tween: Tween
+var fade_out_tween: Tween
 func play_music(music_name):
+	fade_in_tween = create_tween()
+	fade_out_tween = create_tween()
+	for music in get_children():
+		if music.name == music_name and music.playing:
+			return
 	
-	var fade_in_tween = create_tween()
-	var fade_out_tween = create_tween()
+	var true_volume = linear_to_db(clamp(volume / 100.0, 0.0, 1.0))
 	get_node(music_name).play()
 	if not current_music:
-		fade_in_tween.tween_property(get_node(music_name), "volume_db", -10, 3)
+		fade_in_tween.tween_property(get_node(music_name), "volume_db", true_volume, 3)
 		current_music = get_node(music_name)
 		return
 	
 	fade_out_tween.tween_property(current_music, "volume_db", -80, 2)
 	fade_out_tween.tween_callback(current_music.stop)
-	fade_in_tween.tween_property(get_node(music_name), "volume_db", -10, 2)
+	fade_in_tween.tween_property(get_node(music_name), "volume_db", true_volume, 2)
 	current_music = get_node(music_name)
+
+func _process(delta: float) -> void:
+	var linear = clamp(volume / 100.0, 0.0, 1.0)
+	if not fade_in_tween.is_running() and not fade_out_tween.is_running():
+		current_music.volume_db = linear_to_db(linear)
 
 # SFX
 func play_sound(sound_name):
 	var sound
 	
-	if currently_playing.count(sound_name) >= 4:
+	if currently_playing.count(sound_name) >= 2:
 		return
 	
 	if get(sound_name) is String:
@@ -92,8 +104,8 @@ func remove_sound(sound, sound_name):
 	sound.queue_free()
 
 func adjust_sound(sound_instance: AudioStreamPlayer, sound_name):
-	match sound_name:
-		"pop_sound":
-			sound_instance.volume_db = 4
+	var true_volume = linear_to_db(clamp(volume / 100.0, 0.0, 1.0))
+	if "pop" in sound_name:
+			sound_instance.volume_db = true_volume
 	if "note" in sound_name:
-			sound_instance.volume_db = -16
+			sound_instance.volume_db = true_volume

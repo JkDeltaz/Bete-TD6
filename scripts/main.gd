@@ -14,11 +14,17 @@ signal single_bloon_spawned
 signal round_ended
 signal round_started_signal
 
+var map
+
 func _ready():
 	Gui.visible = true
 	Global.action_points = 650
-	get_child(0).connect("all_bloons_popped", Callable(self, "end_round"))
 	SoundManager.play_music("battle_music")
+	
+	map = Global.current_map.instantiate()
+	add_child(map)
+	move_child(map, 0)
+	get_child(0).connect("all_bloons_popped", Callable(self, "end_round"))
 
 func _process(_delta):
 	

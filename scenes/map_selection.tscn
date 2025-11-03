@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://brx1l28p7a6dm"]
+[gd_scene load_steps=12 format=3 uid="uid://brx1l28p7a6dm"]
 
 [ext_resource type="Script" uid="uid://dbglpqf6wiaq0" path="res://scripts/map_selection.gd" id="1_c30rp"]
 [ext_resource type="Texture2D" uid="uid://cw32svfe13xxe" path="res://assets/background/MonkeyMeadow_No_UI.webp" id="3_j10nd"]
@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="4_l7mhe"]
 [ext_resource type="Texture2D" uid="uid://d3ba826wiwu8" path="res://assets/GUI/back_arrow.png" id="5_67kvg"]
 [ext_resource type="Texture2D" uid="uid://ls5iujq8mcao" path="res://assets/menu/difficulty/difficulty_sprite.png" id="6_67kvg"]
+[ext_resource type="Texture2D" uid="uid://dv5wdokbaoes5" path="res://assets/background/nelson.png" id="6_f2dco"]
 [ext_resource type="Texture2D" uid="uid://b2btsjxcwo2di" path="res://assets/menu/difficulty/DK_switch_icon.webp" id="7_1veqa"]
 [ext_resource type="Texture2D" uid="uid://bsob4plhdhj0x" path="res://assets/GUI/golds.webp" id="7_ncexx"]
 [ext_resource type="Texture2D" uid="uid://e71mfujgsx6h" path="res://assets/menu/difficulty/diddy.png" id="7_vuacy"]
@@ -42,7 +43,6 @@ scale = Vector2(0.1, -0.1)
 texture = ExtResource("5_67kvg")
 
 [node name="selection" type="Node2D" parent="."]
-visible = false
 
 [node name="maps" type="Control" parent="selection"]
 layout_mode = 3
@@ -69,11 +69,12 @@ texture = ExtResource("3_j10nd")
 [node name="map_name" type="RichTextLabel" parent="selection/maps/monkeyMeadow_btn"]
 clip_contents = false
 layout_mode = 0
-offset_left = -126.0
-offset_top = -20.0
-offset_right = 6324.0
-offset_bottom = 360.0
-scale = Vector2(0.12, 0.12)
+offset_left = -76.0
+offset_top = -26.0
+offset_right = 6374.0
+offset_bottom = 354.0
+scale = Vector2(0.1, 0.1)
+theme_override_constants/outline_size = 150
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
 theme_override_font_sizes/normal_font_size = 500
 text = "Caminho dos Macacos"
@@ -81,7 +82,39 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="nelson_btn" type="Button" parent="selection/maps"]
+z_index = 2
+layout_mode = 0
+offset_left = 700.0
+offset_top = 382.0
+offset_right = 1193.0
+offset_bottom = 693.0
+focus_mode = 0
+flat = true
+
+[node name="nelson_bg" type="Sprite2D" parent="selection/maps/nelson_btn"]
+position = Vector2(244, 155)
+scale = Vector2(0.281818, 0.322727)
+texture = ExtResource("6_f2dco")
+
+[node name="map_name" type="RichTextLabel" parent="selection/maps/nelson_btn"]
+clip_contents = false
+layout_mode = 0
+offset_left = -75.0
+offset_top = -28.0
+offset_right = 6375.0
+offset_bottom = 880.0
+scale = Vector2(0.1, 0.1)
+theme_override_constants/outline_size = 150
+theme_override_fonts/normal_font = ExtResource("4_l7mhe")
+theme_override_font_sizes/normal_font_size = 500
+text = "Nelson do Nascimento Monteiro"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="difficulty_selection" type="Node2D" parent="."]
+visible = false
 z_index = 2
 
 [node name="easy_button" type="Button" parent="difficulty_selection"]
@@ -141,6 +174,7 @@ texture = ExtResource("7_ncexx")
 [node name="reward_text" type="RichTextLabel" parent="difficulty_selection/medium_button"]
 z_index = 3
 clip_contents = false
+layout_mode = 0
 offset_left = 98.05
 offset_top = 283.0
 offset_right = 1438.05
@@ -174,6 +208,7 @@ texture = ExtResource("7_ncexx")
 [node name="reward_text" type="RichTextLabel" parent="difficulty_selection/hard_button"]
 z_index = 3
 clip_contents = false
+layout_mode = 0
 offset_left = 96.05
 offset_top = 292.0
 offset_right = 1436.05

@@ -22,18 +22,21 @@ func _ready():
 
 var target
 func _process(delta):
-	var bloons = get_tree().current_scene.get_child(0).get_node("map_path").get_children()
+	var bloons: Array = get_tree().current_scene.get_child(0).get_node("map_path").get_children()
 	if bloons:
-		target = get_tree().current_scene.get_child(0).get_node("map_path").get_children()[0]
+		bloons.reverse()
+		for bloon in bloons:
+			if bloon.get_node("anim").current_animation != "pop":
+				target = bloon
 	else:
 		queue_free()
 	if target:
 		var dir = (target.global_position - global_position).normalized()
 		
-		var horizontal_velocity = dir * speed
+		var horizontal_velocity = dir * speed * 3
 		
 		var wave_height = 10   # altura do arco
-		var wave_speed = 10.0      # velocidade do movimento curvo
+		var wave_speed = 30.0      # velocidade do movimento curvo
 		var vertical_offset = Vector2(0, -sin(Time.get_ticks_msec() / 1000.0 * wave_speed) * wave_height)
 		
 		velocity = horizontal_velocity + vertical_offset * delta

@@ -16,7 +16,7 @@ var meu_tempo_acabou_wait_time = 6
 
 var rodada = 0
 
-var missing_children_buff = 1.9
+var missing_children_buff = 2
 
 @onready var bullet = preload("res://projectiles/bete_bullet.tscn")
 
@@ -35,7 +35,7 @@ func _ready():
 
 	current_priority = "first"
 
-	cost = 1810
+	cost = 240
 	super()
 
 func _process(_delta):

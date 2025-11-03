@@ -73,7 +73,7 @@
 			"scale": [0.34, 0.34]
 			},
 		"4":
-			{"name": "Pá-Kun????",
+			{"name": "Casamento",
 			"description": "Kurumi agora apenas arremessa Pá-kun. Aumenta a quantidade de ricochetes, penetração e dano de Pá-kun.",
 			"cost": 5000,
 			"effects": {"increase": {"pierce": 2, "damage": 5, "range": 50}},

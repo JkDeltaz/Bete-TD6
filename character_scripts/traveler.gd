@@ -165,6 +165,9 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		$hitbox/collision.call_deferred("set", "disabled", true)
 	
 	if vortex:
+		for debuff in area.get_parent().debuffs:
+			if debuff.get("effect") == "dmg_over_time":
+				return
 		area.get_parent().set_debuff("dmg_over_time", 1, 3, vortex_vfx) #Tipo, dano, tempo, vfx
 
 func _on_anim_animation_finished(anim_name: StringName) -> void:

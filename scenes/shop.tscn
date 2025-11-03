@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3 uid="uid://cmfhbsmkahyif"]
+
+[ext_resource type="Script" uid="uid://bwkuhd84rkine" path="res://scripts/shop.gd" id="1_m4ofw"]
+[ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="2_heatd"]
+[ext_resource type="Texture2D" uid="uid://d3ba826wiwu8" path="res://assets/GUI/back_arrow.png" id="3_1v8qu"]
+[ext_resource type="Texture2D" uid="uid://cns2shimv6k0d" path="res://assets/music_shop/meu_tempo_acabou.jpg" id="5_2fc2m"]
+[ext_resource type="Texture2D" uid="uid://bcacxlvk7flv2" path="res://assets/GUI/bloons_locks.png" id="6_8r1wq"]
+[ext_resource type="Texture2D" uid="uid://bsob4plhdhj0x" path="res://assets/GUI/golds.webp" id="7_ajxib"]
+[ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="9_5u241"]
+
+[node name="shop" type="Node2D"]
+script = ExtResource("1_m4ofw")
+
+[node name="gray_bg" type="ColorRect" parent="."]
+z_index = 1
+offset_right = 1762.0
+offset_bottom = 1036.0
+mouse_filter = 2
+color = Color(0.29219, 0.29219, 0.29219, 0.611765)
+
+[node name="go_back" type="Button" parent="."]
+offset_left = 78.0
+offset_top = 43.0
+offset_right = 151.0
+offset_bottom = 120.0
+focus_mode = 0
+
+[node name="button_sprite" type="Sprite2D" parent="go_back"]
+z_index = 2
+position = Vector2(34, 39)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_heatd")
+
+[node name="sprite" type="Sprite2D" parent="go_back"]
+z_index = 3
+position = Vector2(33, 41)
+rotation = -0.226893
+scale = Vector2(0.1, -0.1)
+texture = ExtResource("3_1v8qu")
+
+[node name="shop_text" type="RichTextLabel" parent="."]
+z_index = 3
+clip_contents = false
+offset_left = 669.0
+offset_top = 40.0
+offset_right = 1867.0
+offset_bottom = 444.0
+scale = Vector2(0.4, 0.4)
+theme_override_fonts/normal_font = ExtResource("9_5u241")
+theme_override_font_sizes/normal_font_size = 500
+text = "loja"
+scroll_active = false
+
+[node name="shop_items" type="Node2D" parent="."]
+
+[node name="Meu Tempo Acabou" type="Button" parent="shop_items"]
+z_index = 3
+offset_left = 116.0
+offset_top = 215.0
+offset_right = 445.0
+offset_bottom = 407.0
+metadata/price = 200
+
+[node name="sprite" type="Sprite2D" parent="shop_items/Meu Tempo Acabou"]
+position = Vector2(165, 96.5)
+scale = Vector2(0.515625, 0.548295)
+texture = ExtResource("5_2fc2m")
+region_enabled = true
+region_rect = Rect2(0, 64.0562, 640, 352.848)
+
+[node name="blocked" type="ColorRect" parent="shop_items/Meu Tempo Acabou"]
+layout_mode = 0
+offset_right = 333.0
+offset_bottom = 194.0
+mouse_filter = 2
+color = Color(0.119, 0.119, 0.119, 0.917)
+
+[node name="lock_sprite" type="Sprite2D" parent="shop_items/Meu Tempo Acabou/blocked"]
+position = Vector2(164, 107)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_8r1wq")
+hframes = 2
+vframes = 2
+
+[node name="music_name" type="RichTextLabel" parent="shop_items/Meu Tempo Acabou"]
+z_index = 3
+clip_contents = false
+offset_left = 39.0
+offset_top = -25.0
+offset_right = 3369.0
+offset_bottom = 785.0
+scale = Vector2(0.08, 0.08)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_5u241")
+theme_override_font_sizes/normal_font_size = 500
+text = "Meu Tempo Acabou"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="price" type="RichTextLabel" parent="shop_items/Meu Tempo Acabou"]
+z_index = 3
+clip_contents = false
+offset_left = 148.0
+offset_top = 199.0
+offset_right = 2023.0
+offset_bottom = 599.0
+scale = Vector2(0.1, 0.1)
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("9_5u241")
+theme_override_font_sizes/normal_font_size = 500
+text = "300"
+scroll_active = false
+
+[node name="golds_sprite" type="Sprite2D" parent="shop_items/Meu Tempo Acabou/price"]
+position = Vector2(-350, 170)
+scale = Vector2(15, 15)
+texture = ExtResource("7_ajxib")
+
+[connection signal="pressed" from="go_back" to="." method="_on_go_back_pressed"]

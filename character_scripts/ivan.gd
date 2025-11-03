@@ -83,7 +83,7 @@ func buff_chalice(args):
 	
 	if args == null and is_instance_valid(chalice) and chalice != null:
 		for buff in chalice.variable_dict:
-			if buff == "ivan_buff":
+			if buff == "ivan_buff" and chalice != null and is_instance_valid(chalice):
 				chalice.get_node("ivan_buff").update(damage, pierce, attack_speed-1, range-51, can_pop_camo, can_pop_lead)
 				return
 		

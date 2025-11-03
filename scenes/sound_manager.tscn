@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://dubugwtqywska" path="res://assets/music/battle_theme.mp3" id="3_shlr6"]
 
 [node name="soundManager" type="Node"]
+process_mode = 3
 script = ExtResource("1_gbdfy")
 
 [node name="main_music" type="AudioStreamPlayer" parent="."]

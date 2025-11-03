@@ -7,17 +7,17 @@ var buff_amount = 1
 
 func _process(_delta):
 	for character_area in $buff_area.get_overlapping_areas():
-		var character = character_area.get_parent()
-		if character not in buffed_characters:
-			character.damage *= buff_amount
-			character.attack_speed *= buff_amount
-			buffed_characters.append(character)
+		var buff_character = character_area.get_parent()
+		if buff_character not in buffed_characters:
+			buff_character.damage *= buff_amount
+			buff_character.attack_speed *= buff_amount
+			buffed_characters.append(buff_character)
 
 func _on_delete_timer_timeout() -> void:
-	for character in buffed_characters:
-		if not is_instance_valid(character) or character == null:
+	for buff_character in buffed_characters:
+		if not is_instance_valid(buff_character) or buff_character == null:
 			continue
 		
-		character.damage /= 1.9
-		character.attack_speed /= 1.9
+		buff_character.damage /= buff_amount
+		buff_character.attack_speed /= buff_amount
 	queue_free()

@@ -23,6 +23,8 @@ func _process(delta):
 func pierced_bloon(bloon):
 	pierce -= 1
 	target = null
+	if bloon.ovni:
+		queue_free()
 
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:

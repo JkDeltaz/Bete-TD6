@@ -7,6 +7,7 @@ extends CanvasLayer
 func _ready():
 	$gameover.visible = false
 	$victory.visible = false
+	$pause_menu.visible = false
 
 func _process(_delta):
 	hp_text.text = str(Global.current_hp)+"/"+str(Global.max_hp)
@@ -17,6 +18,9 @@ func _process(_delta):
 		$right_side/nextRoundBtn.scale = Vector2(0.4, 0.4)
 	else:
 		$right_side/nextRoundBtn.scale = Vector2(0.5, 0.5)
+	
+	if Input.is_action_pressed("esc") and get_tree().current_scene.name == "main" and get_tree().paused == false:
+		$pause_menu.pause()
 
 func show_character_menu(character):
 	if character.character_name in ["bete", "caio", "heitor", "miguel", "tiago", "julio"]:

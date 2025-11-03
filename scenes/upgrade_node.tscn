@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bni1eiso64o2t"]
+[gd_scene load_steps=18 format=3 uid="uid://bni1eiso64o2t"]
 
 [ext_resource type="Script" uid="uid://li6jhvo55idh" path="res://scripts/upgrade_node.gd" id="1_5d8m8"]
 [ext_resource type="Texture2D" uid="uid://cg1rhgsrmc3ue" path="res://assets/portraits/traveler_portrait.webp" id="1_i2vvs"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bxfpqi1ng8pr6" path="res://assets/character_assets/locomotive_breath/LocomotiveOMG.png" id="8_kbtsr"]
 [ext_resource type="Texture2D" uid="uid://qphv07miuanc" path="res://assets/portraits/ivan_portrait.webp" id="9_2n8ki"]
 [ext_resource type="Texture2D" uid="uid://b4tyl67ox78qu" path="res://assets/portraits/stella_e_lucy_portrait.png" id="10_ba0ly"]
+[ext_resource type="Texture2D" uid="uid://ctobrbtdtftgo" path="res://assets/portraits/kevin_portrait.png" id="11_rjbcl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d8m8"]
 size = Vector2(367, 805)
@@ -128,10 +129,19 @@ region_enabled = true
 region_rect = Rect2(2.1091, -2.27994, 317.8, 406.735)
 
 [node name="stella_e_lucy_portrait" type="Sprite2D" parent="portraits"]
+visible = false
 position = Vector2(1325, 245)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("10_ba0ly")
 region_rect = Rect2(2.1091, -2.27994, 317.8, 406.735)
+
+[node name="kevin_portrait" type="Sprite2D" parent="portraits"]
+visible = false
+position = Vector2(1323, 249)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("11_rjbcl")
+region_enabled = true
+region_rect = Rect2(2.1091, -2.27994, 898.751, 1059.81)
 
 [node name="priority_node" type="Node2D" parent="."]
 

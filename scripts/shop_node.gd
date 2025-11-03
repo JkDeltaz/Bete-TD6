@@ -11,8 +11,8 @@ var hero_path_dict = {
 
 func _ready():
 	var shop_item_instance = load(hero_path_dict.get(Global.selected_hero)).instantiate()
-	$shop_items.add_child(shop_item_instance)
-	shop_item_instance.global_position = $shop_items/hero_pos.global_position
+	$scroll/shop_items.add_child(shop_item_instance)
+	shop_item_instance.global_position = $scroll/shop_items/hero_pos.global_position
 
 func change_character_name(name):
 	$character_name.text = name

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://b401dio54nx3"]
+[gd_scene load_steps=17 format=3 uid="uid://b401dio54nx3"]
 
 [ext_resource type="Script" uid="uid://cowj61k72bjoi" path="res://scripts/gui.gd" id="1_efmwq"]
 [ext_resource type="PackedScene" uid="uid://d00l5674yx3qa" path="res://scenes/shop_node.tscn" id="2_jqlde"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cbp6mn1qr0ec5" path="res://assets/GUI/fastFoward_btn.webp" id="8_xki8e"]
 [ext_resource type="Texture2D" uid="uid://cctiwo80suw4a" path="res://assets/GUI/configuration.png" id="9_jw8q3"]
 [ext_resource type="Texture2D" uid="uid://dquoxx7rfl7mi" path="res://assets/GUI/fastFowardActivated_btn.webp" id="9_v3be1"]
+[ext_resource type="PackedScene" uid="uid://bbrjsyf02pxuv" path="res://scenes/pause_menu.tscn" id="13_bglms"]
 [ext_resource type="PackedScene" uid="uid://bq7va5sunw2f" path="res://scenes/victory.tscn" id="14_bglms"]
 [ext_resource type="PackedScene" uid="uid://yts2ct06mfqf" path="res://scenes/gameover.tscn" id="14_jw8q3"]
 
@@ -168,17 +169,7 @@ theme_override_constants/separation = 80
 
 [node name="anim" type="AnimationPlayer" parent="."]
 
-[node name="pause_menu" type="Node2D" parent="."]
-
-[node name="character_selection_placeholder" type="ColorRect" parent="pause_menu"]
-visible = false
-z_index = 3
-offset_left = 432.0
-offset_top = 214.0
-offset_right = 1323.0
-offset_bottom = 802.0
-mouse_filter = 2
-color = Color(0.692368, 0.526961, 0.314833, 1)
+[node name="pause_menu" parent="." instance=ExtResource("13_bglms")]
 
 [node name="gameover" parent="." instance=ExtResource("14_jw8q3")]
 

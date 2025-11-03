@@ -89,11 +89,13 @@ script = ExtResource("1_6n8qd")
 position = Vector2(-2.84217e-14, -14)
 texture = ExtResource("2_6n8qd")
 hframes = 8
+frame = 7
 
 [node name="collision" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_11tid")
 
 [node name="hitbox" type="Area2D" parent="."]
+modulate = Color(0.270222, 0.270222, 0.270222, 1)
 position = Vector2(31.6667, -48.6667)
 collision_layer = 4
 collision_mask = 8

@@ -38,14 +38,18 @@ func pierced_bloon(bloon: base_bloon):
 		get_parent().call_deferred("add_child", explosion_instance)
 		explosion_summoned = true
 	
+	
+	if slow:
+		bloon.set_debuff("slow", 0.7, 2, null)
+	for debuff in bloon.debuffs:
+		if debuff.get("effect") == "stun":
+			return
 	if stun:
 		if stun_time == 0.5: # sem upgrade
 			bloon.set_debuff("stun", stun_time, stun_time, vfx_load)
 		else: #stun_time = 1, com upgrade
 			bloon.set_debuff("dmg_stun", stun_time, stun_time, vfx_load)
 	
-	if slow:
-		bloon.set_debuff("slow", 0.7, 2, null)
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
 	queue_free()

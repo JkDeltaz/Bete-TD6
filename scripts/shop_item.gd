@@ -3,7 +3,7 @@ extends Control
 @export var character_path: String = ""
 @export var character_name: String = ""
 
-@onready var shop_node = get_parent().get_parent()
+@onready var shop_node = get_parent().get_parent().get_parent()
 
 func _ready() -> void:
 	$buy.connect("button_down", Callable(self, "_on_buy_pressed"))
@@ -39,6 +39,6 @@ func _on_buy_pressed() -> void:
 	var cost = character_instance.cost
 	if Global.action_points >= cost:
 		character_instance.set_buying()
-		add_child(character_instance)
+		get_tree().current_scene.get_node("character_holder").add_child(character_instance)
 	else:
 		character_instance.queue_free()

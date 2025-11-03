@@ -1,8 +1,10 @@
-[gd_scene load_steps=20 format=3 uid="uid://dkmlhxdhvmj0y"]
+[gd_scene load_steps=23 format=3 uid="uid://dkmlhxdhvmj0y"]
 
 [ext_resource type="Script" uid="uid://b80f4omv4wodt" path="res://bloon_scripts/BILU.gd" id="1_8llij"]
 [ext_resource type="Texture2D" uid="uid://biaqulu1ybxbj" path="res://assets/bloons/shadow.png" id="2_2v0cj"]
+[ext_resource type="Texture2D" uid="uid://c5vly6fb1rvnn" path="res://assets/bloons/BILU/BILUhalf.png" id="3_2v0cj"]
 [ext_resource type="Texture2D" uid="uid://3bit4hg6n2sg" path="res://assets/bloons/BILU/BILU_full.png" id="3_8llij"]
+[ext_resource type="Texture2D" uid="uid://bect2x4x8xb2j" path="res://assets/bloons/BILU/BILUdmg.png" id="5_pn1ru"]
 [ext_resource type="Texture2D" uid="uid://dmps4gn13attb" path="res://assets/bloons/bloon_pop.png" id="6_b4s7b"]
 [ext_resource type="Texture2D" uid="uid://bincwab3nyuqp" path="res://assets/bloons/regrow/ceramic_regrow.png" id="7_gqcmg"]
 [ext_resource type="Script" uid="uid://c16i0wnjcs74t" path="res://scripts/hurtbox.gd" id="8_yo53e"]
@@ -78,7 +80,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_8llij")]
+"values": [ExtResource("3_2v0cj")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -119,7 +121,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_ir021"]
 resource_name = "low_health"
-length = 0.4
+length = 0.8
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -132,7 +134,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_8llij")]
+"values": [ExtResource("5_pn1ru")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -144,7 +146,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [2]
+"values": [3]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -156,7 +158,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [2]
+"values": [3]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -165,10 +167,10 @@ tracks/3/path = NodePath("sprite:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
 [sub_resource type="Animation" id="Animation_ci3ma"]
@@ -302,8 +304,60 @@ tracks/4/keys = {
 "values": [Vector2(0.6, 0.476)]
 }
 
+[sub_resource type="Animation" id="Animation_j5kyl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_2v0cj")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("sprite:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_46htm"]
 _data = {
+&"RESET": SubResource("Animation_j5kyl"),
 &"default": SubResource("Animation_4y4nd"),
 &"half_health": SubResource("Animation_v5m2q"),
 &"low_health": SubResource("Animation_ir021"),
@@ -440,11 +494,9 @@ texture = ExtResource("2_2v0cj")
 
 [node name="sprite" type="Sprite2D" parent="."]
 position = Vector2(0, 1)
-scale = Vector2(2, 2)
-texture = ExtResource("3_8llij")
-hframes = 2
-vframes = 2
-frame = 2
+texture = ExtResource("3_2v0cj")
+hframes = 3
+vframes = 3
 
 [node name="anim" type="AnimationPlayer" parent="."]
 libraries = {

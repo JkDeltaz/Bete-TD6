@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c2i10l2vlb21p"]
 
 [ext_resource type="Script" uid="uid://batq27kdiec6i" path="res://scripts/shop_item.gd" id="1_t30hx"]
-[ext_resource type="Texture2D" uid="uid://b4tyl67ox78qu" path="res://assets/portraits/stella_e_lucy_portrait.png" id="2_t30hx"]
+[ext_resource type="Texture2D" uid="uid://dlrx36hmk87y3" path="res://assets/portraits/stella_portrait.png" id="2_t30hx"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_0l3rd"]
 
 [node name="shop_stella" type="Control"]
@@ -27,10 +27,9 @@ grow_vertical = 2
 color = Color(0.195661, 0.566678, 0.999977, 1)
 
 [node name="portrait_sprite" type="Sprite2D" parent="."]
-position = Vector2(7, -9)
-scale = Vector2(0.23, 0.23)
+position = Vector2(2, -0.899998)
+scale = Vector2(0.421875, 0.446094)
 texture = ExtResource("2_t30hx")
-region_enabled = true
 region_rect = Rect2(2.1091, -2.27994, 551.921, 572.433)
 
 [node name="price" type="RichTextLabel" parent="."]

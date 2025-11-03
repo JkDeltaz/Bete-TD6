@@ -18,9 +18,12 @@ var autoplay = false
 var difficulty = "medium"
 
 var beaten_maps = []
+var unlocked_music = ["BeteTD6"]
+
+var current_map
 
 func _process(_delta):
-	if Input.is_action_just_pressed("esc"):
+	if Input.is_action_just_pressed("f11"):
 		if !fullscreen:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 			fullscreen = true

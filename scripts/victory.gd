@@ -1,6 +1,13 @@
 extends Node2D
 
 func victory():
+	match Global.difficulty:
+		"easy":
+			Global.golds += 100
+		"medium":
+			Global.golds += 200
+		"hard":
+			Global.golds += 300
 	visible = true
 	get_tree().paused = true
 	$round_text.text = "Rodada " + str(Global.current_round-1)

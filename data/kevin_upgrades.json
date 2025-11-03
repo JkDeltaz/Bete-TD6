@@ -1,0 +1,128 @@
+{
+	"top_path": {
+		"1": 
+			{"name": "Pedregulho Vivo",
+			"description": "Aumenta o dano dos socos mas diminui levemente a velocidade.",
+			"cost": 150,
+			"effects": {"increase": {"attack_speed": -0.2, "damage": 2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/top_path_01.png",
+			"scale": [0.25, 0.25]
+			},
+		"2": 
+			{"name": "Aço Orgânico",
+			"description": "Aumenta mais o dano e permite estourar bloons de chumbo.",
+			"cost": 300,
+			"effects": {"increase": {"damage": 4}, "allow_lead": {}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/top_path_02.png",
+			"scale": [0.12, 0.12]
+			},
+		"3": 
+			{"name": "Adamantino",
+			"description": "Os golpes agora causam impactos que dão dano em área.",
+			"cost": 700,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["area_damage"],
+			"icon": "res://assets/character_assets/kevin/upgrades/top_path_03.png",
+			"scale": [0.3, 0.3]
+			},
+		"4":
+			{"name": "Titã Mineral",
+			"description": "Kevin cobre completamente seu corpo em Tadenita, aumentado massivamente o dano mas diminuindo a velocidade de ataque.",
+			"cost": 3200,
+			"effects": {"increase": {"damage": 10, "attack_speed": -1}},
+			"function_called": "enable_special_attack",
+			"parameters": ["tadenita"],
+			"icon": "res://assets/character_assets/kevin/upgrades/top_path_04.png",
+			"scale": [0.26, 0.26]
+			}
+		},
+	"middle_path": {
+		"1": 
+			{"name": "Membro dos Encanadores",
+			"description": "Aumenta a velocidade de ataque de Kevin.",
+			"cost": 100,
+			"effects": {"increase": {"attack_speed": 0.3}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/middle_path_01.png",
+			"scale": [0.3, 0.3]
+			},
+		"2": 
+			{"name": "Tecnologia Alienígena",
+			"description": "Permite atingir bloons camuflados e de chumbo.",
+			"cost": 750,
+			"effects": {"increase": {"damage": 1, "attack_speed": 0.1}, "allow_lead": {}, "allow_camo": {}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/middle_path_02.png",
+			"scale": [0.565, 0.565]
+			},
+		"3": 
+			{"name": "Sangue Osmôniano",
+			"description": "Aumenta ainda mais o dano e a velocidade de ataque de Kevin.",
+			"cost": 1500,
+			"effects": {"increase": {"attack_speed": 0.3, "damage": 2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/middle_path_03.png",
+			"scale": [0.21, 0.21]
+			},
+		"4":
+			{"name": "Absorver Borracha",
+			"description": "Kevin absorve borracha, ficando muito mais rápido e causando knockback em bloons atingidos.",
+			"cost": 4000,
+			"effects": {"increase": {"attack_speed": 0.4}},
+			"function_called": "enable_special_attack",
+			"parameters": ["knockback"],
+			"icon": "res://assets/character_assets/kevin/upgrades/middle_path_04.png",
+			"scale": [0.36, 0.36]
+		}
+	},
+	"bottom_path": {
+		"1": 
+			{"name": "Mutação Parcial",
+			"description": "Kevin absorve vários materiais ao mesmo tempo, ganhando dano, velocidade de ataque e penetração.",
+			"cost": 400,
+			"effects": {"increase": {"damage": 2, "attack_speed": 0.3, "pierce": 2}},
+			"function_called": "",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/bottom_path_01.png",
+			"scale": [0.22, 0.22]
+			},
+		"2": 
+			{"name": "Forma Selvagem",
+			"description": "Kevin constante muda seu material genético osmôniano, agora tem chance de acertos críticos que aumentam brevemente a velocidade de Kevin.",
+			"cost": 1300,
+			"effects": {},
+			"function_called": "enable_special_attack",
+			"parameters": ["enable_crits"],
+			"icon": "res://assets/character_assets/kevin/upgrades/bottom_path_02.webp",
+			"scale": [0.22, 0.22]
+			},
+		"3": 
+			{"name": "Absorver DNA",
+			"description": "Kevin absorve o DNA de todos ao seu redor, ganhando 10% do dano e velocidade de ataque de todos ao seu redor (apenas uma vez, após a compra).",
+			"cost": 2000,
+			"effects": {},
+			"function_called": "absorb_dna",
+			"parameters": [],
+			"icon": "res://assets/character_assets/kevin/upgrades/bottom_path_03.webp",
+			"scale": [0.17, 0.17]
+			},
+		"4":
+			{"name": "Kevin 11000",
+			"description": "Aumenta massivamente o dano e a velocidade de ataque e permite estourar bloons camuflados e de chumbo. Entretanto, perde 5 de vida por rodada (Não pode perder por esse efeito).",
+			"cost": 6000,
+			"effects": {"increase": {"damage": 10, "pierce": 10, "attack_speed": 3}, "allow_camo": {}, "allow_lead": {}},
+			"function_called": "enable_special_attack",
+			"parameters": ["kevin_11000"],
+			"icon": "res://assets/character_assets/kevin/upgrades/bottom_path_04.png",
+			"scale": [0.24, 0.24]
+		}
+	}
+}
