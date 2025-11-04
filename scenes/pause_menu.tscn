@@ -14,8 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://i5buwxdugf46" path="res://assets/music_shop/rightArrow.png" id="11_h5b1d"]
 [ext_resource type="Texture2D" uid="uid://cjh8hunv4s848" path="res://assets/music_shop/rightArrowSelected.png" id="12_avs0h"]
 
-[sub_resource type="Animation" id="Animation_ar2xs"]
-resource_name = "off"
+[sub_resource type="Animation" id="Animation_jkjer"]
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -29,8 +29,8 @@ tracks/0/keys = {
 "values": [ExtResource("7_88e76")]
 }
 
-[sub_resource type="Animation" id="Animation_jkjer"]
-length = 0.001
+[sub_resource type="Animation" id="Animation_ar2xs"]
+resource_name = "off"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -321,7 +321,7 @@ theme_override_font_sizes/normal_font_size = 1000
 text = "Rádio Desligado"
 fit_content = true
 scroll_active = false
-autowrap_mode = 0
+autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -332,6 +332,7 @@ offset_top = 209.0
 offset_right = 619.0
 offset_bottom = 330.0
 scale = Vector2(0.6, 0.6)
+focus_mode = 0
 texture_normal = ExtResource("9_4hnlu")
 texture_pressed = ExtResource("9_4hnlu")
 texture_hover = ExtResource("10_3o3g3")
@@ -343,6 +344,7 @@ offset_top = 204.0
 offset_right = 702.0
 offset_bottom = 330.0
 scale = Vector2(0.6, 0.6)
+focus_mode = 0
 texture_normal = ExtResource("11_h5b1d")
 texture_pressed = ExtResource("12_avs0h")
 texture_hover = ExtResource("12_avs0h")
@@ -352,6 +354,7 @@ offset_left = 25.0
 offset_top = 34.0
 offset_right = 345.0
 offset_bottom = 241.0
+focus_mode = 0
 flat = true
 
 [node name="donkey_kong" type="Sprite2D" parent="."]

@@ -18,7 +18,7 @@ var autoplay = false
 var difficulty = "medium"
 
 var beaten_maps = []
-var unlocked_music = ["BeteTD6"]
+var unlocked_music = []
 
 var current_map
 

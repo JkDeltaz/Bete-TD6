@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var monkey_meadow_preload = preload("res://maps/monkey_meadow.tscn")
+@onready var logs_preload = preload("res://maps/logs.tscn")
 @onready var nelson_preload = preload("res://maps/nelson.tscn")
 
 @onready var main_menu_start = get_parent().get_node("main_menu_start")
@@ -22,6 +23,8 @@ func go_to_difficulty_settings(map):
 			Global.current_map = monkey_meadow_preload
 		"nelson_btn":
 			Global.current_map = nelson_preload
+		"logs_btn":
+			Global.current_map = logs_preload
 	
 	SoundManager.play_sound("click_02")
 

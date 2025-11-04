@@ -19,6 +19,9 @@ extends Node
 
 @onready var click_01 = load("res://assets/sfx/UI/UIClick03.wav")
 @onready var click_02 = load("res://assets/sfx/UI/UIClick02.wav")
+
+@onready var item_bought = load("res://assets/sfx/UI/UIChestOpen.wav")
+
 @onready var defeat = "res://assets/sfx/UI/UIDefeat.wav"
 @onready var victory = "res://assets/sfx/UI/UIVictory.wav"
 
@@ -29,6 +32,7 @@ extends Node
 @onready var note_02 = load("res://assets/sfx/heitor/note_02.mp3")
 @onready var note_03 = load("res://assets/sfx/heitor/note_03.mp3")
 @onready var thunder = load("res://assets/sfx/heitor/thunder.mp3")
+
 
 @onready var place = load("res://assets/sfx/place.wav")
 
@@ -49,7 +53,7 @@ func play_music(music_name):
 			return
 	
 	var true_volume = linear_to_db(clamp(volume / 100.0, 0.0, 1.0))
-	get_node(music_name).play()
+	get_node(str(music_name)).play()
 	if not current_music:
 		fade_in_tween.tween_property(get_node(music_name), "volume_db", true_volume, 3)
 		current_music = get_node(music_name)
@@ -57,8 +61,8 @@ func play_music(music_name):
 	
 	fade_out_tween.tween_property(current_music, "volume_db", -80, 2)
 	fade_out_tween.tween_callback(current_music.stop)
-	fade_in_tween.tween_property(get_node(music_name), "volume_db", true_volume, 2)
-	current_music = get_node(music_name)
+	fade_in_tween.tween_property(get_node(str(music_name)), "volume_db", true_volume, 2)
+	current_music = get_node(str(music_name))
 
 func _process(delta: float) -> void:
 	var linear = clamp(volume / 100.0, 0.0, 1.0)

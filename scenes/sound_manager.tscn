@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://bjxdl6vbeag6d"]
+[gd_scene load_steps=7 format=3 uid="uid://bjxdl6vbeag6d"]
 
 [ext_resource type="Script" uid="uid://brxgoucorvu21" path="res://scripts/sound_manager.gd" id="1_gbdfy"]
 [ext_resource type="AudioStream" uid="uid://d0o32spgtxs8b" path="res://assets/music/BTD 6 THEME.mp3" id="2_s6peo"]
 [ext_resource type="AudioStream" uid="uid://dubugwtqywska" path="res://assets/music/battle_theme.mp3" id="3_shlr6"]
+[ext_resource type="AudioStream" uid="uid://bpus0piwejb3j" path="res://assets/music/Meu Tempo Acabou.mp3" id="4_5lwbd"]
+[ext_resource type="AudioStream" uid="uid://q8dwqddoyxb" path="res://assets/music/Por Supuesto.mp3" id="5_ro3ww"]
+[ext_resource type="AudioStream" uid="uid://d4hr705s0pmea" path="res://assets/music/Shinunoga E-Wa.mp3" id="6_v1pt3"]
 
 [node name="soundManager" type="Node"]
 process_mode = 3
@@ -14,4 +17,16 @@ volume_db = -80.0
 
 [node name="battle_music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_shlr6")
+volume_db = -80.0
+
+[node name="Meu Tempo Acabou" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_5lwbd")
+volume_db = -80.0
+
+[node name="Por Supuesto" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ro3ww")
+volume_db = -80.0
+
+[node name="Shinunoga E-Wa" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_v1pt3")
 volume_db = -80.0

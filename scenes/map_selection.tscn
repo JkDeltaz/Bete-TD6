@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://brx1l28p7a6dm"]
+[gd_scene load_steps=13 format=3 uid="uid://brx1l28p7a6dm"]
 
 [ext_resource type="Script" uid="uid://dbglpqf6wiaq0" path="res://scripts/map_selection.gd" id="1_c30rp"]
 [ext_resource type="Texture2D" uid="uid://cw32svfe13xxe" path="res://assets/background/MonkeyMeadow_No_UI.webp" id="3_j10nd"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ls5iujq8mcao" path="res://assets/menu/difficulty/difficulty_sprite.png" id="6_67kvg"]
 [ext_resource type="Texture2D" uid="uid://dv5wdokbaoes5" path="res://assets/background/nelson.png" id="6_f2dco"]
 [ext_resource type="Texture2D" uid="uid://b2btsjxcwo2di" path="res://assets/menu/difficulty/DK_switch_icon.webp" id="7_1veqa"]
+[ext_resource type="Texture2D" uid="uid://8nmjr4ubvwgt" path="res://assets/background/LogsBTD6.webp" id="7_2lebo"]
 [ext_resource type="Texture2D" uid="uid://bsob4plhdhj0x" path="res://assets/GUI/golds.webp" id="7_ncexx"]
 [ext_resource type="Texture2D" uid="uid://e71mfujgsx6h" path="res://assets/menu/difficulty/diddy.png" id="7_vuacy"]
 [ext_resource type="Texture2D" uid="uid://bavcvkyrheb5m" path="res://assets/menu/difficulty/Diddy_Kong_Icon_2.webp" id="8_vuacy"]
@@ -44,20 +45,15 @@ texture = ExtResource("5_67kvg")
 
 [node name="selection" type="Node2D" parent="."]
 
-[node name="maps" type="Control" parent="selection"]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1763.0
-offset_bottom = 991.0
-mouse_filter = 2
+[node name="maps" type="Node2D" parent="selection"]
 
 [node name="monkeyMeadow_btn" type="Button" parent="selection/maps"]
 z_index = 2
-layout_mode = 0
-offset_left = 99.0
+offset_left = 124.0
 offset_top = 382.0
-offset_right = 592.0
+offset_right = 617.0
 offset_bottom = 693.0
+scale = Vector2(0.9, 0.9)
 focus_mode = 0
 flat = true
 
@@ -84,11 +80,11 @@ vertical_alignment = 1
 
 [node name="nelson_btn" type="Button" parent="selection/maps"]
 z_index = 2
-layout_mode = 0
-offset_left = 700.0
+offset_left = 674.0
 offset_top = 382.0
-offset_right = 1193.0
+offset_right = 1167.0
 offset_bottom = 693.0
+scale = Vector2(0.9, 0.9)
 focus_mode = 0
 flat = true
 
@@ -109,6 +105,37 @@ theme_override_constants/outline_size = 150
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
 theme_override_font_sizes/normal_font_size = 500
 text = "Nelson do Nascimento Monteiro"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="logs_btn" type="Button" parent="selection/maps"]
+z_index = 2
+offset_left = 1222.0
+offset_top = 382.0
+offset_right = 1715.0
+offset_bottom = 693.0
+scale = Vector2(0.9, 0.9)
+focus_mode = 0
+flat = true
+
+[node name="logs" type="Sprite2D" parent="selection/maps/logs_btn"]
+position = Vector2(244, 155)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("7_2lebo")
+
+[node name="map_name" type="RichTextLabel" parent="selection/maps/logs_btn"]
+clip_contents = false
+layout_mode = 0
+offset_left = -75.0
+offset_top = -43.0
+offset_right = 6375.0
+offset_bottom = 865.0
+scale = Vector2(0.1, 0.1)
+theme_override_constants/outline_size = 150
+theme_override_fonts/normal_font = ExtResource("4_l7mhe")
+theme_override_font_sizes/normal_font_size = 500
+text = "Troncos"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
