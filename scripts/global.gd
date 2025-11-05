@@ -1,6 +1,6 @@
 extends Node
 
-var golds = 1000
+var golds = 5000
 
 var current_hp = 200
 var max_hp = 200

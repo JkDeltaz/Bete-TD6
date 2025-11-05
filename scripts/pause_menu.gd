@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var music_control = $music_control
 var radio_on = false
+var current_index = 0
 
 func _ready():
 	$music_control/right_arrow.visible = false
@@ -100,13 +101,21 @@ func _on_radio_btn_pressed() -> void:
 
 
 func _on_left_arrow_pressed() -> void:
-	if Global.unlocked_music.find(SoundManager.current_music.name) == 0:
-		SoundManager.play_music(Global.unlocked_music[-1])
+	var music: String
+	if current_index > 0:
+		current_index -= 1
 	else:
-		SoundManager.play_music(Global.unlocked_music[Global.unlocked_music.find(SoundManager.current_music.name)-1])
+		current_index = len(Global.unlocked_music)-1
+	music = Global.unlocked_music[current_index]
+	SoundManager.play_music(music)
+	SoundManager.play_sound("click_01")
 
 func _on_right_arrow_pressed() -> void:
-	if Global.unlocked_music.find(SoundManager.current_music.name) == len(Global.unlocked_music) or len(Global.unlocked_music) == 1:
-		SoundManager.play_music(Global.unlocked_music[0])
+	var music: String
+	if current_index < len(Global.unlocked_music)-1:
+		current_index += 1
 	else:
-		SoundManager.play_music(Global.unlocked_music[Global.unlocked_music.find(SoundManager.current_music.name)+1])
+		current_index = 0
+	music = Global.unlocked_music[current_index]
+	SoundManager.play_music(music)
+	SoundManager.play_sound("click_01")

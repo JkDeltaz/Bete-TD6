@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bjayxqb2e0xu8"
+path="res://.godot/imported/Trem das Onze.mp3-b6b271b46b8bc17a5b47b498b98b7a94.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Trem das Onze.mp3"
+dest_files=["res://.godot/imported/Trem das Onze.mp3-b6b271b46b8bc17a5b47b498b98b7a94.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

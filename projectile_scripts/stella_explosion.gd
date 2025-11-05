@@ -12,7 +12,7 @@ func remove_burn():
 
 func pierced_bloon(bloon: base_bloon):
 	pierce -= 1
-	if burn:
+	if burn and not bloon.has_debuff("dmg_over_time"):
 		bloon.set_debuff("dmg_over_time", 1, 6, effect)
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:

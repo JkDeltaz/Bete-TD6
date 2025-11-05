@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bja7n0uy0csf8"
+path="res://.godot/imported/João e Maria.mp3-8d92bd47ee1b26077b08405a0874e075.mp3str"
+
+[deps]
+
+source_file="res://assets/music/João e Maria.mp3"
+dest_files=["res://.godot/imported/João e Maria.mp3-8d92bd47ee1b26077b08405a0874e075.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

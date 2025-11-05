@@ -20,11 +20,7 @@ func _process(delta):
 func pierced_bloon(bloon: base_bloon):
 	pierce -= 1
 	if burn:
-		var count = 0
-		for debuff in bloon.debuffs:
-			if debuff.get("effect") == "dmg_over_time":
-				count += 1
-		if count < 2:
+		if not bloon.has_debuff("dmg_over_time"):
 			bloon.set_debuff("dmg_over_time", 1, 6, effect)
 	if explosion and not explosion_spawned:
 		var explosion_instance: projectile_base = explosion_load.instantiate()

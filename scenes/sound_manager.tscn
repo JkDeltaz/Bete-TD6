@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bjxdl6vbeag6d"]
+[gd_scene load_steps=16 format=3 uid="uid://bjxdl6vbeag6d"]
 
 [ext_resource type="Script" uid="uid://brxgoucorvu21" path="res://scripts/sound_manager.gd" id="1_gbdfy"]
 [ext_resource type="AudioStream" uid="uid://d0o32spgtxs8b" path="res://assets/music/BTD 6 THEME.mp3" id="2_s6peo"]
@@ -6,6 +6,15 @@
 [ext_resource type="AudioStream" uid="uid://bpus0piwejb3j" path="res://assets/music/Meu Tempo Acabou.mp3" id="4_5lwbd"]
 [ext_resource type="AudioStream" uid="uid://q8dwqddoyxb" path="res://assets/music/Por Supuesto.mp3" id="5_ro3ww"]
 [ext_resource type="AudioStream" uid="uid://d4hr705s0pmea" path="res://assets/music/Shinunoga E-Wa.mp3" id="6_v1pt3"]
+[ext_resource type="AudioStream" uid="uid://de43re3pmy2v1" path="res://assets/music/Feel It.mp3" id="7_mpi5b"]
+[ext_resource type="AudioStream" uid="uid://b7rctst66dwnf" path="res://assets/music/I Like The Way You Kiss Me.mp3" id="8_aa63w"]
+[ext_resource type="AudioStream" uid="uid://bjayxqb2e0xu8" path="res://assets/music/Trem das Onze.mp3" id="9_k1d7a"]
+[ext_resource type="AudioStream" uid="uid://6fr5cai085id" path="res://assets/music/Baianá.mp3" id="10_gb18h"]
+[ext_resource type="AudioStream" uid="uid://bk23blgsn1xi0" path="res://assets/music/Gakkou Gurashi.mp3" id="11_wwv6j"]
+[ext_resource type="AudioStream" uid="uid://wept1qliodyq" path="res://assets/music/Solta a Carta Tigrinho.mp3" id="12_55or6"]
+[ext_resource type="AudioStream" uid="uid://bja7n0uy0csf8" path="res://assets/music/João e Maria.mp3" id="13_74mgu"]
+[ext_resource type="AudioStream" uid="uid://frilqli28ne3" path="res://assets/music/Ma_Meilleure_Ennemie.mp3" id="14_s8vuo"]
+[ext_resource type="AudioStream" uid="uid://c7di5kck3lfew" path="res://assets/music/acabou meu tempo acabou(fnaf versão forro ).mp3" id="15_wcfih"]
 
 [node name="soundManager" type="Node"]
 process_mode = 3
@@ -29,4 +38,40 @@ volume_db = -80.0
 
 [node name="Shinunoga E-Wa" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_v1pt3")
+volume_db = -80.0
+
+[node name="Feel It" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_mpi5b")
+volume_db = -80.0
+
+[node name="I Like The Way You Kiss Me" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_aa63w")
+volume_db = -80.0
+
+[node name="Trem das Onze" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_k1d7a")
+volume_db = -80.0
+
+[node name="Baianá" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_gb18h")
+volume_db = -80.0
+
+[node name="Gakkou Gurashi" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_wwv6j")
+volume_db = -80.0
+
+[node name="Solta a Carta Tigrinho" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_55or6")
+volume_db = -80.0
+
+[node name="João e Maria" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_74mgu")
+volume_db = -80.0
+
+[node name="Ma Meilleure Ennemie" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_s8vuo")
+volume_db = -80.0
+
+[node name="???" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_wcfih")
 volume_db = -80.0
