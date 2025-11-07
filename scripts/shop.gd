@@ -11,11 +11,11 @@ func _ready():
 			music.get_node("price").visible = false
 
 func music_bought(music_btn: Button):
-	if Global.golds >= music_btn.get_meta("price") and music_btn.name not in Global.unlocked_music:
+	if Global.golds >= 300 and music_btn.name not in Global.unlocked_music:
 		Global.unlocked_music.append(music_btn.name)
 		music_btn.get_node("blocked").visible = false
 		music_btn.get_node("price").visible = false
-		Global.golds -= music_btn.get_meta("price")
+		Global.golds -= 300
 		SoundManager.play_sound("item_bought")
 
 func _on_go_back_pressed() -> void:

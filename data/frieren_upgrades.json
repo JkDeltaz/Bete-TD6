@@ -34,7 +34,7 @@
 			{"name": "Frieren a Assassina",
 			"description": "Aumenta o tamanho do Zoltraak e deixa o seu alcance global.",
 			"cost": 3200,
-			"effects": {"increase": {"zoltraak_size_multiplier": 1.5, "attack_speed": 0.5, "range": 1910}},
+			"effects": {"increase": {"zoltraak_size_multiplier": 1.5, "attack_speed": 0.5, "range": 1910, "damage": 10}},
 			"function_called": "fix_zoltraak_pos",
 			"parameters": [],
 			"icon": "res://assets/character_assets/frieren/upgrades/top_path_04.webp",

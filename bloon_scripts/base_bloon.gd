@@ -164,6 +164,8 @@ func damage_bloon(projectile, damage):
 		SoundManager.play_sound("hitmetal_0"+str(randi_range(1, 4)))
 
 func pop(projectile, remaining_damage):
+	if $anim.current_animation == "pop":
+		return
 	$anim.play("pop")
 	$camo_sprite.visible = false
 	if has_node("regrow_camo"):
@@ -220,7 +222,7 @@ func pop(projectile, remaining_damage):
 			if bloons_spawned:
 				bloon_instance.call_deferred("set", "progress_ratio", self.progress_ratio+(bloons_spawned/100))
 		if bloons_spawned >= len(bloon_layer):
-			break
+			continue
 
 func _on_anim_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "pop":

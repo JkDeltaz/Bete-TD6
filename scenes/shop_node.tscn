@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://d00l5674yx3qa"]
+[gd_scene load_steps=20 format=3 uid="uid://d00l5674yx3qa"]
 
 [ext_resource type="PackedScene" uid="uid://bhsboahruh4yi" path="res://shop_items/shop_traveler.tscn" id="1_fmxu2"]
 [ext_resource type="Texture2D" uid="uid://rtqmjtdsv656" path="res://assets/GUI/shop_placeholder.png" id="1_gaccs"]
@@ -12,10 +12,105 @@
 [ext_resource type="PackedScene" uid="uid://tpcs6t36vosw" path="res://shop_items/shop_ivan.tscn" id="9_sdlds"]
 [ext_resource type="PackedScene" uid="uid://c2i10l2vlb21p" path="res://shop_items/shop_stella.tscn" id="10_6pp83"]
 [ext_resource type="PackedScene" uid="uid://blvvhgy44ikog" path="res://shop_items/shop_kevin.tscn" id="11_ev212"]
-[ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="13_17wqf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmxu2"]
 size = Vector2(258, 1043)
+
+[sub_resource type="Animation" id="Animation_ev212"]
+resource_name = "caio"
+length = 0.8
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Programando", "Programando.", "Programando..", "Programando..."]
+}
+
+[sub_resource type="Animation" id="Animation_17wqf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Pensando..."]
+}
+
+[sub_resource type="Animation" id="Animation_wvbg0"]
+resource_name = "bete"
+length = 0.8
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Pensando", "Pensando.", "Pensando..", "Pensando..."]
+}
+
+[sub_resource type="Animation" id="Animation_e3f0e"]
+resource_name = "miguel"
+length = 0.8
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Desenhando", "Desenhando.", "Desenhando..", "Desenhando..."]
+}
+
+[sub_resource type="Animation" id="Animation_jhtob"]
+resource_name = "compondo"
+length = 0.8
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["Compondo", "Compondo.", "Compondo..", "Compondo..."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wvbg0"]
+_data = {
+&"RESET": SubResource("Animation_17wqf"),
+&"bete": SubResource("Animation_wvbg0"),
+&"caio": SubResource("Animation_ev212"),
+&"compondo": SubResource("Animation_jhtob"),
+&"miguel": SubResource("Animation_e3f0e")
+}
 
 [node name="shop_node" type="Node2D"]
 script = ExtResource("1_k16f4")
@@ -107,6 +202,7 @@ collision_layer = 32
 collision_mask = 0
 
 [node name="collision" type="CollisionShape2D" parent="character_block"]
+visible = false
 position = Vector2(1632, 511.5)
 shape = SubResource("RectangleShape2D_fmxu2")
 
@@ -123,22 +219,25 @@ theme_override_font_sizes/normal_font_size = 1000
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="button" type="Button" parent="."]
-offset_left = 1527.0
-offset_top = 19.0
-offset_right = 1731.0
-offset_bottom = 84.0
-flat = true
+[node name="character_thought" type="RichTextLabel" parent="."]
+clip_contents = false
+offset_left = 1510.0
+offset_top = 41.0
+offset_right = 10760.0
+offset_bottom = 2391.0
+scale = Vector2(0.025, 0.025)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.607843, 0.447059, 0.247059, 1)
+theme_override_colors/font_outline_color = Color(0.313368, 0.221038, 0.10498, 1)
+theme_override_constants/outline_size = 200
+theme_override_fonts/normal_font = ExtResource("3_uh5rx")
+theme_override_font_sizes/normal_font_size = 1000
+text = "Pensando..."
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="sprite" type="NinePatchRect" parent="button"]
-layout_mode = 0
-offset_left = -11.0
-offset_top = -6.0
-offset_right = 429.0
-offset_bottom = 147.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("13_17wqf")
-patch_margin_left = 20
-patch_margin_top = 20
-patch_margin_right = 20
-patch_margin_bottom = 20
+[node name="anim" type="AnimationPlayer" parent="character_thought"]
+libraries = {
+&"": SubResource("AnimationLibrary_wvbg0")
+}
+autoplay = "RESET"

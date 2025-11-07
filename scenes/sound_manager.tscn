@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bjxdl6vbeag6d"]
+[gd_scene load_steps=17 format=3 uid="uid://bjxdl6vbeag6d"]
 
 [ext_resource type="Script" uid="uid://brxgoucorvu21" path="res://scripts/sound_manager.gd" id="1_gbdfy"]
 [ext_resource type="AudioStream" uid="uid://d0o32spgtxs8b" path="res://assets/music/BTD 6 THEME.mp3" id="2_s6peo"]
@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://bja7n0uy0csf8" path="res://assets/music/João e Maria.mp3" id="13_74mgu"]
 [ext_resource type="AudioStream" uid="uid://frilqli28ne3" path="res://assets/music/Ma_Meilleure_Ennemie.mp3" id="14_s8vuo"]
 [ext_resource type="AudioStream" uid="uid://c7di5kck3lfew" path="res://assets/music/acabou meu tempo acabou(fnaf versão forro ).mp3" id="15_wcfih"]
+[ext_resource type="AudioStream" uid="uid://crtsaf66qr78f" path="res://assets/music/Nelson Fight.wav" id="16_laeq7"]
 
 [node name="soundManager" type="Node"]
 process_mode = 3
@@ -75,3 +76,6 @@ volume_db = -80.0
 [node name="???" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_wcfih")
 volume_db = -80.0
+
+[node name="Nelson Fight" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_laeq7")

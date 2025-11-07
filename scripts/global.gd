@@ -1,12 +1,12 @@
 extends Node
 
-var golds = 5000
+var golds = 300
 
 var current_hp = 200
 var max_hp = 200
 var fullscreen = true
 
-var action_points = 650000
+var action_points = 650
 
 var current_round = 1
 var current_max_round = 60
@@ -31,12 +31,15 @@ func _process(_delta):
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			fullscreen = false
 	
-	if Input.is_action_pressed("left_mouse"):
+	if Input.is_action_pressed("left_mouse") and get_tree().current_scene != null and get_tree().current_scene.name != "false_menu":
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/down.png"), Input.CURSOR_ARROW)
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/down.png"), Input.CURSOR_POINTING_HAND)
-	else:
+	elif get_tree().current_scene != null and get_tree().current_scene.name != "false_menu":
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/normal.png"), Input.CURSOR_ARROW)
 		Input.set_custom_mouse_cursor(load("res://assets/cursor/normal.png"), Input.CURSOR_POINTING_HAND)
+	else:
+		Input.set_custom_mouse_cursor(null, Input.CURSOR_ARROW)
+		Input.set_custom_mouse_cursor(null, Input.CURSOR_POINTING_HAND)
 
 	if Input.is_action_just_pressed("t"):
 		if Engine.time_scale >= 25:

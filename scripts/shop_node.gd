@@ -14,5 +14,10 @@ func _ready():
 	$scroll/shop_items.add_child(shop_item_instance)
 	shop_item_instance.global_position = $scroll/shop_items/hero_pos.global_position
 
+func _process(_delta):
+	if is_instance_valid(Global.current_hero) and Global.current_hero != null:
+		if $character_thought/anim.current_animation != Global.current_hero.character_name:
+			$character_thought/anim.play(Global.current_hero.character_name)
+
 func change_character_name(name):
 	$character_name.text = name

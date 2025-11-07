@@ -44,7 +44,7 @@ size = Vector2(6, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l36lm"]
 resource_local_to_scene = true
-size = Vector2(29, 8)
+size = Vector2(63, 56)
 
 [sub_resource type="Animation" id="Animation_u5o1j"]
 length = 0.001
@@ -172,7 +172,7 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="collision" type="CollisionShape2D" parent="hitbox"]
-position = Vector2(-32.5, 28)
+position = Vector2(-28.5, 28)
 shape = SubResource("RectangleShape2D_l36lm")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
@@ -180,10 +180,10 @@ position = Vector2(-2.98023e-08, 0.5)
 scale = Vector2(0.3, 0.05)
 
 [node name="color_rect" type="ColorRect" parent="."]
-offset_left = -15.0
-offset_top = -4.0
-offset_right = 14.0
-offset_bottom = 4.0
+offset_left = -13.0
+offset_top = -2.0
+offset_right = 11.0
+offset_bottom = 2.0
 color = Color(0.520805, 0.478094, 0.113923, 1)
 
 [node name="sprite" type="Sprite2D" parent="."]

@@ -36,7 +36,8 @@ func manageIncrease():
 func pause():
 	visible = true
 	get_tree().paused = true
-	get_tree().current_scene.connect("tree_entered", update_music)
+	if not is_connected("tree_entered", update_music):
+		get_tree().current_scene.connect("tree_entered", update_music)
 
 func update_music():
 	radio_on = false

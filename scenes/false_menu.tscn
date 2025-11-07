@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyb3gvlenqh7o"]
+
+[ext_resource type="Script" uid="uid://djl7l8xrqr8u" path="res://scripts/menu.gd" id="1_cpyiq"]
+[ext_resource type="Texture2D" uid="uid://c8k7lmxo5pqhi" path="res://assets/menu/image.png" id="3_36aek"]
+[ext_resource type="Texture2D" uid="uid://drx8pklcfdumg" path="res://assets/menu/jogar_2.png" id="4_cpyiq"]
+[ext_resource type="Texture2D" uid="uid://cnlu7elp8ucqj" path="res://assets/menu/armarios.png" id="4_sfxe0"]
+[ext_resource type="Texture2D" uid="uid://ccs0j8rtqra6p" path="res://assets/menu/jogar_1.png" id="4_uf3i3"]
+
+[node name="false_menu" type="Node2D"]
+script = ExtResource("1_cpyiq")
+
+[node name="armarios" type="Sprite2D" parent="."]
+position = Vector2(3, 511.05)
+scale = Vector2(1.83, 1.94093)
+texture = ExtResource("4_sfxe0")
+
+[node name="playBtn" type="TextureButton" parent="."]
+offset_left = 649.0
+offset_top = 733.0
+offset_right = 3289.0
+offset_bottom = 2020.0
+scale = Vector2(0.15, 0.15)
+focus_mode = 0
+mouse_force_pass_scroll_events = false
+texture_normal = ExtResource("4_uf3i3")
+texture_pressed = ExtResource("4_uf3i3")
+texture_hover = ExtResource("4_cpyiq")
+stretch_mode = 0
+
+[node name="logo" type="Sprite2D" parent="."]
+position = Vector2(879, 247)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_36aek")
+
+[connection signal="pressed" from="playBtn" to="." method="_on_play_btn_pressed"]

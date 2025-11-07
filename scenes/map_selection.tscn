@@ -44,6 +44,7 @@ scale = Vector2(0.1, -0.1)
 texture = ExtResource("5_67kvg")
 
 [node name="selection" type="Node2D" parent="."]
+visible = false
 
 [node name="maps" type="Node2D" parent="selection"]
 
@@ -141,7 +142,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="difficulty_selection" type="Node2D" parent="."]
-visible = false
 z_index = 2
 
 [node name="easy_button" type="Button" parent="difficulty_selection"]
@@ -175,7 +175,7 @@ scale = Vector2(0.1, 0.1)
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
 theme_override_font_sizes/normal_font_size = 500
-text = "100
+text = "300
 "
 scroll_active = false
 
@@ -210,7 +210,7 @@ scale = Vector2(0.1, 0.1)
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
 theme_override_font_sizes/normal_font_size = 500
-text = "200"
+text = "450"
 scroll_active = false
 
 [node name="hard_button" type="Button" parent="difficulty_selection"]
@@ -244,8 +244,7 @@ scale = Vector2(0.1, 0.1)
 mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("4_l7mhe")
 theme_override_font_sizes/normal_font_size = 500
-text = "300
-q"
+text = "600"
 scroll_active = false
 
 [node name="difficulty_sprite" type="Sprite2D" parent="difficulty_selection"]

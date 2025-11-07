@@ -10,9 +10,10 @@ config_version=5
 
 [application]
 
-config/name="BTD6"
-run/main_scene="uid://d2tg4fgqlk42l"
+config/name="BeteTD6 - Feliz Aniversário!"
+run/main_scene="uid://cyb3gvlenqh7o"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://assets/icons/final_icon.png"
 
 [autoload]
 

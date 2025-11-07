@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://d2tg4fgqlk42l"]
+[gd_scene load_steps=11 format=3 uid="uid://d2tg4fgqlk42l"]
 
 [ext_resource type="Script" uid="uid://djl7l8xrqr8u" path="res://scripts/menu.gd" id="1_vjb58"]
 [ext_resource type="Texture2D" uid="uid://b2nw8iiwkr3dv" path="res://assets/menu/title.png" id="3_con2f"]
@@ -6,6 +6,69 @@
 [ext_resource type="Texture2D" uid="uid://bvy71lqu36b5t" path="res://assets/GUI/base_button.png" id="4_mhnvy"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="5_4ytvr"]
 [ext_resource type="Texture2D" uid="uid://dng5llftb02gp" path="res://assets/menu/MENU.png" id="6_g3eks"]
+[ext_resource type="Texture2D" uid="uid://clq4coup2km3b" path="res://assets/menu/betebloon.png" id="7_v86rl"]
+
+[sub_resource type="Animation" id="Animation_v86rl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_g3eks"]
+resource_name = "fade_out"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.96667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_13sgg"]
+_data = {
+&"RESET": SubResource("Animation_v86rl"),
+&"fade_out": SubResource("Animation_g3eks")
+}
 
 [node name="menu" type="Node2D"]
 script = ExtResource("1_vjb58")
@@ -53,5 +116,25 @@ flat = true
 [node name="Menu" type="Sprite2D" parent="."]
 position = Vector2(984, 441)
 texture = ExtResource("6_g3eks")
+
+[node name="blackscreen" type="ColorRect" parent="."]
+offset_left = -87.0
+offset_top = -74.0
+offset_right = 1864.0
+offset_bottom = 1051.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="anim" type="AnimationPlayer" parent="blackscreen"]
+libraries = {
+&"": SubResource("AnimationLibrary_13sgg")
+}
+autoplay = "fade_out"
+
+[node name="sprite" type="Sprite2D" parent="blackscreen"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(964, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("7_v86rl")
 
 [connection signal="pressed" from="button_bg/playBtn" to="." method="_on_play_btn_pressed"]

@@ -170,7 +170,7 @@ func update_upgrades():
 	if current_level == 8:
 		can_pop_camo = true
 	if current_level == 9:
-		missing_children_buff *= 1.2
+		missing_children_buff = 3
 	if current_level == 10:
 		var golden_bete: ability_base = load("res://abilities/golden_bete.tscn").instantiate()
 		golden_bete.character = self

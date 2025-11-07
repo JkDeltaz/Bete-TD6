@@ -66,50 +66,7 @@ func give_exp(exp):
 	if current_level == last_level:
 		return
 	
-	if current_level == 2:
-		melodia_damage += 1
-	if current_level == 3:
-		melodia_amount = 2
-	if current_level == 4:
-		melodia_pierce += 1
-	if current_level == 5:
-		var thunder_instance = thunder_ability_preload.instantiate()
-		thunder_instance.character = self
-		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(thunder_instance)
-	if current_level == 6:
-		melodia_damage += 1
-	if current_level == 7:
-		$attack_timer.wait_time -= 0.1
-	if current_level == 8:
-		amplificador_pierce += 1
-		update_amplificador()
-	if current_level == 9:
-		boost_thunder(9)
-	if current_level == 10:
-		amplificador_speed = 0.3
-		update_amplificador()
-	if current_level == 11:
-		melodia_pierce += 1
-	if current_level == 12:
-		melodia_damage += 1
-	if current_level == 13:
-		$attack_timer.wait_time -= 0.05
-	if current_level == 14:
-		amplificador_damage += 1
-		update_amplificador()
-	if current_level == 15:
-		boost_thunder(15)
-	if current_level == 16:
-		melodia_pierce += 1
-	if current_level == 17:
-		can_pop_lead = true
-	if current_level == 18:
-		amplificador_pierce += 1
-		update_amplificador()
-	if current_level == 19:
-		melodia_amount = 3
-	if current_level == 20:
-		boost_thunder(20)
+	update_upgrades()
 
 func update_upgrades():
 	if current_level == 2:
@@ -123,11 +80,11 @@ func update_upgrades():
 		thunder_instance.character = self
 		get_node("/root/Gui").get_node("left_side/abilities_node").add_child(thunder_instance)
 	if current_level == 6:
-		melodia_damage += 1
+		melodia_damage += 2
 	if current_level == 7:
 		$attack_timer.wait_time -= 0.1
 	if current_level == 8:
-		amplificador_pierce += 1
+		amplificador_pierce += 2
 		update_amplificador()
 	if current_level == 9:
 		boost_thunder(9)
@@ -135,7 +92,7 @@ func update_upgrades():
 		amplificador_speed = 0.3
 		update_amplificador()
 	if current_level == 11:
-		melodia_pierce += 1
+		melodia_pierce += 2
 	if current_level == 12:
 		melodia_damage += 1
 	if current_level == 13:
@@ -155,6 +112,8 @@ func update_upgrades():
 	if current_level == 19:
 		melodia_amount = 3
 	if current_level == 20:
+		melodia_damage += 5
+		melodia_pierce += 5
 		boost_thunder(20)
 
 func boost_thunder(level):

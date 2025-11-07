@@ -64,6 +64,9 @@ func play_music(music_name):
 	fade_in_tween.tween_property(get_node(str(music_name)), "volume_db", true_volume, 2)
 	current_music = get_node(str(music_name))
 
+func stop_music():
+	current_music.stop()
+
 func _process(delta: float) -> void:
 	var linear = clamp(volume / 100.0, 0.0, 1.0)
 	if not fade_in_tween.is_running() and not fade_out_tween.is_running():

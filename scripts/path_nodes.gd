@@ -249,7 +249,7 @@ func _on_top_upgrade_btn_pressed() -> void:
 		SoundManager.play_sound("tower_upgrade")
 
 func _on_middle_upgrade_btn_pressed() -> void:
-	if character.upgrade_path[1] >= 4:
+	if is_instance_valid(character) and character.upgrade_path[1] >= 4:
 		return
 		
 	var middle_path = upgrades_json.get("middle_path")
