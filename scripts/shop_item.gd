@@ -11,6 +11,10 @@ func _ready() -> void:
 		$gray_cover.visible = false
 	
 	var character_instance = load(character_path).instantiate()
+	
+	if not is_instance_valid(character_instance) or character_instance == null:
+		character_instance = load("res://characters/traveler.tscn").instantiate()
+	
 	character_instance._ready()
 	$price.text = str(character_instance.cost) + " PA"
 	character_instance.queue_free()

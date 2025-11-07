@@ -24,7 +24,17 @@ offset_right = 56.0
 offset_bottom = 56.25
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.195661, 0.566678, 0.999977, 1)
+
+[node name="buy" type="Button" parent="."]
+layout_mode = 0
+offset_left = -52.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_default_cursor_shape = 2
+flat = true
 
 [node name="portrait_sprite" type="Sprite2D" parent="."]
 position = Vector2(10, -20)
@@ -47,14 +57,5 @@ text = "200 PA"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="buy" type="Button" parent="."]
-layout_mode = 0
-offset_left = -52.0
-offset_top = -72.0
-offset_right = 56.0
-offset_bottom = 56.0
-mouse_default_cursor_shape = 2
-flat = true
 
 [connection signal="pressed" from="buy" to="." method="_on_buy_pressed"]

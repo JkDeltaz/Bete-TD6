@@ -17,6 +17,7 @@ func music_bought(music_btn: Button):
 		music_btn.get_node("price").visible = false
 		Global.golds -= 300
 		SoundManager.play_sound("item_bought")
+		Global.save_game()
 
 func _on_go_back_pressed() -> void:
 	main_menu_start.visible = true

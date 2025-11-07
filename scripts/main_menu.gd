@@ -9,4 +9,4 @@ func _ready():
 	SoundManager.play_music("main_music")
 
 func _process(_delta):
-	$golds/golds_text.text = str(Global.golds)
+	$golds/golds_text.text = str(int(Global.golds))

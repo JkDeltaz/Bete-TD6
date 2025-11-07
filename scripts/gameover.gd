@@ -1,6 +1,6 @@
 extends Node2D
 
-var retry_cost = 200
+var retry_cost = 300
 
 var falas_heitor_derrota = [
 	"Isso é uma questão que parte de princípios éticos e morais\n\nJunqueira, Heitor - 2024",
@@ -70,6 +70,7 @@ func _on_continue_button_pressed() -> void:
 		SoundManager.play_sound("click_01")
 		Global.golds -= retry_cost
 		retry_cost *= 2
+		Global.save_game()
 
 func match_hp():
 	match Global.difficulty:

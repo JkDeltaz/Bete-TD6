@@ -49,6 +49,7 @@ func victory():
 				$random_text.text = falas_miguel_vitoria[randi_range(0, len(falas_miguel_vitoria)-1)]
 			"bete":
 				$random_text.text = falas_bete_vitoria[randi_range(0, len(falas_bete_vitoria)-1)]
+	Global.save_game()
 
 func _on_home_button_pressed() -> void:
 	Global.current_round = 1
