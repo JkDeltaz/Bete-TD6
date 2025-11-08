@@ -3,6 +3,8 @@ extends Control
 @export var character_path: String = ""
 @export var character_name: String = ""
 
+@onready var character_preload = load(character_path)
+
 @onready var shop_node = get_parent().get_parent().get_parent()
 
 func _ready() -> void:
@@ -12,9 +14,7 @@ func _ready() -> void:
 	
 	var character_instance = load(character_path).instantiate()
 	
-	if not is_instance_valid(character_instance) or character_instance == null:
-		character_instance = load("res://characters/traveler.tscn").instantiate()
-	
+
 	character_instance._ready()
 	$price.text = str(character_instance.cost) + " PA"
 	character_instance.queue_free()

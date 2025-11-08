@@ -9,7 +9,7 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_ha3ru")
 character_path = "res://characters/traveler.tscn"
-character_name = "Viajante"
+character_name = "Traveler"
 
 [node name="background" type="ColorRect" parent="."]
 layout_mode = 1

@@ -1,41 +1,14 @@
 [gd_scene load_steps=15 format=3 uid="uid://dc1o0jc4mbdr0"]
 
 [ext_resource type="Script" uid="uid://bqnfjxrtn4ohq" path="res://character_scripts/traveler.gd" id="1_poem2"]
-[ext_resource type="Texture2D" uid="uid://drw0rglnysrf8" path="res://assets/character_assets/viajante_Idle.png" id="3_dc4x5"]
-[ext_resource type="Texture2D" uid="uid://bu4jh2n1r2di6" path="res://assets/character_assets/Viajante_Attack.png" id="4_nsiwn"]
+[ext_resource type="Texture2D" uid="uid://brogavdng8ym8" path="res://assets/character_assets/viajante/viajante_Idle.png" id="2_lcmum"]
+[ext_resource type="Texture2D" uid="uid://cyevy1006t4lx" path="res://assets/character_assets/viajante/Viajante_Attack.png" id="3_xgrcv"]
 [ext_resource type="Texture2D" uid="uid://dgw17ggh4pyd7" path="res://assets/character_assets/viajante/viajante_icon.png" id="5_xgrcv"]
 [ext_resource type="FontFile" uid="uid://ck8qv6roj8ux6" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="6_5nhrv"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lcmum"]
 resource_local_to_scene = true
 load_path = "res://.godot/imported/circle.png-1f4cc87a062d639967ca16a5a0666f4a.ctex"
-
-[sub_resource type="Animation" id="Animation_nsiwn"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("hitbox/collision:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(71.5, 49.5)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("hitbox/collision:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
 
 [sub_resource type="Animation" id="Animation_1788v"]
 resource_name = "idle"
@@ -51,7 +24,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("3_dc4x5")]
+"values": [ExtResource("2_lcmum")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -117,7 +90,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("4_nsiwn")]
+"values": [ExtResource("3_xgrcv")]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -197,9 +170,24 @@ tracks/6/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_5nhrv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_lcmum")]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_poem2"]
 _data = {
-&"RESET": SubResource("Animation_nsiwn"),
+&"RESET": SubResource("Animation_5nhrv"),
 &"idle": SubResource("Animation_1788v"),
 &"shoot": SubResource("Animation_dc4x5")
 }
@@ -230,9 +218,8 @@ texture = SubResource("CompressedTexture2D_lcmum")
 [node name="sprite" type="Sprite2D" parent="."]
 rotation = -1.5708
 scale = Vector2(0.7, 0.7)
-texture = ExtResource("4_nsiwn")
+texture = ExtResource("2_lcmum")
 hframes = 7
-frame = 6
 
 [node name="anim" type="AnimationPlayer" parent="."]
 libraries = {
